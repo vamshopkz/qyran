@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qyran — документы</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ---------- 05 Документы ---------- */
+.top .crumb{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:14px}
+.top .crumb b{color:var(--muted);font-weight:500}
+
+.split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 520px;padding:0 0 0 20px;position:relative;z-index:1}
+
+/* Просмотр документа */
+.dv{display:flex;flex-direction:column;min-height:0;background:var(--bg2);border:1px solid var(--line);border-radius:20px;margin:0 0 16px;overflow:hidden}
+.dv-h{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-bottom:1px solid var(--line)}
+.dv-h .sp{flex:1}
+.pdf{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;background:rgba(255,107,107,.14);color:#FF8A8A;font:800 10px/1 var(--font);letter-spacing:.5px}
+.dv-name{min-width:0;line-height:1.3}
+.dv-name b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dv-name span{font-size:12.5px;color:var(--dim)}
+.dv-name span em{font-style:normal;color:var(--green)}
+.pgnav{display:flex;align-items:center;gap:2px;height:36px;padding:0 3px;border-radius:11px;background:var(--surface);border:1px solid var(--line);font-size:13px;color:var(--muted);white-space:nowrap}
+.pgnav b{color:var(--text);font-weight:600}
+.pgnav .ibtn{width:30px;height:30px;border-radius:8px}
+.dv-h .ibtn{width:36px;height:36px}
+
+.thumbs{display:flex;gap:9px;padding:10px 14px 9px;border-bottom:1px solid var(--line);overflow:hidden}
+.th{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--dim);font-weight:500}
+.th i{position:relative;display:block;width:33px;height:46px;border-radius:4px;border:2px solid transparent;opacity:.5;
+  background:#F2F3F5 no-repeat 5px 7px/21px 32px repeating-linear-gradient(#B9BFCB 0 1.4px,transparent 1.4px 4.6px)}
+.th.on i{opacity:1;border-color:var(--gold);box-shadow:0 0 0 3px rgba(244,184,67,.18)}
+.th.on{color:var(--gold);font-weight:700}
+.th.r i::after{content:"";position:absolute;top:-5px;right:-5px;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--bg2)}
+
+.stage{flex:1;min-height:0;position:relative;overflow:hidden;display:flex;justify-content:center;padding-top:16px;
+  background:radial-gradient(520px 300px at 50% 0%,rgba(255,255,255,.03),transparent 70%)}
+.paper{position:relative;width:452px;height:640px;flex:none;background:#FBFAF7;color:#22242A;border-radius:3px;
+  box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.2);padding:26px 38px 0;
+  font:10.3px/1.52 "Times New Roman",Times,Georgia,serif;overflow:hidden}
+.paper .run{display:flex;justify-content:space-between;font:9px/1 var(--font);color:#9298A4;border-bottom:1px solid #E4E2DC;padding-bottom:8px;margin-bottom:14px}
+.paper p{margin:0 0 7px;text-align:justify;hyphens:auto}
+.paper h5{font-size:10.6px;font-weight:700;text-align:center;letter-spacing:.4px;margin:12px 0 7px}
+.paper .hl{position:relative;background:rgba(244,184,67,.30);box-shadow:inset 3px 0 0 #E59A22;margin:0 -8px 7px -10px;padding:5px 8px 5px 10px;border-radius:3px}
+.paper .wv{text-decoration:underline wavy rgba(229,72,72,.75);text-decoration-thickness:1px;text-underline-offset:2px}
+.paper .sign{position:absolute;left:38px;right:38px;bottom:18px;display:flex;justify-content:space-between;font:9px var(--font);color:#9298A4;border-top:1px solid #E4E2DC;padding-top:8px}
+.mk{position:absolute;left:-20px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--grad);color:#1A1205;display:grid;place-items:center;font:800 10.5px/1 var(--font);box-shadow:0 3px 10px rgba(231,131,44,.45)}
+.mk.r{left:-30px;top:0;background:#FF6B6B;color:#fff;box-shadow:0 3px 10px rgba(255,107,107,.4)}
+.pop{position:absolute;z-index:3;width:236px;background:#171B25;border:1px solid var(--line2);border-radius:14px;padding:11px 12px 10px;
+  box-shadow:0 18px 50px rgba(0,0,0,.55);font:12.5px/1.45 var(--font);color:var(--muted)}
+.pop .ph{display:flex;align-items:center;gap:7px;margin-bottom:5px;color:var(--text);font-weight:600;font-size:13px}
+.pop .ph .lm{width:20px;height:20px;border-radius:6px;background:var(--grad);display:grid;place-items:center}
+.pop .ph .lm svg{width:13px;height:13px}
+.pop .ph .sev{margin-left:auto}
+.pop b{color:#fff;font-weight:600}
+.pop::before{content:"";position:absolute;top:-6px;left:34px;width:11px;height:11px;background:#171B25;border-left:1px solid var(--line2);border-top:1px solid var(--line2);transform:rotate(45deg)}
+.zoom{position:absolute;right:14px;bottom:16px;display:flex;flex-direction:column;align-items:center;background:var(--surface);border:1px solid var(--line2);border-radius:12px;padding:3px;box-shadow:var(--shadow)}
+.zoom button{width:32px;height:30px;display:grid;place-items:center;color:var(--muted);font-size:18px;line-height:1}
+.zoom span{font-size:11px;font-weight:600;color:var(--text);padding:2px 0}
+
+/* Чат по документу */
+.chat{display:flex;flex-direction:column;min-height:0;padding:0 22px 16px 22px}
+.chat-h{display:flex;align-items:center;gap:8px;padding:0 0 8px}
+.chat-h .seg a{display:inline-flex;align-items:center;gap:6px}
+.chat-h .seg .n{font-size:11px;font-weight:700;color:#FF8A8A;background:rgba(255,107,107,.14);padding:0 6px;border-radius:99px;line-height:17px}
+.cthread{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:16px;padding:8px 0 12px}
+.cthread .u{max-width:86%}
+.cthread .a{gap:12px}
+.cthread .body p{margin:0 0 10px;font-size:14.5px}
+.cthread .think{margin-bottom:10px}
+.think b{color:var(--text);font-weight:600}
+
+.risks{border:1px solid var(--line2);border-radius:14px;background:var(--surface);margin:0 0 12px;overflow:hidden}
+.rk{display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.4}
+.rk:last-child{border-bottom:0}
+.rk .no{flex:none;width:22px;height:22px;margin-top:1px;border-radius:7px;display:grid;place-items:center;font-size:11.5px;font-weight:700}
+.rk.hi .no{background:rgba(255,107,107,.16);color:#FF8A8A}
+.rk.md .no{background:var(--gold-soft);color:var(--gold)}
+.rk .tx{min-width:0;flex:1}
+.rk .tx b{color:#fff;font-weight:600}
+.rk .tx .d{display:block;color:var(--muted);font-size:13px;margin-top:1px}
+.sev{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap}
+.sev.hi{background:rgba(255,107,107,.14);color:#FF8A8A}
+.sev.md{background:var(--gold-soft);color:var(--gold)}
+.pref{display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 7px;margin-left:4px;border-radius:6px;background:var(--gold-soft);border:1px solid rgba(244,184,67,.28);
+  color:var(--gold);font:600 11.5px/1 var(--font);vertical-align:1px;white-space:nowrap}
+
+.fix{border-radius:14px;border:1px solid rgba(85,217,140,.22);background:linear-gradient(180deg,rgba(85,217,140,.07),rgba(85,217,140,.02));padding:10px 12px 8px;margin:0 0 12px}
+.fix h4{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-bottom:4px}
+.fix h4 .ic{color:var(--green)}
+.fx{display:flex;align-items:baseline;gap:10px;font-size:13.5px;padding:4px 0;color:var(--muted)}
+.fx em{flex:none;width:44px;font-style:normal;font:600 11.5px var(--mono);color:var(--dim)}
+.fx s{color:var(--dim);text-decoration-color:rgba(255,107,107,.7)}
+.fx b{color:var(--green);font-weight:600}
+.fx .arr{color:var(--dim)}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 4px}
+.dl .acts{margin:0 0 0 auto}
+.dl .btn{height:40px;border-radius:12px}
+
+.chat .composer{padding:10px 10px 8px 14px;border-radius:20px;box-shadow:none}
+.chat .composer .ctx{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:3px 8px;margin-bottom:6px}
+.chat .composer .ctx .ic{color:#FF8A8A}
+.chat .composer .ph{font-size:15px;padding:0 0 8px;min-height:0}
+
+/* Телефонные блоки */
+.mfile,.mtabs,.mfixrow{display:none}
+
+@media (max-width:760px){
+  .split{display:flex;flex-direction:column;padding:0}
+  .dv{display:none}
+  .chat{padding:0 16px}
+  .chat-h{display:none}
+  .mfile{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px;border-radius:16px;background:var(--surface);border:1px solid var(--line2);margin:2px 0 10px}
+  .mfile .pdf{width:44px;height:44px;border-radius:12px;font-size:11px}
+  .mfile .dv-name{flex:1}
+  .mfile .dv-name b{font-size:15px}
+  .mfile .dv-name span{font-size:12.5px}
+  .mfile .ibtn{width:40px;height:40px;border:1px solid var(--line2);border-radius:12px}
+  .mtabs{display:flex;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;gap:4px}
+  .mtabs a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:40px;border-radius:11px;color:var(--muted);font-weight:600;font-size:15px}
+  .mtabs a .ic{color:var(--dim)}
+  .mtabs a.on{background:var(--surface3);color:var(--text)}
+  .mtabs a.on .ic{color:var(--gold)}
+  .mtabs .n{font-size:11px;font-weight:700;color:#FF8A8A;background:rgba(255,107,107,.14);padding:0 6px;border-radius:99px;line-height:18px}
+  .cthread{padding:12px 0 150px;gap:12px}
+  .dl .acts{display:none}
+  .cthread .u{max-width:88%;padding:10px 14px}
+  .cthread .body p{font-size:15px;margin-bottom:10px}
+  .think{margin-bottom:10px}
+  .rk{padding:11px 12px;font-size:14.5px;align-items:center}
+  .rk .no{margin-top:0}
+  .rk .tx{display:flex;align-items:center;gap:8px}
+  .rk .tx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rk .tx .d{display:none}
+  .pref{margin-left:auto;height:24px;padding:0 8px;font-size:12px}
+  .fix{display:none}
+  .mfixrow{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;border:1px solid rgba(85,217,140,.25);background:rgba(85,217,140,.06);margin:0 0 12px;font-size:14.5px}
+  .mfixrow .ci{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(85,217,140,.14);color:var(--green);flex:none}
+  .mfixrow .mt{min-width:0;line-height:1.3}
+  .mfixrow .mt b{display:block;font-weight:600;color:var(--text)}
+  .mfixrow .mt span{font-size:13px;color:var(--muted)}
+  .mfixrow .go{margin-left:auto;color:var(--dim)}
+  .dl{flex-direction:column;gap:8px}
+  .dl .btn{height:48px;width:100%;font-size:15px;border-radius:14px}
+  .cthread .acts{display:none}
+  .chat .composer{padding:12px 10px 8px 14px;border-radius:24px}
+  .chat .composer .ctx{display:none}
+  .chat .composer .ph{font-size:16px;padding:2px 0 10px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Боковая панель -->
+  <aside class="sb">
+    <div class="sb-top">
+      <div class="logo">
+        <span class="logo-mark"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></span>
+        Qyran
+      </div>
+      <button class="ibtn"><i class="ic i-left s18"></i></button>
+    </div>
+    <a class="sb-new" href="#"><i class="ic i-plus s18"></i>Новый чат<span class="kbd">⌘K</span></a>
+    <div class="sb-search"><i class="ic i-search s18"></i>Поиск по чатам</div>
+    <nav class="nav">
+      <a href="#" data-k="chat"><i class="ic i-chat s18"></i>Чат</a>
+      <a href="#" data-k="beyond" class="beyond"><i class="ic i-infinity s18"></i>За гранью ума<span class="new">MAX</span></a>
+      <a href="#" data-k="images"><i class="ic i-image s18"></i>Картинки</a>
+      <a href="#" data-k="video"><i class="ic i-film s18"></i>Видео</a>
+      <a href="#" data-k="music"><i class="ic i-music s18"></i>Музыка</a>
+      <a href="#" data-k="games"><i class="ic i-game s18"></i>Игры</a>
+      <a href="#" data-k="voice"><i class="ic i-wave s18"></i>Голос</a>
+      <a href="#" data-k="docs" class="on"><i class="ic i-file s18"></i>Документы</a>
+      <a href="#" data-k="research"><i class="ic i-globe s18"></i>Исследование</a>
+      <a href="#" data-k="agents"><i class="ic i-agent s18"></i>Агенты</a>
+    </nav>
+    <div class="sb-h">Сегодня</div>
+    <div class="hist">
+      <a href="#" class="on">Риски в договоре аренды склада</a>
+      <a href="#">План продаж на январь</a>
+      <a href="#">Перевод договора на казахский</a>
+      <div class="sb-h" style="padding-left:12px">Вчера</div>
+      <a href="#">Счёт-фактура от поставщика</a>
+      <a href="#">Сравнить тарифы доставки</a>
+      <a href="#">Отчёт по кассе за ноябрь.xlsx</a>
+      <div class="sb-h" style="padding-left:12px">7 дней</div>
+      <a href="#">Как открыть ТОО в Алматы</a>
+      <a href="#">Устав ТОО — проверить</a>
+    </div>
+    <div class="sb-user">
+      <span class="ava">А</span>
+      <div class="meta"><b>Александр</b><span>Qyran Pro</span></div>
+      <i class="ic i-gear s18"></i>
+    </div>
+  </aside>
+
+  <!-- Основная часть -->
+  <main class="main">
+    <div class="top">
+      <button class="model">Qyran 1 <span class="tag">Умный</span><i class="ic i-down s16"></i></button>
+      <span class="crumb"><i class="ic i-right s16"></i><b>Документы</b></span>
+      <span class="sp"></span>
+      <button class="btn btn-ghost"><i class="ic i-share s18"></i>Поделиться</button>
+      <button class="btn"><i class="ic i-star s16 gold"></i>Тарифы</button>
+    </div>
+    <div class="mtop">
+      <button class="ibtn"><i class="ic i-menu"></i></button>
+      <button class="model">Qyran 1 <span class="tag">Умный</span><i class="ic i-down s16"></i></button>
+      <button class="ibtn"><i class="ic i-pen"></i></button>
+    </div>
+
+    <div class="split">
+
+      <!-- Слева: документ -->
+      <section class="dv">
+        <div class="dv-h">
+          <span class="pdf">PDF</span>
+          <div class="dv-name"><b>Договор аренды склада.pdf</b><span>12 стр. · 2,4 МБ · <em>прочитан целиком</em></span></div>
+          <span class="sp"></span>
+          <div class="pgnav"><button class="ibtn"><i class="ic i-left s16"></i></button>стр.&nbsp;<b>4</b>&nbsp;из 12<button class="ibtn"><i class="ic i-right s16"></i></button></div>
+          <button class="ibtn"><i class="ic i-search s18"></i></button>
+          <button class="ibtn"><i class="ic i-download s18"></i></button>
+        </div>
+        <div class="thumbs">
+          <span class="th"><i></i>1</span>
+          <span class="th"><i></i>2</span>
+          <span class="th r"><i></i>3</span>
+          <span class="th on r"><i></i>4</span>
+          <span class="th"><i></i>5</span>
+          <span class="th"><i></i>6</span>
+          <span class="th r"><i></i>7</span>
+          <span class="th"><i></i>8</span>
+          <span class="th"><i></i>9</span>
+          <span class="th"><i></i>10</span>
+          <span class="th"><i></i>11</span>
+          <span class="th"><i></i>12</span>
+        </div>
+        <div class="stage">
+          <div class="paper">
+            <div class="run"><span>Договор аренды нежилого помещения № 14/26 от 01.12.2026</span><span>стр. 4</span></div>
+            <p>6.4. Арендатор вправе с письменного согласия Арендодателя производить перепланировку и улучшения Помещения. Неотделимые улучшения переходят в собственность Арендодателя без возмещения их стоимости.</p>
+            <p>6.5. Арендатор обязан обеспечить доступ представителей Арендодателя в Помещение для проверки его состояния в рабочее время по предварительному уведомлению.</p>
+            <p style="position:relative"><span class="mk r">4</span>6.6. <span class="wv">Арендодатель не несёт ответственности за сохранность имущества Арендатора, находящегося в Помещении, в том числе при пожаре, затоплении и хищении.</span></p>
+            <h5>7. ОТВЕТСТВЕННОСТЬ СТОРОН</h5>
+            <p>7.1. За неисполнение или ненадлежащее исполнение обязательств по настоящему Договору Стороны несут ответственность в соответствии с законодательством Республики Казахстан.</p>
+            <p class="hl"><span class="mk">1</span>7.2. <b>Штраф за просрочку внесения арендной платы составляет 0,5 % в день</b> от суммы задолженности за каждый день просрочки. Общий размер штрафа не ограничивается.</p>
+            <p>7.3. Арендодатель вправе удерживать из обеспечительного платежа суммы начисленных штрафов и иных платежей по настоящему Договору.</p>
+            <p>7.4. Уплата штрафа не освобождает Стороны от исполнения обязательств по настоящему Договору.</p>
+            <h5>8. ОБСТОЯТЕЛЬСТВА НЕПРЕОДОЛИМОЙ СИЛЫ</h5>
+            <p>8.1. Стороны освобождаются от ответственности за частичное или полное неисполнение обязательств, если оно явилось следствием обстоятельств непреодолимой силы: пожара, наводнения, землетрясения, военных действий, решений государственных органов.</p>
+            <p>8.2. Сторона, для которой создалась невозможность исполнения обязательств, обязана в течение 5 (пяти) рабочих дней письменно уведомить другую Сторону о наступлении таких обстоятельств.</p>
+            <p>8.3. Если обстоятельства непреодолимой силы длятся более 2 (двух) месяцев, каждая из Сторон вправе расторгнуть Договор без возмещения убытков.</p>
+            <div class="sign"><span>Арендодатель ____________</span><span>Арендатор ____________</span></div>
+            <div class="pop" style="left:178px;top:312px">
+              <div class="ph"><span class="lm"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></span>Риск 1<span class="sev hi">Высокий</span></div>
+              Нет потолка: за 30 дней просрочки — <b>+15 % к долгу</b>. Норма рынка — 0,1 % в день, максимум 10 %.
+            </div>
+          </div>
+          <div class="zoom"><button>+</button><span>100%</span><button>−</button></div>
+        </div>
+      </section>
+
+      <!-- Справа: чат -->
+      <section class="chat">
+        <div class="chat-h">
+          <div class="seg">
+            <a href="#" class="on"><i class="ic i-chat s16"></i>Чат</a>
+            <a href="#"><i class="ic i-book s16"></i>Пересказ</a>
+            <a href="#"><i class="ic i-shield s16"></i>Риски <span class="n">4</span></a>
+          </div>
+        </div>
+
+        <div class="mfile">
+          <span class="pdf">PDF</span>
+          <div class="dv-name"><b>Договор аренды склада.pdf</b><span>12 стр. · 2,4 МБ · найдено 4 риска</span></div>
+          <button class="ibtn"><i class="ic i-dots s18"></i></button>
+        </div>
+        <div class="mtabs">
+          <a href="#"><i class="ic i-file s18"></i>Документ</a>
+          <a href="#" class="on"><i class="ic i-chat s18"></i>Чат <span class="n">4 риска</span></a>
+        </div>
+
+        <div class="cthread">
+          <div class="u">Найди риски для меня как арендатора</div>
+          <div class="a">
+            <div class="am"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></div>
+            <div class="body">
+              <div class="think"><i class="ic i-check s16"></i>Прочитал <b>12 страниц</b> · 14 сек</div>
+              <p>Нашёл <strong>4 риска</strong>, два из них серьёзные.<span class="hide-m"> Остальное в норме: срок, депозит и порядок приёмки.</span></p>
+              <div class="risks">
+                <div class="rk hi"><span class="no">1</span><div class="tx"><b>Штраф 0,5 % в день без потолка</b><span class="pref">стр. 4</span><span class="d">За месяц просрочки — +15 % к долгу (п. 7.2).</span></div></div>
+                <div class="rk hi"><span class="no">2</span><div class="tx"><b>Могут выселить за 10 дней</b><span class="pref">стр. 7</span><span class="d">Арендодатель расторгает договор без причины (п. 9.2).</span></div></div>
+                <div class="rk md"><span class="no">3</span><div class="tx"><b>Плату поднимают раз в квартал</b><span class="pref">стр. 3</span><span class="d">В одностороннем порядке, без предела (п. 3.5).</span></div></div>
+                <div class="rk md extra"><span class="no">4</span><div class="tx"><b>Товар не защищён</b><span class="pref">стр. 4</span><span class="d">При пожаре и затоплении убытки — ваши (п. 6.6).</span></div></div>
+              </div>
+              <div class="fix">
+                <h4><i class="ic i-pen s16"></i>Что предложить изменить</h4>
+                <div class="fx"><em>п. 7.2</em><span><s>0,5 % в день</s> <span class="arr">→</span> <b>0,1 % в день, не более 10 %</b></span></div>
+                <div class="fx"><em>п. 9.2</em><span><s>10 дней</s> <span class="arr">→</span> <b>уведомление за 60 дней</b></span></div>
+                <div class="fx"><em>п. 3.5</em><span><s>раз в квартал</s> <span class="arr">→</span> <b>раз в год, не выше 10 %</b></span></div>
+              </div>
+              <a class="mfixrow" href="#"><span class="ci"><i class="ic i-pen s18"></i></span><div class="mt"><b>Что предложить изменить</b><span>3 правки: штраф, срок, повышение</span></div><i class="ic i-right s18 go"></i></a>
+              <div class="dl">
+                <button class="btn btn-gold"><i class="ic i-download s18"></i>Скачать исправленный договор (.docx)</button>
+                <button class="btn"><i class="ic i-translate s18"></i>Перевести на казахский</button>
+                <div class="acts">
+                <button class="ibtn"><i class="ic i-copy s18"></i></button>
+                <button class="ibtn"><i class="ic i-like s18"></i></button>
+                <button class="ibtn"><i class="ic i-dislike s18"></i></button>
+                <button class="ibtn"><i class="ic i-speaker s18"></i></button>
+                <button class="ibtn"><i class="ic i-refresh s18"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="composer dock-m">
+          <div class="ph">Спросите про этот договор…</div>
+          <div class="row">
+            <button class="tool"><i class="ic i-clip s18"></i></button>
+            <button class="tool on"><i class="ic i-brain s16"></i><span class="tl">Думать глубже</span></button>
+            <span class="sp"></span>
+            <button class="ibtn"><i class="ic i-mic"></i></button>
+            <button class="send"><i class="ic i-send s18"></i></button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

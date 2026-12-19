@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qyran — агент в приложениях</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  :root{--pdd:#E02E24}
+  .grid{display:grid;grid-template-columns:1fr 340px;gap:28px;max-width:1140px;margin:0 auto;padding:4px 28px 18px}
+  .col{min-width:0;display:flex;flex-direction:column;gap:16px}
+  .ph-h h1{font-size:24px;letter-spacing:-.3px;line-height:1.2}
+  .ph-h p{color:var(--muted);font-size:14.5px;margin-top:4px}
+  .say{align-self:flex-end;display:flex;align-items:center;gap:10px;max-width:90%;background:var(--surface2);border:1px solid var(--line);padding:11px 16px;border-radius:20px 20px 6px 20px}
+  .say .ic{color:var(--gold);flex:none}
+  .act{background:var(--surface);border:1px solid var(--line2);border-radius:20px;padding:16px}
+  .act-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .app-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;background:var(--c,var(--pdd));flex:none}
+  .act-h b{display:block;font-size:15px;line-height:1.2}
+  .act-h span{font-size:12.5px;color:var(--dim)}
+  .act-h .tm{margin-left:auto;font:600 13px var(--mono);color:var(--gold);background:var(--gold-soft);padding:3px 9px;border-radius:8px}
+  .st{display:flex;flex-direction:column;gap:7px;margin:4px 0 2px}
+  .st div{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+  .st .ic{color:var(--green)}
+  .st .now{color:var(--text);font-weight:600}
+  .spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(244,184,67,.25);border-top-color:var(--gold);flex:none}
+  .wait{width:16px;height:16px;border-radius:50%;border:2px dashed var(--line2);flex:none}
+  .st small{margin-left:auto;font:12px var(--mono);color:var(--dim)}
+  .res{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  .it{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px;position:relative}
+  .it.best{border-color:rgba(244,184,67,.55);box-shadow:0 0 0 3px rgba(244,184,67,.08)}
+  .it .tagb{position:absolute;top:12px;left:12px;font-size:10.5px;font-weight:700;color:#1A1205;background:var(--grad);padding:2px 7px;border-radius:99px;z-index:1}
+  .rug{height:86px;border-radius:10px;position:relative;overflow:hidden;background:var(--r1)}
+  .rug::before{content:"";position:absolute;inset:9px;border:3px solid var(--r2);border-radius:4px}
+  .rug::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:28px;margin:-14px 0 0 -22px;border-radius:50%;border:3px solid var(--r2);background:var(--r3)}
+  .it b{display:block;font-size:15px;margin-top:7px;color:#FF7A70}
+  .it b em{font-style:normal;color:var(--muted);font-size:12px;font-weight:500;margin-left:4px}
+  .it span{display:block;font-size:12px;color:var(--dim);line-height:1.35}
+  .btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .btns .btn{height:42px;border-radius:12px}
+  .safe{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;color:var(--dim)}
+  .safe .ic{color:var(--green)}
+  .apps{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .apps .lbl{font-size:13px;color:var(--dim);margin-right:4px}
+  .apps span.a{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px 0 5px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:13px;color:var(--muted)}
+  .apps span.a i{width:22px;height:22px;border-radius:7px;background:var(--c);display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:800;color:#fff}
+
+  .plan{background:linear-gradient(180deg,rgba(244,184,67,.08),var(--surface));border:1px solid rgba(244,184,67,.3);border-radius:18px;padding:13px 14px}
+  .pl-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .pl-h b{font-size:15px}
+  .qm2{width:26px;height:26px;border-radius:8px;background:var(--grad);display:grid;place-items:center;flex:none}
+  .qm2 svg{width:16px;height:16px}
+  .eta{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;color:#1A1205;background:var(--grad);padding:4px 11px;border-radius:99px}
+  .pl-steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px}
+  .pl-steps span{background:var(--surface2);border:1px solid var(--line);padding:4px 10px;border-radius:99px;color:var(--text)}
+  .pl-steps .ic{color:var(--gold)}
+  .pl-ok{display:flex;align-items:center;gap:6px;margin-top:9px;font-size:12.5px;color:var(--green)}
+  .act-h .left{margin-left:auto;font-size:13px;font-weight:600;color:var(--gold)}
+  .act-h .left+.tm{margin-left:8px}
+  .pbar{height:6px;border-radius:9px;background:var(--surface3);overflow:hidden;margin:0 0 10px}
+  .pbar i{display:block;height:100%;width:80%;background:var(--grad)}
+  .res{margin-top:10px}
+  .rug{height:70px}
+  @media (max-height:950px){.ph-h p{display:none}}
+  .act-h .app-ic,.sheet .sh .app-ic{color:#fff;font-size:12px}
+  .pgrid{align-content:start}
+  .col{gap:12px}
+  .apps span.a{height:30px}
+  /* Телефон с приложением */
+  .side{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .phone{width:310px;height:640px;border-radius:46px;border:10px solid #1E2330;background:#F4F4F6;box-shadow:0 30px 80px rgba(0,0,0,.6);position:relative;overflow:hidden;color:#222}
+  .scr{position:absolute;inset:0;display:flex;flex-direction:column}
+  .sbar{display:flex;justify-content:space-between;padding:12px 22px 4px;font-size:11.5px;font-weight:700;color:#111}
+  .qbar{margin:4px 10px 6px;display:flex;align-items:center;gap:8px;padding:7px 8px 7px 10px;border-radius:14px;background:#12151C;color:#ECEEF3;font-size:12px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  .qbar .qm{width:20px;height:20px;border-radius:6px;background:var(--grad);display:grid;place-items:center;flex:none}
+  .qbar .qm svg{width:13px;height:13px}
+  .qbar b{font-weight:600}
+  .qbar .stop{margin-left:auto;background:#E5484D;color:#fff;font-weight:700;font-size:11px;padding:4px 9px;border-radius:8px}
+  .ptop{background:#fff;padding:8px 10px 6px}
+  .psearch{display:flex;align-items:center;gap:6px;height:34px;border-radius:99px;border:2px solid var(--pdd);padding:0 4px 0 10px;font-size:13px;color:#333}
+  .psearch .ic{color:#999}
+  .psearch .go{margin-left:auto;background:var(--pdd);color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px}
+  .pfil{display:flex;gap:6px;margin-top:8px;font-size:12px;color:#555}
+  .pfil span{padding:4px 9px;border-radius:99px;background:#F2F2F4}
+  .pfil span.on{color:var(--pdd);background:#FDECEB;font-weight:700;position:relative}
+  .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;flex:1;overflow:hidden}
+  .pc{background:#fff;border-radius:10px;overflow:hidden;position:relative}
+  .pc .rug{height:108px;border-radius:0}
+  .pc .t{font-size:11.5px;color:#333;padding:5px 7px 0;line-height:1.3;height:31px;overflow:hidden}
+  .pc .p{padding:2px 7px 7px;font-size:15px;font-weight:800;color:var(--pdd)}
+  .pc .p small{font-size:10.5px;font-weight:500;color:#999;margin-left:3px}
+  .pc.sel{outline:3px solid var(--gold);outline-offset:-3px}
+  .pc.dim{opacity:.4}
+  .tap{position:absolute;width:54px;height:54px;border-radius:50%;border:3px solid var(--gold);background:rgba(244,184,67,.18);box-shadow:0 0 0 8px rgba(244,184,67,.12)}
+  .tip{position:absolute;background:#12151C;color:#F6D58A;font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:9px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+  .side p{font-size:13px;color:var(--dim);text-align:center;max-width:320px;line-height:1.5}
+  .side p b{color:var(--muted)}
+
+  .dock{padding:6px 24px 14px;position:relative;z-index:3}
+  .dock .bar{max-width:1084px;margin:0 auto;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line2);border-radius:99px;padding:8px 8px 8px 20px}
+  .dock .bar .ph{flex:1;color:var(--dim);font-size:15px}
+  .dock .bar .mic{width:46px;height:46px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#1A1205}
+
+  /* Телефон: сам экран приложения с Qyran поверх */
+  .mview{display:none}
+  @media (max-width:760px){
+    body{background:#F4F4F6}
+    .app{display:none}
+    .mview{display:block;position:fixed;inset:0;background:#F4F4F6;color:#222}
+    .mview .scr{position:absolute;inset:0}
+    .mview .sbar{padding:14px 22px 4px;font-size:13px}
+    .mview .qbar{margin:6px 10px 8px;padding:9px 10px 9px 12px;font-size:13px;border-radius:16px}
+    .mview .qbar .qm{width:24px;height:24px}
+    .mview .qbar .stop{font-size:12.5px;padding:6px 12px}
+    .mview .psearch{height:40px;font-size:14px}
+    .mview .pfil{font-size:13px}
+    .mview .pc .rug{height:120px}
+    .mview .pc .t{font-size:12.5px;height:34px}
+    .mview .pc .p{font-size:17px}
+    .sheet{position:absolute;left:0;right:0;bottom:0;background:#12151C;color:var(--text);border-radius:24px 24px 0 0;padding:10px 16px 16px;box-shadow:0 -14px 40px rgba(0,0,0,.35)}
+    .sheet::before{content:"";display:block;width:40px;height:5px;border-radius:9px;background:rgba(255,255,255,.18);margin:0 auto 10px}
+    .sheet .sh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+    .sheet .sh b{font-size:15px}
+    .sheet .sh span{font-size:12.5px;color:var(--dim);display:block}
+    .sheet .sh .tm{margin-left:auto;font:600 13px var(--mono);color:var(--gold)}
+    .mplan{display:flex;gap:4px;margin:2px 0 8px;font-size:11px}
+    .mplan span{flex:1;text-align:center;padding:5px 2px;border-radius:8px;background:var(--surface2);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .mplan span.d{color:var(--green);background:rgba(85,217,140,.1)}
+    .mplan span.c{color:#1A1205;background:var(--grad);font-weight:700}
+    .bar2{height:6px;border-radius:9px;background:var(--surface3);overflow:hidden;margin:4px 0 10px}
+    .bar2 i{display:block;height:100%;width:72%;background:var(--grad)}
+    .sheet .now{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;margin-bottom:12px}
+    .sheet .bb{display:flex;gap:8px}
+    .sheet .bb .btn{flex:1;height:48px;border-radius:14px;font-size:15px}
+    .sheet .safe{justify-content:center}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sb">
+    <div class="sb-top">
+      <div class="logo">
+        <span class="logo-mark"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></span>
+        Qyran
+      </div>
+      <button class="ibtn"><i class="ic i-left s18"></i></button>
+    </div>
+    <a class="sb-new" href="#"><i class="ic i-plus s18"></i>Новый чат<span class="kbd">⌘K</span></a>
+    <div class="sb-search"><i class="ic i-search s18"></i>Поиск по чатам</div>
+    <nav class="nav">
+      <a href="#" data-k="chat"><i class="ic i-chat s18"></i>Чат</a>
+      <a href="#" data-k="beyond" class="beyond"><i class="ic i-infinity s18"></i>За гранью ума<span class="new">MAX</span></a>
+      <a href="#" data-k="images"><i class="ic i-image s18"></i>Картинки</a>
+      <a href="#" data-k="video"><i class="ic i-film s18"></i>Видео</a>
+      <a href="#" data-k="music"><i class="ic i-music s18"></i>Музыка</a>
+      <a href="#" data-k="games"><i class="ic i-game s18"></i>Игры</a>
+      <a href="#" data-k="voice"><i class="ic i-wave s18"></i>Голос</a>
+      <a href="#" data-k="calls"><i class="ic i-phone s18"></i>Звонки и сообщения</a>
+      <a href="#" data-k="docs"><i class="ic i-file s18"></i>Документы</a>
+      <a href="#" data-k="research"><i class="ic i-globe s18"></i>Исследование</a>
+      <a href="#" data-k="agents" class="on"><i class="ic i-agent s18"></i>Агенты</a>
+    </nav>
+    <div class="sb-h">Сегодня</div>
+    <div class="hist">
+      <a href="#" class="on">Ковры на Pinduoduo</a>
+      <a href="#">План продаж на январь</a>
+      <a href="#">Скрипт для учёта склада</a>
+    </div>
+    <div class="sb-user">
+      <span class="ava">А</span>
+      <div class="meta"><b>Александр</b><span>Qyran Pro</span></div>
+      <i class="ic i-gear s18"></i>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <button class="model">Qyran 1 <span class="tag">Агент</span><i class="ic i-down s16"></i></button>
+      <span class="sp"></span>
+      <button class="ibtn b"><i class="ic i-globe"></i></button>
+      <button class="btn"><i class="ic i-phone s16"></i>Телефон: iPhone Александра</button>
+    </div>
+
+    <div class="scroll">
+      <div class="grid">
+        <div class="col">
+          <div class="ph-h">
+            <h1>Агент сам работает в приложениях</h1>
+            <p>Скажите, в каком приложении что найти, — Qyran скажет план и время, откроет приложение и сделает всё сам.</p>
+          </div>
+          <div class="apps">
+            <span class="lbl">Работает в любых приложениях:</span>
+            <span class="a"><i style="--c:#E02E24">PDD</i>Pinduoduo</span>
+            <span class="a"><i style="--c:#F14635">K</i>Kaspi</span>
+            <span class="a"><i style="--c:#23B0A6">OLX</i>OLX</span>
+            <span class="a"><i style="--c:#FF6A00">16</i>1688</span>
+            <span class="a"><i style="--c:#A73AFD">WB</i>Wildberries</span>
+            <span class="a"><i style="--c:#FF5000">TB</i>Taobao</span>
+            <span class="a"><i style="--c:#2BBF5B">2G</i>2ГИС</span>
+            <span class="a"><i style="--c:#D62976">IG</i>Instagram</span>
+            <span class="a"><i style="--c:#3A3F4C">+</i>любое другое</span>
+          </div>
+
+          <div class="say"><i class="ic i-mic s18"></i>Найди в Pinduoduo ковёр 160×230 дешевле ¥40 при заказе 50 шт, отзывов больше 100</div>
+
+          <div class="plan">
+            <div class="pl-h"><span class="qm2"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></span><b>Понял. Вот что сделаю</b><span class="eta"><i class="ic i-clock s16"></i>займёт ≈ 3 мин</span></div>
+            <div class="pl-steps"><span>Открою Pinduoduo</span><i class="ic i-right s16"></i><span>Найду ковры 160×230</span><i class="ic i-right s16"></i><span>Оставлю отзывы 100+</span><i class="ic i-right s16"></i><span>Проверю цену при 50 шт</span><i class="ic i-right s16"></i><span>Пришлю 5 лучших</span></div>
+            <div class="pl-ok"><i class="ic i-check s16"></i>Вы: «Да, начинай»</div>
+          </div>
+          <div class="act">
+            <div class="act-h">
+              <span class="app-ic">PDD</span>
+              <div><b>Работаю в Pinduoduo</b><span>Шаг 4 из 5 · на вашем телефоне</span></div>
+              <span class="left">осталось ≈ 40 с</span><span class="tm">2:41</span>
+            </div>
+            <div class="pbar"><i></i></div>
+            <div class="st">
+              <div><i class="ic i-check s16"></i>Открыл приложение, ищу «地毯 160×230»<small>0:09</small></div>
+              <div><i class="ic i-check s16"></i>Фильтр: отзывы ≥ 100, сортировка по цене<small>0:31</small></div>
+              <div><i class="ic i-check s16"></i>Проверил 38 продавцов, 12 подходят<small>1:58</small></div>
+              <div class="now"><span class="spin"></span>Смотрю цену при 50 шт и фото покупателей · 9 из 12</div>
+              <div><span class="wait"></span>Собрать лучшие 5 и прислать вам</div>
+            </div>
+            <div class="res hide-res">
+              <div class="it best"><span class="tagb">Лучший</span><div class="rug" style="--r1:#8E1F2B;--r2:#E9C46A;--r3:#5B1220"></div><b>¥34,5<em>≈ 2 330 ₸</em></b><span>4,9 · 2,1 тыс. отзывов<br>при 50 шт</span></div>
+              <div class="it"><div class="rug" style="--r1:#1F3A5F;--r2:#C9D6E8;--r3:#142842"></div><b>¥37,9<em>≈ 2 560 ₸</em></b><span>4,8 · 860 отзывов<br>при 50 шт</span></div>
+              <div class="it"><div class="rug" style="--r1:#2F4A3A;--r2:#D8C9A3;--r3:#1E3327"></div><b>¥39,0<em>≈ 2 630 ₸</em></b><span>4,8 · 410 отзывов<br>при 50 шт</span></div>
+            </div>
+            <div class="btns">
+              <button class="btn btn-gold"><i class="ic i-plus s16"></i>Добавить в закуп</button>
+              <button class="btn"><i class="ic i-table s16"></i>Таблица всех 12</button>
+              <button class="btn btn-ghost"><i class="ic i-pause s16"></i>Пауза</button>
+            </div>
+            <div class="safe"><i class="ic i-shield s16"></i>Без вашего «да» агент ничего не оплатит. Код из SMS вводите только вы.</div>
+          </div>
+
+        </div>
+
+        <div class="side">
+          <div class="phone">
+            <div class="scr">
+              <div class="sbar"><span>19:52</span><span>5G · 78 %</span></div>
+              <div class="qbar"><span class="qm"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></span><b>Qyran ищет</b>· 4 из 5<span class="stop">Стоп</span></div>
+              <div class="ptop">
+                <div class="psearch"><i class="ic i-search s16"></i>地毯 160×230 客厅<span class="go">搜索</span></div>
+                <div class="pfil"><span>综合</span><span>销量</span><span class="on">价格 ↑</span><span class="on">评价 100+</span></div>
+              </div>
+              <div class="pgrid" style="position:relative">
+                <div class="pc sel"><div class="rug" style="--r1:#8E1F2B;--r2:#E9C46A;--r3:#5B1220"></div><div class="t">北欧客厅地毯 160×230 加厚</div><div class="p">¥34.5<small>2.1万评</small></div></div>
+                <div class="pc"><div class="rug" style="--r1:#1F3A5F;--r2:#C9D6E8;--r3:#142842"></div><div class="t">复古波斯地毯 客厅卧室</div><div class="p">¥37.9<small>860评</small></div></div>
+                <div class="pc dim"><div class="rug" style="--r1:#B9B2A6;--r2:#ECE6DA;--r3:#9C9488"></div><div class="t">简约家用地垫 只有12评</div><div class="p">¥29.9<small>12评</small></div></div>
+                <div class="pc"><div class="rug" style="--r1:#2F4A3A;--r2:#D8C9A3;--r3:#1E3327"></div><div class="t">加厚卧室地毯 可水洗</div><div class="p">¥39.0<small>410评</small></div></div>
+                <span class="tap" style="left:96px;top:60px"></span>
+                <span class="tip" style="left:40px;top:22px">Открываю «цена при 50 шт»</span>
+              </div>
+            </div>
+          </div>
+          <p><b>Qyran нажимает и листает за вас</b> прямо в приложении на телефоне. Золотой кружок показывает, куда он нажимает. Остановить можно в любой момент.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dock">
+      <div class="bar">
+        <i class="ic i-agent s18 gold"></i>
+        <span class="ph">Скажите: «Найди в Kaspi…», «Сравни цены на OLX…»</span>
+        <span class="mic"><i class="ic i-mic s24"></i></span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Вид на телефоне: приложение Pinduoduo, Qyran поверх -->
+<div class="mview">
+  <div class="scr">
+    <div class="sbar"><span>19:52</span><span>5G · 78 %</span></div>
+    <div class="qbar"><span class="qm"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></span><b>Qyran ищет ковры</b>· шаг 4 из 5<span class="stop">Стоп</span></div>
+    <div class="ptop">
+      <div class="psearch"><i class="ic i-search s16"></i>地毯 160×230 客厅<span class="go">搜索</span></div>
+      <div class="pfil"><span>综合</span><span>销量</span><span class="on">价格 ↑</span><span class="on">评价 100+</span></div>
+    </div>
+    <div class="pgrid" style="position:relative">
+      <div class="pc sel"><div class="rug" style="--r1:#8E1F2B;--r2:#E9C46A;--r3:#5B1220"></div><div class="t">北欧客厅地毯 160×230 加厚</div><div class="p">¥34.5<small>2.1万评</small></div></div>
+      <div class="pc"><div class="rug" style="--r1:#1F3A5F;--r2:#C9D6E8;--r3:#142842"></div><div class="t">复古波斯地毯 客厅卧室</div><div class="p">¥37.9<small>860评</small></div></div>
+      <div class="pc dim"><div class="rug" style="--r1:#B9B2A6;--r2:#ECE6DA;--r3:#9C9488"></div><div class="t">简约家用地垫 只有12评</div><div class="p">¥29.9<small>12评</small></div></div>
+      <div class="pc"><div class="rug" style="--r1:#2F4A3A;--r2:#D8C9A3;--r3:#1E3327"></div><div class="t">加厚卧室地毯 可水洗</div><div class="p">¥39.0<small>410评</small></div></div>
+      <span class="tap" style="left:70px;top:56px"></span>
+      <span class="tip" style="left:96px;top:20px">Открываю «цена при 50 шт»</span>
+    </div>
+    <div class="sheet">
+      <div class="sh"><span class="app-ic" style="width:36px;height:36px">PDD</span><div><b>Работаю в Pinduoduo</b><span>Шаг 4 из 5 · подходят 12 из 38</span></div><span class="tm">≈ 40 с</span></div>
+      <div class="mplan"><span class="d">Открыть</span><span class="d">Найти</span><span class="d">Отзывы</span><span class="c">Цена ×50</span><span>Итог</span></div>
+      <div class="bar2"><i></i></div>
+      <div class="now"><span class="spin"></span>Цена при 50 шт и фото · 9 из 12</div>
+      <div class="bb">
+        <button class="btn"><i class="ic i-pause s16"></i>Пауза</button>
+        <button class="btn btn-gold"><i class="ic i-table s16"></i>Что уже нашёл</button>
+      </div>
+      <div class="safe"><i class="ic i-shield s16"></i>Без вашего «да» ничего не оплатит</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

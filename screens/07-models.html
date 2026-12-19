@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qyran — выбор модели</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* затемнение страницы под меню */
+  .dim-bg{position:fixed;inset:0;z-index:8;background:rgba(4,5,9,.55)}
+  .top,.mtop{z-index:auto}
+  .model.open{position:relative;z-index:9;background:var(--surface2);box-shadow:0 0 0 1px var(--line2)}
+  .model.open .tag:not(.mx){background:var(--surface3);color:var(--text)}
+  .model.open .i-down{transform:rotate(180deg);color:var(--text)}
+
+  /* меню моделей */
+  .mm{position:absolute;z-index:10;top:60px;left:20px;width:424px;background:#161A23;border:1px solid var(--line2);
+    border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.3);padding:8px}
+  .mm .grab{display:none}
+  .mm-h{display:flex;align-items:center;justify-content:space-between;padding:8px 12px 8px;font-size:12px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.6px}
+  .mm-h .x{display:none}
+  .mo{display:flex;align-items:center;gap:13px;padding:10px 12px;border-radius:14px;border:1px solid transparent}
+  .mo.on{background:var(--surface2);border-color:rgba(244,184,67,.28)}
+  .mo .t{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;
+    background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+  .mo.ultra .t{background:var(--grad);color:#1A1205;box-shadow:0 4px 14px rgba(244,184,67,.3)}
+  .mo .tx{min-width:0;flex:1;line-height:1.3}
+  .mo .tx b{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600}
+  .mo .tx>span{display:block;font-size:12.5px;color:var(--dim);margin-top:2px}
+  .mo .ok{width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1A1205;display:grid;place-items:center;flex:none}
+  .mo .lock{color:var(--dim);flex:none}
+  .bd{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;letter-spacing:.2px}
+  .bd.pro{background:rgba(169,139,255,.16);color:#C4B1FF}
+  .bd.ul{background:var(--grad);color:#1A1205}
+
+  /* «За гранью ума» */
+  .mo.beyond{margin-top:4px;border-color:rgba(197,139,255,.38);
+    background:linear-gradient(135deg,rgba(250,208,106,.10),rgba(197,139,255,.12)),#1A1C2A;
+    box-shadow:0 0 0 1px rgba(250,208,106,.10) inset,0 8px 30px rgba(197,139,255,.20),0 0 40px rgba(244,184,67,.08)}
+  .mo.beyond .t{background:linear-gradient(135deg,#FAD06A,#C58BFF);color:#1A1205;box-shadow:0 0 22px rgba(197,139,255,.45)}
+  .mo.beyond .tx b{font-size:15px}
+  .mo.beyond .tx>span{color:var(--muted)}
+  .mo.beyond .lim{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:11.5px;color:var(--dim)}
+  .mo.beyond .lim i{display:block;flex:1;max-width:120px;height:4px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+  .mo.beyond .lim i::after{content:"";display:block;width:85%;height:100%;background:linear-gradient(90deg,#FAD06A,#C58BFF)}
+  .mo.beyond .ok{background:linear-gradient(135deg,#FAD06A,#C58BFF)}
+  .bd.max{background:linear-gradient(135deg,#FAD06A,#C58BFF);color:#1A1205;box-shadow:0 0 12px rgba(197,139,255,.4)}
+  .model .tag.mx{background:linear-gradient(135deg,#FAD06A,#C58BFF);color:#1A1205}
+  .mm hr{border:0;border-top:1px solid var(--line);margin:6px 10px}
+  .opt{display:flex;align-items:center;gap:13px;padding:9px 12px;border-radius:12px}
+  .opt>.ic{color:var(--muted);width:38px;flex:none}
+  .opt .tx{flex:1;line-height:1.3}
+  .opt .tx b{display:block;font-size:14px;font-weight:500}
+  .opt .tx span{font-size:12.5px;color:var(--dim)}
+  .cmp{display:flex;align-items:center;gap:13px;padding:11px 12px;border-radius:12px;color:var(--gold);font-weight:600;font-size:14px}
+  .cmp>.ic:first-child{width:38px}
+  .cmp .r{margin-left:auto;color:var(--dim)}
+
+  @media (max-width:760px){
+    .dim-bg{background:rgba(3,4,8,.66)}
+    .mm{position:fixed;top:auto;left:0;right:0;bottom:0;width:auto;border-radius:28px 28px 0 0;padding:8px 12px 26px;
+      border-bottom:0;border-left:0;border-right:0;background:#151922;box-shadow:0 -20px 60px rgba(0,0,0,.6)}
+    .mm .grab{display:block;width:40px;height:5px;border-radius:99px;background:rgba(255,255,255,.22);margin:2px auto 8px}
+    .mm-h{padding:4px 6px 10px 8px;font-size:17px;font-weight:700;color:var(--text);text-transform:none;letter-spacing:0}
+    .mm-h .x{display:grid;width:34px;height:34px;border-radius:50%;background:var(--surface2);place-items:center;color:var(--muted)}
+    .mo{padding:11px 12px;gap:14px;border-radius:16px}
+    .mo .t{width:42px;height:42px;border-radius:13px}
+    .mo .tx b{font-size:16px}
+    .mo .tx>span{font-size:13.5px}
+    .opt{padding:10px 12px;gap:14px}
+    .opt>.ic{width:42px}
+    .opt .tx b{font-size:15.5px}
+    .opt .tx span{font-size:13px}
+    .cmp{justify-content:center;margin:6px 0 0;height:50px;border-radius:14px;background:var(--surface2);font-size:15.5px}
+    .cmp>.ic:first-child{width:auto}
+    .mm hr.last{display:none}
+    .cmp .r{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Боковая панель -->
+  <aside class="sb">
+    <div class="sb-top">
+      <div class="logo">
+        <span class="logo-mark"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></span>
+        Qyran
+      </div>
+      <button class="ibtn"><i class="ic i-left s18"></i></button>
+    </div>
+    <a class="sb-new" href="#"><i class="ic i-plus s18"></i>Новый чат<span class="kbd">⌘K</span></a>
+    <div class="sb-search"><i class="ic i-search s18"></i>Поиск по чатам</div>
+    <nav class="nav">
+      <a href="#" data-k="chat" class="on"><i class="ic i-chat s18"></i>Чат</a>
+      <a href="#" data-k="beyond" class="beyond"><i class="ic i-infinity s18"></i>За гранью ума<span class="new">MAX</span></a>
+      <a href="#" data-k="images"><i class="ic i-image s18"></i>Картинки</a>
+      <a href="#" data-k="video"><i class="ic i-film s18"></i>Видео</a>
+      <a href="#" data-k="music"><i class="ic i-music s18"></i>Музыка</a>
+      <a href="#" data-k="games"><i class="ic i-game s18"></i>Игры</a>
+      <a href="#" data-k="voice"><i class="ic i-wave s18"></i>Голос</a>
+      <a href="#" data-k="docs"><i class="ic i-file s18"></i>Документы</a>
+      <a href="#" data-k="research"><i class="ic i-globe s18"></i>Исследование</a>
+      <a href="#" data-k="agents"><i class="ic i-agent s18"></i>Агенты</a>
+    </nav>
+    <div class="sb-h">Сегодня</div>
+    <div class="hist">
+      <a href="#">План продаж на январь</a>
+      <a href="#">Перевод договора на казахский</a>
+      <a href="#">Скрипт для учёта склада</a>
+      <div class="sb-h" style="padding-left:12px">Вчера</div>
+      <a href="#">Идеи для рилс про ковры</a>
+      <a href="#">Сравнить тарифы доставки</a>
+      <a href="#">Рецепт плова на 10 человек</a>
+      <div class="sb-h" style="padding-left:12px">7 дней</div>
+      <a href="#">Как открыть ТОО в Алматы</a>
+      <a href="#">Логотип для кофейни</a>
+      <a href="#">Разбор отчёта за ноябрь</a>
+    </div>
+    <div class="sb-user">
+      <span class="ava">А</span>
+      <div class="meta"><b>Александр</b><span>Qyran Pro</span></div>
+      <i class="ic i-gear s18"></i>
+    </div>
+  </aside>
+
+  <!-- Основная часть -->
+  <main class="main has-dock">
+    <div class="top">
+      <button class="model open">Qyran <span class="tag mx">За гранью ума</span><i class="ic i-down s16"></i></button>
+      <span class="sp"></span>
+      <button class="btn btn-ghost"><i class="ic i-translate s18"></i>RU</button>
+      <button class="btn"><i class="ic i-star s16 gold"></i>Тарифы</button>
+    </div>
+    <div class="mtop">
+      <button class="ibtn"><i class="ic i-menu"></i></button>
+      <button class="model open">Qyran <span class="tag mx">За гранью ума</span><i class="ic i-down s16"></i></button>
+      <button class="ibtn"><i class="ic i-pen"></i></button>
+    </div>
+
+    <!-- Меню выбора модели (на телефоне — шторка снизу) -->
+    <div class="mm">
+      <div class="grab"></div>
+      <div class="mm-h">Модель<span class="x"><i class="ic i-x s18"></i></span></div>
+
+      <div class="mo" style="--c:#7AB0FF">
+        <span class="t"><i class="ic i-bolt s18"></i></span>
+        <div class="tx"><b>Qyran 1 Быстрый</b><span>Мгновенные ответы на простые вопросы</span></div>
+      </div>
+      <div class="mo" style="--c:#F4B843">
+        <span class="t"><i class="ic i-sparkles s18"></i></span>
+        <div class="tx"><b>Qyran 1 Умный</b><span>Думает, когда нужно<span class="hide-m"> — на каждый день</span></span></div>
+      </div>
+      <div class="mo" style="--c:#A98BFF">
+        <span class="t"><i class="ic i-brain s18"></i></span>
+        <div class="tx"><b>Qyran 1 Глубокий <span class="bd pro">Pro</span></b><span>Долго думает над сложными задачами</span></div>
+      </div>
+      <div class="mo ultra" style="--c:#F4B843">
+        <span class="t"><i class="ic i-star s18"></i></span>
+        <div class="tx"><b>Qyran 1 Ultra <span class="bd ul">Ultra</span></b><span>Самый сильный — для кода и науки</span></div>
+        <i class="ic i-lock s16 lock"></i>
+      </div>
+      <div class="mo beyond on">
+        <span class="t"><i class="ic i-infinity s24"></i></span>
+        <div class="tx"><b>Qyran За гранью ума <span class="bd max">MAX</span></b><span>Без предела: думает сколько нужно, сотни мыслей параллельно, сам себя проверяет</span>
+          <div class="lim"><i></i>Осталось 17 из 20 на сегодня</div></div>
+        <span class="ok"><i class="ic i-check s16"></i></span>
+      </div>
+
+      <hr>
+      <div class="opt">
+        <i class="ic i-book s18"></i>
+        <div class="tx"><b>Память о вас</b><span>Помнит ваши дела и привычки</span></div>
+        <span class="toggle on"></span>
+      </div>
+      <div class="opt">
+        <i class="ic i-globe s18"></i>
+        <div class="tx"><b>Поиск в интернете</b><span>Свежие цены, новости и ссылки</span></div>
+        <span class="toggle"></span>
+      </div>
+      <hr class="last">
+      <a class="cmp" href="#"><i class="ic i-chart s18"></i>Сравнить модели<i class="ic i-right s16 r"></i></a>
+    </div>
+
+    <div class="scroll">
+      <div class="wrap">
+        <section class="hero">
+          <div class="mark"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></div>
+          <h1>Добрый вечер, Александр.<br>Чем <em>помочь</em> сегодня?</h1>
+          <p>Спросите, загрузите файл или скажите голосом — Qyran ответит на русском, казахском и английском.</p>
+        </section>
+
+        <div class="composer dock-m">
+          <div class="ph">Спросите что угодно…</div>
+          <div class="row">
+            <button class="tool"><i class="ic i-plus s18"></i></button>
+            <button class="tool"><i class="ic i-globe s16"></i><span class="tl">Поиск</span></button>
+            <button class="tool on"><i class="ic i-brain s16"></i><span class="tl">Думать глубже</span></button>
+            <button class="tool hide-m"><i class="ic i-image s16"></i><span class="tl">Картинка</span></button>
+            <span class="sp"></span>
+            <button class="ibtn"><i class="ic i-mic"></i></button>
+            <button class="voice"><i class="ic i-wave s18"></i></button>
+          </div>
+        </div>
+
+        <div class="chips">
+          <span class="chip" style="--c:#A98BFF"><i class="ic i-image s16"></i>Создать картинку</span>
+          <span class="chip" style="--c:#7AB0FF"><i class="ic i-file s16"></i>Разобрать документ</span>
+          <span class="chip"><i class="ic i-globe s16"></i>Глубокое исследование</span>
+          <span class="chip" style="--c:#55D98C"><i class="ic i-code s16"></i>Написать код</span>
+          <span class="chip" style="--c:#FF8FA3"><i class="ic i-chart s16"></i>Посчитать бизнес</span>
+        </div>
+
+        <div class="cards">
+          <div class="card"><div class="ci"><i class="ic i-brain"></i></div><b>Думает перед ответом</b><span>Проверяет себя по шагам и показывает ход мысли</span></div>
+          <div class="card" style="--c:#7AB0FF"><div class="ci"><i class="ic i-globe"></i></div><b>Знает свежие новости</b><span>Ищет в интернете и даёт ссылки на источники</span></div>
+          <div class="card" style="--c:#A98BFF"><div class="ci"><i class="ic i-video"></i></div><b>Рисует и снимает</b><span>Картинки, логотипы и короткие ролики по тексту</span></div>
+          <div class="card" style="--c:#55D98C"><div class="ci"><i class="ic i-agent"></i></div><b>Делает дела сам</b><span>Агент заполняет таблицы, пишет письма, ищет товары</span></div>
+          <div class="card hide-m" style="--c:#FF8FA3"><div class="ci"><i class="ic i-wave"></i></div><b>Говорит голосом</b><span>Живой разговор без кнопок, как по телефону</span></div>
+          <div class="card hide-m"><div class="ci"><i class="ic i-book"></i></div><b>Помнит вас</b><span>Запоминает ваши дела, магазин и привычки</span></div>
+        </div>
+        <div class="note">Qyran может ошибаться. Важные данные проверяйте.</div>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="dim-bg"></div>
+</body>
+</html>

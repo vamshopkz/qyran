@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qyran — тарифы</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  :root{--mx:linear-gradient(135deg,#FAD06A,#C58BFF)}
+  .pr{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 26px 18px;position:relative}
+  .pr-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:2px 2px 18px}
+  .pr-h h1{font-size:30px;line-height:1.15;letter-spacing:-.6px}
+  .pr-h p{color:var(--muted);font-size:14.5px;margin-top:6px;display:flex;align-items:center;gap:8px}
+  .pr-h p .ic{color:var(--gold)}
+  .per{display:inline-flex;padding:4px;background:var(--surface);border:1px solid var(--line2);border-radius:14px;gap:2px}
+  .per a{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:10px;color:var(--muted);font-weight:600;font-size:14.5px}
+  .per a.on{background:var(--surface3);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+  .per .off{font-size:11.5px;font-weight:700;color:#0B2415;background:var(--green);padding:1px 7px;border-radius:99px}
+
+  .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:stretch}
+  .pl{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px 18px 16px;display:flex;flex-direction:column}
+  .pl .hd{display:flex;align-items:center;gap:10px}
+  .pl .t{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--surface2);color:var(--muted);flex:none}
+  .pl h2{font-size:19px;font-weight:700;letter-spacing:-.2px}
+  .pl .cur{margin-left:auto;font-size:11px;font-weight:700;color:var(--green);background:rgba(85,217,140,.12);padding:2px 8px;border-radius:99px}
+  .pl .ds{color:var(--dim);font-size:13px;margin-top:8px;min-height:20px}
+  .pl .pz{display:flex;align-items:baseline;gap:6px;margin-top:12px;white-space:nowrap}
+  .pl .pz b{font-size:34px;font-weight:750;letter-spacing:-1px;line-height:1}
+  .pl .pz .from{font-size:15px;font-weight:600;color:var(--muted);margin-right:-2px}
+  .pl .pz span{color:var(--dim);font-size:13.5px}
+  .pl .yr{font-size:12.5px;color:var(--dim);margin-top:6px;min-height:18px}
+  .pl .yr em{font-style:normal;color:var(--green);font-weight:600}
+  .pl .cta{margin-top:14px;height:44px;width:100%;border-radius:13px;font-size:14.5px}
+  .pl .cta.dis{color:var(--dim);background:var(--surface2);border-color:transparent}
+  .pl .lbl{font-size:11.5px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.6px;margin:16px 0 9px}
+  .ft{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.35}
+  .ft li{display:flex;gap:9px;color:var(--muted)}
+  .ft li>.ic{margin-top:1px;color:var(--green);width:17px;height:17px}
+  .ft li b{color:var(--text);font-weight:600}
+  .ft li.no{color:var(--dim)}
+  .ft li.no>.ic{color:var(--dim)}
+  .ft li.mx{color:#EADCF7}
+  .ft li.mx>.ic{background:var(--mx)}
+  .ft li.mx b{background:var(--mx);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* Pro — золотая рамка */
+  .pl.pro{border:1.5px solid transparent;background:linear-gradient(180deg,#1B1A17,#15181F 45%) padding-box,var(--grad) border-box;
+    box-shadow:0 18px 60px rgba(244,184,67,.16),0 0 0 6px rgba(244,184,67,.04)}
+  .pl.pro .t{background:var(--grad);color:#1A1205}
+  .pl.pro .ft li>.ic{color:var(--gold)}
+  .pl.pro .ft li.mx>.ic{color:inherit}
+  .pop{position:absolute;top:-12px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 12px;border-radius:99px;
+    background:var(--grad);color:#1A1205;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 4px 16px rgba(244,184,67,.35)}
+  /* Ultra — золото-фиолет */
+  .pl.ul{background:radial-gradient(120% 60% at 100% 0%,rgba(197,139,255,.12),transparent 60%),var(--surface);border-color:rgba(197,139,255,.25)}
+  .pl.ul .t{background:var(--mx);color:#1A1205}
+  .btn-mx{border:1.5px solid transparent;background:linear-gradient(#1C1A26,#1C1A26) padding-box,var(--mx) border-box;color:#F3E6FF}
+  .pl.biz .t{color:var(--blue);background:rgba(122,176,255,.14)}
+
+  .pay{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+  .pay .lb{font-weight:600;color:var(--text);margin-right:4px}
+  .pm{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 6px;border-radius:10px;background:var(--surface2);border:1px solid var(--line);color:var(--text);font-weight:500}
+  .pm .lg{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff}
+  .pay .sp{flex:1}
+  .pay .nt{display:flex;align-items:center;gap:7px;color:var(--dim);font-size:13px}
+  .pay .nt .ic{color:var(--green)}
+
+  .mtop .ttl{flex:1;text-align:center;font-weight:700;font-size:17px}
+
+  @media (max-width:760px){
+    .main{overflow:hidden}
+    .pr{padding:0 14px 120px;overflow:hidden}
+    .pr-h{flex-direction:column;align-items:stretch;padding:4px 0 18px;gap:0}
+    .pr-h h1,.pr-h p{display:none}
+    .per{display:grid;grid-template-columns:1fr 1fr;border-radius:16px}
+    .per a{justify-content:center;height:42px;font-size:15px;border-radius:12px}
+    .plans{display:flex;flex-direction:column;gap:14px}
+    .pl.pro{order:-3}.pl.ul{order:-2}.pl.biz{order:-1}
+    .pl{padding:18px 16px 16px;border-radius:22px}
+    .pl h2{font-size:20px}
+    .pl .pz b{font-size:36px}
+    .pl .cta{height:50px;font-size:16px;border-radius:14px}
+    .ft{font-size:14.5px;gap:9px}
+    .ft li>.ic{width:18px;height:18px}
+    .pay{position:fixed;left:0;right:0;bottom:0;z-index:6;margin:0;border-radius:22px 22px 0 0;border-bottom:0;padding:12px 14px 18px;flex-wrap:wrap;gap:8px;
+      background:#12151D;box-shadow:0 -18px 40px 6px rgba(10,12,17,.85);justify-content:center}
+    .pay .lb,.pay .sp{display:none}
+    .pay .nt{width:100%;justify-content:center;font-size:12.5px;order:-1;margin-bottom:2px}
+    .pm{height:34px;font-size:13.5px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Боковая панель -->
+  <aside class="sb">
+    <div class="sb-top">
+      <div class="logo">
+        <span class="logo-mark"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></span>
+        Qyran
+      </div>
+      <button class="ibtn"><i class="ic i-left s18"></i></button>
+    </div>
+    <a class="sb-new" href="#"><i class="ic i-plus s18"></i>Новый чат<span class="kbd">⌘K</span></a>
+    <div class="sb-search"><i class="ic i-search s18"></i>Поиск по чатам</div>
+    <nav class="nav">
+      <a href="#" data-k="chat"><i class="ic i-chat s18"></i>Чат</a>
+      <a href="#" data-k="beyond" class="beyond"><i class="ic i-infinity s18"></i>За гранью ума<span class="new">MAX</span></a>
+      <a href="#" data-k="images"><i class="ic i-image s18"></i>Картинки</a>
+      <a href="#" data-k="video"><i class="ic i-film s18"></i>Видео</a>
+      <a href="#" data-k="music"><i class="ic i-music s18"></i>Музыка</a>
+      <a href="#" data-k="games"><i class="ic i-game s18"></i>Игры</a>
+      <a href="#" data-k="voice"><i class="ic i-wave s18"></i>Голос</a>
+      <a href="#" data-k="docs"><i class="ic i-file s18"></i>Документы</a>
+      <a href="#" data-k="research"><i class="ic i-globe s18"></i>Исследование</a>
+      <a href="#" data-k="agents"><i class="ic i-agent s18"></i>Агенты</a>
+    </nav>
+    <div class="sb-h">Сегодня</div>
+    <div class="hist">
+      <a href="#">План продаж на январь</a>
+      <a href="#">Перевод договора на казахский</a>
+      <a href="#">Скрипт для учёта склада</a>
+      <div class="sb-h" style="padding-left:12px">Вчера</div>
+      <a href="#">Идеи для рилс про ковры</a>
+      <a href="#">Сравнить тарифы доставки</a>
+      <a href="#">Рецепт плова на 10 человек</a>
+    </div>
+    <div class="sb-user" style="border-color:rgba(244,184,67,.35);background:linear-gradient(135deg,rgba(244,184,67,.08),transparent),var(--surface)">
+      <span class="ava">А</span>
+      <div class="meta"><b>Александр</b><span>Qyran Pro</span></div>
+      <i class="ic i-gear s18"></i>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <button class="btn btn-ghost"><i class="ic i-left s18"></i>Назад в чат</button>
+      <span class="sp"></span>
+      <button class="btn btn-ghost"><i class="ic i-translate s18"></i>RU</button>
+      <button class="btn btn-ghost"><i class="ic i-chat s18"></i>Вопрос по оплате</button>
+    </div>
+    <div class="mtop">
+      <button class="ibtn"><i class="ic i-left"></i></button>
+      <div class="ttl">Тарифы</div>
+      <button class="ibtn"><i class="ic i-x"></i></button>
+    </div>
+
+    <div class="pr">
+      <div class="pr-h">
+        <div>
+          <h1>Тарифы <span class="grad-text">Qyran</span></h1>
+          <p><i class="ic i-check s16"></i>Сейчас у вас Qyran Pro — продлится 19 января 2027</p>
+        </div>
+        <div class="per">
+          <a href="#" class="on">Месяц</a>
+          <a href="#">Год <span class="off">−20 %</span></a>
+        </div>
+      </div>
+
+      <div class="plans">
+        <!-- Бесплатно -->
+        <div class="pl free">
+          <div class="hd"><span class="t"><i class="ic i-sparkles s18"></i></span><h2>Бесплатно</h2></div>
+          <div class="ds">Попробовать Qyran</div>
+          <div class="pz"><b>0 ₸</b><span>навсегда</span></div>
+          <div class="yr">Без карты и подписки</div>
+          <button class="btn cta dis">Базовый тариф</button>
+          <div class="lbl">Что входит</div>
+          <ul class="ft">
+            <li><i class="ic i-check"></i><span><b>30</b> сообщений в день</span></li>
+            <li><i class="ic i-check"></i>Модели Быстрый и Умный</li>
+            <li><i class="ic i-check"></i>5 картинок в день</li>
+            <li><i class="ic i-check"></i>Голос — 10 минут в день</li>
+            <li><i class="ic i-check"></i>2 исследования в месяц</li>
+            <li><i class="ic i-check"></i>Базовая память</li>
+            <li><i class="ic i-check"></i>Файлы до 10 МБ</li>
+            <li class="no"><i class="ic i-x"></i>Видео и музыка</li>
+            <li class="no"><i class="ic i-x"></i>Агенты и «За гранью ума»</li>
+          </ul>
+        </div>
+
+        <!-- Pro -->
+        <div class="pl pro">
+          <span class="pop"><i class="ic i-star s16"></i>Популярный</span>
+          <div class="hd"><span class="t"><i class="ic i-bolt s18"></i></span><h2>Pro</h2><span class="cur">Ваш тариф</span></div>
+          <div class="ds">Для работы и бизнеса каждый день</div>
+          <div class="pz"><b>4 990 ₸</b><span>/ мес</span></div>
+          <div class="yr">или <em>3 990 ₸/мес</em> при оплате за год</div>
+          <button class="btn btn-gold cta">Продлить Pro</button>
+          <div class="lbl">Что входит</div>
+          <ul class="ft">
+            <li><i class="ic i-check"></i><span><b>Без лимита</b> сообщений</span></li>
+            <li><i class="ic i-check"></i>Модели Быстрый, Умный, Глубокий</li>
+            <li class="mx"><i class="ic i-infinity"></i><span><b>За гранью ума:</b> 20 запросов в день</span></li>
+            <li><i class="ic i-check"></i>100 картинок в день</li>
+            <li class="mx"><i class="ic i-film"></i><span><b>Видео</b> до 10 минут</span></li>
+            <li><i class="ic i-check"></i>Голосовой режим без лимита</li>
+            <li><i class="ic i-check"></i>25 исследований в месяц</li>
+            <li><i class="ic i-check"></i>5 агентов, работают в фоне</li>
+            <li><i class="ic i-check"></i>Полная память и проекты</li>
+            <li><i class="ic i-check"></i>Файлы до 200 МБ</li>
+          </ul>
+        </div>
+
+        <!-- Ultra -->
+        <div class="pl ul">
+          <div class="hd"><span class="t"><i class="ic i-star s18"></i></span><h2>Ultra</h2></div>
+          <div class="ds">Максимум силы без ограничений</div>
+          <div class="pz"><b>14 990 ₸</b><span>/ мес</span></div>
+          <div class="yr">или <em>11 990 ₸/мес</em> при оплате за год</div>
+          <button class="btn btn-mx cta">Перейти на Ultra</button>
+          <div class="lbl">Всё из Pro, плюс</div>
+          <ul class="ft">
+            <li><i class="ic i-check"></i>Модель Ultra, лимиты ×10</li>
+            <li class="mx"><i class="ic i-infinity"></i><span>Режим <b>«За гранью ума»</b> без лимита</span></li>
+            <li class="mx"><i class="ic i-film"></i><span><b>Видео любой длины</b> — от 15 секунд до нескольких часов</span></li>
+            <li class="mx"><i class="ic i-music"></i><span><b>Музыка с вокалом</b></span></li>
+            <li class="mx"><i class="ic i-game"></i><span><b>Игры</b> с выкладкой на GitHub одной кнопкой</span></li>
+            <li><i class="ic i-check"></i>Картинки в 4K без лимита</li>
+            <li><i class="ic i-check"></i>Голос и видеосвязь с камерой</li>
+            <li><i class="ic i-check"></i>250 исследований в месяц</li>
+            <li><i class="ic i-check"></i>Агенты без лимита, по расписанию</li>
+            <li><i class="ic i-check"></i>Память без лимита, файлы до 2 ГБ</li>
+          </ul>
+        </div>
+
+        <!-- Бизнес -->
+        <div class="pl biz">
+          <div class="hd"><span class="t"><i class="ic i-user s18"></i></span><h2>Бизнес</h2></div>
+          <div class="ds">Для команды, ИП и ТОО</div>
+          <div class="pz"><span class="from">от</span><b>9 990 ₸</b><span>/ сотрудник</span></div>
+          <div class="yr">или <em>7 990 ₸</em> при оплате за год</div>
+          <button class="btn cta">Подключить команду</button>
+          <div class="lbl">Всё из Pro для каждого, плюс</div>
+          <ul class="ft">
+            <li><i class="ic i-check"></i>Общие проекты и база знаний</li>
+            <li><i class="ic i-check"></i>Картинки и видео для маркетинга</li>
+            <li><i class="ic i-check"></i>Голос: звонки и протоколы встреч</li>
+            <li><i class="ic i-check"></i>100 исследований на сотрудника</li>
+            <li><i class="ic i-check"></i>Агенты для 1С, Kaspi и WhatsApp</li>
+            <li><i class="ic i-check"></i>Память компании, роли доступа</li>
+            <li><i class="ic i-check"></i>Данные не идут на обучение</li>
+            <li><i class="ic i-check"></i>Файлы до 1 ГБ</li>
+            <li><i class="ic i-check"></i>Счёт и закрывающие для ТОО</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pay">
+        <span class="lb">Оплата</span>
+        <span class="pm"><span class="lg" style="background:#F14635">K</span>Kaspi</span>
+        <span class="pm"><span class="lg" style="background:#2B3550"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></span>Картой</span>
+        <span class="pm"><span class="lg" style="background:#24405E"><i class="ic i-file s16" style="color:#fff"></i></span>Счётом для ТОО</span>
+        <span class="sp"></span>
+        <span class="nt"><i class="ic i-shield s16"></i>Цены в тенге с НДС · отмена в любой момент</span>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

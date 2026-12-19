@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qyran — главная</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- Боковая панель -->
+  <aside class="sb">
+    <div class="sb-top">
+      <div class="logo">
+        <span class="logo-mark"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></span>
+        Qyran
+      </div>
+      <button class="ibtn"><i class="ic i-left s18"></i></button>
+    </div>
+    <a class="sb-new" href="#"><i class="ic i-plus s18"></i>Новый чат<span class="kbd">⌘K</span></a>
+    <div class="sb-search"><i class="ic i-search s18"></i>Поиск по чатам</div>
+    <nav class="nav">
+      <a href="#" data-k="chat" class="on"><i class="ic i-chat s18"></i>Чат</a>
+      <a href="#" data-k="beyond" class="beyond"><i class="ic i-infinity s18"></i>За гранью ума<span class="new">MAX</span></a>
+      <a href="#" data-k="images"><i class="ic i-image s18"></i>Картинки</a>
+      <a href="#" data-k="video"><i class="ic i-film s18"></i>Видео</a>
+      <a href="#" data-k="music"><i class="ic i-music s18"></i>Музыка</a>
+      <a href="#" data-k="games"><i class="ic i-game s18"></i>Игры</a>
+      <a href="#" data-k="voice"><i class="ic i-wave s18"></i>Голос</a>
+      <a href="#" data-k="docs"><i class="ic i-file s18"></i>Документы</a>
+      <a href="#" data-k="research"><i class="ic i-globe s18"></i>Исследование</a>
+      <a href="#" data-k="agents"><i class="ic i-agent s18"></i>Агенты</a>
+    </nav>
+    <div class="sb-h">Сегодня</div>
+    <div class="hist">
+      <a href="#">План продаж на январь</a>
+      <a href="#">Перевод договора на казахский</a>
+      <a href="#">Скрипт для учёта склада</a>
+      <div class="sb-h" style="padding-left:12px">Вчера</div>
+      <a href="#">Идеи для рилс про ковры</a>
+      <a href="#">Сравнить тарифы доставки</a>
+      <a href="#">Рецепт плова на 10 человек</a>
+      <div class="sb-h" style="padding-left:12px">7 дней</div>
+      <a href="#">Как открыть ТОО в Алматы</a>
+      <a href="#">Логотип для кофейни</a>
+      <a href="#">Разбор отчёта за ноябрь</a>
+    </div>
+    <div class="sb-user">
+      <span class="ava">А</span>
+      <div class="meta"><b>Александр</b><span>Qyran Pro</span></div>
+      <i class="ic i-gear s18"></i>
+    </div>
+  </aside>
+
+  <!-- Основная часть -->
+  <main class="main has-dock">
+    <div class="top">
+      <button class="model">Qyran 1 <span class="tag">Умный</span><i class="ic i-down s16"></i></button>
+      <span class="sp"></span>
+      <button class="ibtn b globe" title="Язык"><i class="ic i-globe"></i></button>
+      <button class="btn"><i class="ic i-star s16 gold"></i>Тарифы</button>
+    </div>
+    <div class="mtop">
+      <button class="ibtn"><i class="ic i-menu"></i></button>
+      <button class="model">Qyran 1 <span class="tag">Умный</span><i class="ic i-down s16"></i></button>
+      <button class="ibtn globe-m"><i class="ic i-globe"></i></button>
+    </div>
+
+    <div class="scroll">
+      <div class="wrap">
+        <section class="hero">
+          <div class="mark"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></div>
+          <h1>Добрый вечер, Александр.<br>Чем <em>помочь</em> сегодня?</h1>
+          <p>Скажите словами — и Qyran сделает: ответ, картинку, фильм, трек, игру, сервер Minecraft или мод. На любом языке мира.</p>
+        </section>
+
+        <div class="composer dock-m">
+          <div class="ph">Спросите что угодно…</div>
+          <div class="row">
+            <button class="tool"><i class="ic i-plus s18"></i></button>
+            <button class="tool"><i class="ic i-globe s16"></i><span class="tl">Поиск</span></button>
+            <button class="tool on"><i class="ic i-brain s16"></i><span class="tl">Думать глубже</span></button>
+            <button class="tool hide-m"><i class="ic i-image s16"></i><span class="tl">Картинка</span></button>
+            <span class="sp"></span>
+            <button class="ibtn"><i class="ic i-mic"></i></button>
+            <button class="voice"><i class="ic i-wave s18"></i></button>
+          </div>
+        </div>
+
+        <div class="chips">
+          <span class="chip" style="--c:#A98BFF"><i class="ic i-film s16"></i>Снять фильм</span>
+          <span class="chip" style="--c:#FF8FA3"><i class="ic i-music s16"></i>Написать трек</span>
+          <span class="chip" style="--c:#55D98C"><i class="ic i-game s16"></i>Сделать игру</span>
+          <span class="chip" style="--c:#7AB0FF"><i class="ic i-rocket s16"></i>Сервер Minecraft</span>
+          <span class="chip"><i class="ic i-wand s16"></i>Мод для игры</span>
+          <span class="chip" style="--c:#C58BFF"><i class="ic i-infinity s16"></i>За гранью ума</span>
+        </div>
+
+        <div class="cards">
+          <div class="card"><div class="ci"><i class="ic i-brain"></i></div><b>Думает перед ответом</b><span>Проверяет себя по шагам и показывает ход мысли</span></div>
+          <div class="card" style="--c:#7AB0FF"><div class="ci"><i class="ic i-globe"></i></div><b>Знает свежие новости</b><span>Ищет в интернете и даёт ссылки на источники</span></div>
+          <div class="card" style="--c:#A98BFF"><div class="ci"><i class="ic i-video"></i></div><b>Рисует и снимает</b><span>Картинки, логотипы и короткие ролики по тексту</span></div>
+          <div class="card" style="--c:#55D98C"><div class="ci"><i class="ic i-agent"></i></div><b>Делает дела сам</b><span>Агент заполняет таблицы, пишет письма, ищет товары</span></div>
+          <div class="card hide-m" style="--c:#FF8FA3"><div class="ci"><i class="ic i-wave"></i></div><b>Говорит голосом</b><span>Живой разговор без кнопок, как по телефону</span></div>
+          <div class="card hide-m"><div class="ci"><i class="ic i-book"></i></div><b>Помнит вас</b><span>Запоминает ваши дела, магазин и привычки</span></div>
+        </div>
+        <div class="note">Qyran может ошибаться. Важные данные проверяйте.</div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

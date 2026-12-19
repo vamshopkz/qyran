@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qyran — глубокое исследование</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ---------- 06 Глубокое исследование ---------- */
+.top .crumb{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:14px}
+.top .crumb b{color:var(--muted);font-weight:500}
+
+.rs{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 28px 20px;position:relative;z-index:1}
+.rq{display:flex;align-items:flex-end;gap:14px;margin:2px 0 16px}
+.rq .t{flex:1;min-width:0}
+.mode{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px 0 10px;border-radius:99px;font-size:12.5px;font-weight:600;color:var(--gold);background:var(--gold-soft);border:1px solid rgba(244,184,67,.25)}
+.mode .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(244,184,67,.18)}
+.mode span{color:var(--muted);font-weight:500}
+.rq h1{font-size:25px;line-height:1.25;letter-spacing:-.4px;font-weight:700;margin-top:10px}
+.rq .btns{display:flex;gap:8px}
+
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:420px minmax(0,1fr);gap:20px}
+.col{display:flex;flex-direction:column;gap:16px;min-height:0}
+.pn{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.pn-h{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.pn-h b{font-size:15px;font-weight:600}
+.pn-h .sp{flex:1}
+.pn-h .cnt{font-size:12.5px;color:var(--dim)}
+
+/* Счётчик и прогресс */
+.meter{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);margin-bottom:14px}
+.meter .mi{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold);flex:none}
+.meter .mt{flex:1;min-width:0}
+.meter .mt div{font-size:14.5px;color:var(--muted)}
+.meter .mt div b{color:var(--text);font-weight:700}
+.meter .bar{height:6px;border-radius:99px;background:var(--surface3);margin-top:8px;overflow:hidden}
+.meter .bar i{display:block;height:100%;width:64%;border-radius:99px;background:var(--grad);box-shadow:0 0 12px rgba(244,184,67,.5)}
+.meter .pc{font:700 15px var(--font);color:var(--gold)}
+
+/* Шаги плана */
+.plan{display:flex;flex-direction:column}
+.st{position:relative;display:flex;gap:12px;padding:0 0 13px}
+.st:last-child{padding-bottom:0}
+.st::before{content:"";position:absolute;left:12px;top:28px;bottom:2px;width:2px;border-radius:2px;background:var(--line2)}
+.st.ok::before{background:rgba(85,217,140,.35)}
+.st:last-child::before{display:none}
+.si{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;position:relative;z-index:1}
+.st.ok .si{background:rgba(85,217,140,.16);color:var(--green)}
+.st.run .si{background:var(--gold-soft)}
+.st.wait .si{border:2px dashed var(--line2);color:var(--dim)}
+.spin{width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(244,184,67,.25);border-top-color:var(--gold);border-right-color:var(--gold);transform:rotate(20deg)}
+.st .sx{min-width:0;flex:1;padding-top:2px;line-height:1.35}
+.st .sx b{display:block;font-size:14px;font-weight:600}
+.st .sx span{font-size:12.5px;color:var(--dim)}
+.st.run .sx b{color:var(--gold)}
+.st.run .sx span{color:var(--muted)}
+.st.wait .sx b{color:var(--muted);font-weight:500}
+.now{display:flex;align-items:center;gap:8px;margin-top:7px;padding:7px 10px;border-radius:10px;background:var(--surface2);border:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.now .fav{width:16px;height:16px;border-radius:5px;font-size:9px}
+
+/* Фавиконки */
+.fav{width:24px;height:24px;border-radius:7px;flex:none;display:grid;place-items:center;background:var(--c);color:#fff;font:800 11px/1 var(--font)}
+.src i{display:grid !important;place-items:center;color:#fff;font:800 8.5px/1 var(--font);font-style:normal}
+
+/* Лента источников */
+.feed{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.feed .list{display:flex;flex-direction:column;overflow:hidden;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
+.fr{display:flex;align-items:center;gap:11px;padding:8px 0;border-top:1px solid var(--line)}
+.fr:first-child{border-top:0;padding-top:2px}
+.fr .fx{min-width:0;flex:1;line-height:1.3}
+.fr .fx b{display:block;font-size:13px;font-weight:600;color:var(--text)}
+.fr .fx span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr .tm{font-size:11.5px;color:var(--dim);white-space:nowrap}
+.fr .tm.live{color:var(--gold);display:flex;align-items:center;gap:6px}
+.fr .tm.live .spin{width:11px;height:11px;border-width:2px}
+
+/* Отчёт */
+.rep{display:flex;flex-direction:column;min-height:0;position:relative;overflow:hidden;padding:18px 22px 18px;
+  background:linear-gradient(180deg,#171C26,#141821);border-color:var(--line2)}
+.rep-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.rep-h .di{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(122,176,255,.13);color:var(--blue)}
+.rep-h .dm{line-height:1.3}
+.rep-h .dm b{display:block;font-size:13.5px;font-weight:600}
+.rep-h .dm span{font-size:12px;color:var(--dim)}
+.rep-h .dm span em{font-style:normal;color:var(--green)}
+.rep-h .sp{flex:1}
+.rep h2{font-size:22px;line-height:1.28;letter-spacing:-.3px;font-weight:700;margin-bottom:10px}
+.rep p.sum{font-size:14.5px;line-height:1.6;color:#D5DAE4;margin-bottom:14px}
+.rep p.sum b{color:#fff}
+.cite{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;margin:0 1px;border-radius:5px;background:var(--surface3);color:var(--muted);font:700 10.5px/1 var(--font);vertical-align:2px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.kp{padding:10px 12px;border-radius:13px;background:var(--surface2);border:1px solid var(--line)}
+.kp span{display:block;font-size:12px;color:var(--dim)}
+.kp b{display:block;font-size:17px;font-weight:700;margin-top:1px;letter-spacing:-.2px}
+.kp b.g{color:var(--green)}
+.kp b.y{color:var(--gold)}
+.rep .tbl{margin:0 0 14px;font-size:14px;background:rgba(10,12,17,.25)}
+.rep .tbl th,.rep .tbl td{padding:9px 12px}
+.rep .tbl td b{font-weight:600}
+.rep .tbl td small{display:block;font-size:12px;color:var(--dim);margin-top:1px}
+.rep .tbl td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.rk{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.rk::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.rk.lo{color:var(--green);background:rgba(85,217,140,.13)}
+.rk.md{color:var(--gold);background:var(--gold-soft)}
+.rk.hi{color:#FF8A8A;background:rgba(255,107,107,.13)}
+.pb{display:flex;align-items:center;gap:8px}
+.pb i{display:block;height:5px;border-radius:99px;background:var(--surface3);width:56px;position:relative;overflow:hidden;flex:none}
+.pb i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:99px;background:var(--c,var(--green))}
+.rep .srcs{margin:0 0 14px}
+.ract{display:flex;align-items:center;gap:8px;margin-top:auto}
+.ract .btn{height:44px;border-radius:13px;font-size:14.5px;padding:0 18px}
+.ract .sp{flex:1}
+.ract .ibtn.b{width:44px;height:44px;border-radius:13px}
+.writing{display:flex;gap:10px;color:var(--dim);font-size:13px;margin:0 0 14px}
+.writing .lines{flex:1;display:flex;flex-direction:column;gap:6px}
+.writing .lines i{display:block;height:7px;border-radius:99px;background:linear-gradient(90deg,var(--surface3),rgba(244,184,67,.18),var(--surface3))}
+
+.mrib,.mbar,.st.sm{display:none}
+.nw{white-space:nowrap}
+.writing{align-items:center;gap:12px;padding:10px 14px;border-radius:13px;border:1px dashed var(--line2)}
+.writing .spin{width:14px;height:14px;border-width:2px;flex:none}
+.writing .wt{color:var(--muted);font-size:13px;white-space:nowrap}
+.writing .lines{gap:5px}
+.writing .lines i{height:6px}
+
+/* ---------- Телефон ---------- */
+@media (max-width:760px){
+  .rs{padding:0 16px;overflow:hidden}
+  .rq{margin:4px 0 12px}
+  .rq .btns{display:none}
+  .rq h1{font-size:20px;line-height:1.3;margin-top:10px;letter-spacing:-.2px}
+  .mode{height:26px;font-size:12px}
+  .grid{display:flex;flex-direction:column;gap:12px;flex:none}
+  .grid>*,.col>*{flex:none}
+  .col{display:block}
+  .st.full{display:none}
+  .st.sm{display:flex}
+  .pn{padding:14px;border-radius:18px}
+  .pn-h{display:none}
+  .meter{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px;padding:0;background:none;border:0;margin-bottom:14px}
+  .meter .mi{display:none}
+  .meter .mt{display:contents}
+  .meter .mt div{font-size:14.5px}
+  .meter .bar{grid-column:1/-1;grid-row:2;margin-top:9px;height:7px}
+  .meter .pc{grid-column:2;grid-row:1}
+  .st{padding-bottom:10px}
+  .st .sx span{display:none}
+  .st.run .sx span{display:block}
+  .st .sx b{font-size:14.5px}
+  .now{display:none}
+  .feed{display:none}
+  .mrib{display:flex;gap:8px;overflow:hidden;margin:0 -16px;padding:0 16px}
+  .mrib .src{flex:none;height:34px;padding:0 12px;font-size:13px}
+  .mrib .src i{width:16px;height:16px}
+  .mrib .src.more{color:var(--gold);border-color:rgba(244,184,67,.3);background:var(--gold-soft)}
+  .rep{padding:16px 14px 140px;border-radius:18px}
+  .rep-h{margin-bottom:10px}
+  .rep h2{font-size:18px;margin-bottom:8px}
+  .rep p.sum{font-size:14.5px;margin-bottom:12px}
+  .kpis,.rep .srcs,.writing{display:none}
+  .rep .tbl{font-size:13.5px}
+  .rep .tbl th,.rep .tbl td{padding:8px 9px}
+  .rep .tbl .hide-m{display:none}
+  .rep .tbl{font-size:13.5px}
+  .rep .tbl th{font-size:12.5px}
+  .rep .tbl td b{font-weight:600}
+  .pb i{display:none}
+  .rep .tbl td:last-child,.rep .tbl th:last-child{text-align:center;width:44px}
+  .rk{font-size:0;width:22px;height:22px;padding:0;gap:0;justify-content:center}
+  .rk::before{width:8px;height:8px}
+  .ract{display:none}
+  .mbar{display:flex;flex-direction:column;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:28px 16px 14px;
+    background:linear-gradient(rgba(10,12,17,0),var(--bg) 34%)}
+  .mbar .btn{height:50px;width:100%;font-size:15.5px;border-radius:15px}
+  .mbar .btn:not(.btn-gold){background:var(--surface)}
+  .mtop .stopb{height:38px;padding:0 14px 0 12px;border-radius:12px;border:1px solid var(--line2);display:flex;align-items:center;gap:8px;color:var(--text);font-weight:600;font-size:14px}
+  .mtop .stopb i{width:10px;height:10px;border-radius:2.5px;background:#FF8A8A;display:block}
+  .mtop .model{font-size:16px}
+  .mode{display:none}
+  .rq{margin:2px 0 12px}
+  .rq h1{margin-top:2px !important}
+  .rep .tbl th,.rep .tbl td{padding:8px 7px}
+  .rep .tbl th:first-child,.rep .tbl td:first-child{padding-left:11px}
+  .rep .tbl th{font-size:12px}
+  .rep{padding:14px 12px 140px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Боковая панель -->
+  <aside class="sb">
+    <div class="sb-top">
+      <div class="logo">
+        <span class="logo-mark"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></span>
+        Qyran
+      </div>
+      <button class="ibtn"><i class="ic i-left s18"></i></button>
+    </div>
+    <a class="sb-new" href="#"><i class="ic i-plus s18"></i>Новый чат<span class="kbd">⌘K</span></a>
+    <div class="sb-search"><i class="ic i-search s18"></i>Поиск по чатам</div>
+    <nav class="nav">
+      <a href="#" data-k="chat"><i class="ic i-chat s18"></i>Чат</a>
+      <a href="#" data-k="beyond" class="beyond"><i class="ic i-infinity s18"></i>За гранью ума<span class="new">MAX</span></a>
+      <a href="#" data-k="images"><i class="ic i-image s18"></i>Картинки</a>
+      <a href="#" data-k="video"><i class="ic i-film s18"></i>Видео</a>
+      <a href="#" data-k="music"><i class="ic i-music s18"></i>Музыка</a>
+      <a href="#" data-k="games"><i class="ic i-game s18"></i>Игры</a>
+      <a href="#" data-k="voice"><i class="ic i-wave s18"></i>Голос</a>
+      <a href="#" data-k="docs"><i class="ic i-file s18"></i>Документы</a>
+      <a href="#" data-k="research" class="on"><i class="ic i-globe s18"></i>Исследование</a>
+      <a href="#" data-k="agents"><i class="ic i-agent s18"></i>Агенты</a>
+    </nav>
+    <div class="sb-h">Сегодня</div>
+    <div class="hist">
+      <a href="#" class="on">Бизнес в Алматы на 5 млн ₸</a>
+      <a href="#">Риски в договоре аренды склада</a>
+      <a href="#">План продаж на январь</a>
+      <div class="sb-h" style="padding-left:12px">Вчера</div>
+      <a href="#">Рынок ковров в Казахстане</a>
+      <a href="#">Сравнить тарифы доставки</a>
+      <div class="sb-h" style="padding-left:12px">7 дней</div>
+      <a href="#">Как открыть ТОО в Алматы</a>
+    </div>
+    <div class="sb-user">
+      <span class="ava">А</span>
+      <div class="meta"><b>Александр</b><span>Qyran Pro</span></div>
+      <i class="ic i-gear s18"></i>
+    </div>
+  </aside>
+
+  <!-- Основная часть -->
+  <main class="main">
+    <div class="top">
+      <button class="model">Qyran 1 <span class="tag">Исследователь</span><i class="ic i-down s16"></i></button>
+      <span class="crumb"><i class="ic i-right s16"></i><b>Глубокое исследование</b></span>
+      <span class="sp"></span>
+      <button class="btn btn-ghost"><i class="ic i-share s18"></i>Поделиться</button>
+      <button class="btn"><i class="ic i-star s16 gold"></i>Тарифы</button>
+    </div>
+    <div class="mtop">
+      <button class="ibtn"><i class="ic i-menu"></i></button>
+      <button class="model">Исследование<i class="ic i-down s16"></i></button>
+      <button class="stopb"><i></i>Стоп</button>
+    </div>
+
+    <div class="rs">
+      <div class="rq">
+        <div class="t">
+          <span class="mode"><span class="dot"></span>Глубокое исследование<span>· шаг 4 из 5</span></span>
+          <h1>Какой бизнес открыть в Алматы с бюджетом 5 млн ₸ в 2027 году?</h1>
+        </div>
+        <div class="btns">
+          <button class="btn"><i class="ic i-plus s16"></i>Уточнить</button>
+          <button class="btn"><i class="ic i-stop s16"></i>Остановить</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <!-- Слева: ход исследования -->
+        <div class="col">
+          <section class="pn">
+            <div class="pn-h"><b>План исследования</b><span class="sp"></span><span class="badge">3 из 5 готово</span></div>
+            <div class="meter">
+              <span class="mi"><i class="ic i-book s18"></i></span>
+              <div class="mt">
+                <div>Прочитано <b>148 источников</b> · 6 мин</div>
+                <div class="bar"><i></i></div>
+              </div>
+              <span class="pc">64%</span>
+            </div>
+            <div class="plan">
+              <div class="st ok full"><span class="si"><i class="ic i-check s16"></i></span><div class="sx"><b>Доходы и спрос жителей Алматы</b><span>41 источник · stat.gov.kz, kapital.kz</span></div></div>
+              <div class="st ok full"><span class="si"><i class="ic i-check s16"></i></span><div class="sx"><b>Аренда помещений по районам</b><span>37 источников · krisha.kz, 2gis.kz</span></div></div>
+              <div class="st ok full"><span class="si"><i class="ic i-check s16"></i></span><div class="sx"><b>Налоги, ИП и разрешения в 2027 году</b><span>22 источника · egov.kz, kgd.gov.kz</span></div></div>
+              <div class="st ok sm"><span class="si"><i class="ic i-check s16"></i></span><div class="sx"><b>3 шага готово</b><span>Доходы, аренда, налоги · 100 источников</span></div></div>
+              <div class="st run"><span class="si"><span class="spin"></span></span><div class="sx"><b>Считаю окупаемость 12 идей</b><span>Кофейни, пекарни, пункты выдачи</span>
+                <div class="now"><span class="fav" style="--c:#F26B1D">K</span>Читаю: krisha.kz — аренда 40 м² у КазНУ</div></div></div>
+              <div class="st wait"><span class="si">5</span><div class="sx"><b>Проверка рисков и итоговый отчёт</b><span>Ждёт</span></div></div>
+            </div>
+          </section>
+
+          <section class="pn feed">
+            <div class="pn-h"><b>Найденные источники</b><span class="cnt">148</span><span class="sp"></span><a class="cnt gold" href="#">Все</a></div>
+            <div class="list">
+              <div class="fr"><span class="fav" style="--c:#F26B1D">K</span><div class="fx"><b>krisha.kz</b><span>Аренда коммерческих помещений, Бостандыкский район</span></div><span class="tm live"><span class="spin"></span>читаю</span></div>
+              <div class="fr"><span class="fav" style="--c:#2F6FEB">K</span><div class="fx"><b>kapital.kz</b><span>Малый бизнес Алматы: итоги 2026 года</span></div><span class="tm">12 с</span></div>
+              <div class="fr"><span class="fav" style="--c:#0E9F6E">S</span><div class="fx"><b>stat.gov.kz</b><span>Среднедушевые доходы населения, г. Алматы</span></div><span class="tm">40 с</span></div>
+              <div class="fr"><span class="fav" style="--c:#1F8FFF">e</span><div class="fx"><b>egov.kz</b><span>Регистрация ИП онлайн: сроки и стоимость</span></div><span class="tm">1 мин</span></div>
+              <div class="fr"><span class="fav" style="--c:#3A3F4B">F</span><div class="fx"><b>forbes.kz</b><span>Франшизы, которые окупаются за год</span></div><span class="tm">2 мин</span></div>
+              <div class="fr"><span class="fav" style="--c:#21A038">2</span><div class="fx"><b>2gis.kz</b><span>Кофейни в радиусе 500 м от КазНУ и КБТУ</span></div><span class="tm">2 мин</span></div>
+              <div class="fr"><span class="fav" style="--c:#B33A8B">k</span><div class="fx"><b>kursiv.media</b><span>Пункты выдачи заказов: сколько зарабатывают</span></div><span class="tm">3 мин</span></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Источники лентой (телефон) -->
+        <div class="mrib">
+          <span class="src"><i style="--c:#F26B1D">K</i>krisha.kz</span>
+          <span class="src"><i style="--c:#2F6FEB">K</i>kapital.kz</span>
+          <span class="src"><i style="--c:#0E9F6E">S</i>stat.gov.kz</span>
+          <span class="src"><i style="--c:#1F8FFF">e</i>egov.kz</span>
+          <span class="src"><i style="--c:#3A3F4B">F</i>forbes.kz</span>
+        </div>
+
+        <!-- Справа: отчёт -->
+        <section class="pn rep">
+          <div class="rep-h">
+            <span class="di"><i class="ic i-file s18"></i></span>
+            <div class="dm"><b>Отчёт · черновик</b><span><em>обновлён только что</em> · 9 стр.<span class="hide-m"> · 38 ссылок</span></span></div>
+            <span class="sp"></span>
+            <button class="ibtn hide-m"><i class="ic i-copy s18"></i></button>
+            <button class="ibtn"><i class="ic i-dots s18"></i></button>
+          </div>
+          <h2>5 млн ₸ в Алматы: 4 идеи, которые окупятся за 1–2 года</h2>
+          <p class="sum">Надёжнее всего — <b>пункт выдачи заказов</b>: вложения меньше, окупаемость до <span class="nw">года<span class="cite">1</span>.</span><span class="hide-m"> Больше дохода даёт <b>кофе с собой у вузов</b>, но аренда у вузов дороже в 2 <span class="nw">раза<span class="cite">2</span>.</span> Детский клуб — самый рискованный: нужна <span class="nw">лицензия<span class="cite">3</span>.</span></span></p>
+          <div class="kpis">
+            <div class="kp"><span>Лучшая идея</span><b class="g">Пункт выдачи</b></div>
+            <div class="kp"><span>Средняя окупаемость</span><b>14 мес.</b></div>
+            <div class="kp"><span>Помещение 40 м²</span><b class="y">от 280 000 ₸/мес</b></div>
+          </div>
+          <table class="tbl">
+            <tr><th>Идея</th><th>Вложения</th><th>Окупаемость</th><th>Риск</th></tr>
+            <tr><td><b>Пункт выдачи заказов</b><small class="hide-m">Kaspi, Wildberries, Ozon</small></td><td class="num">2,8 млн<span class="hide-m"> ₸</span></td><td class="num"><span class="pb"><i style="--w:35%"></i>8–12 мес.</span></td><td><span class="rk lo">Низкий</span></td></tr>
+            <tr><td><b>Кофе с собой у вуза</b><small class="hide-m">окно 6 м², 2 бариста</small></td><td class="num">4,6 млн<span class="hide-m"> ₸</span></td><td class="num"><span class="pb"><i style="--w:55%;--c:var(--gold)"></i>12–16 мес.</span></td><td><span class="rk md">Средний</span></td></tr>
+            <tr><td><b>Мини-пекарня, самса</b><small class="hide-m">тандыр, доставка в офисы</small></td><td class="num">4,9 млн<span class="hide-m"> ₸</span></td><td class="num"><span class="pb"><i style="--w:65%;--c:var(--gold)"></i>14–18 мес.</span></td><td><span class="rk md">Средний</span></td></tr>
+            <tr><td><b>Детский клуб робототехники</b><small class="hide-m">лицензия, 2 педагога</small></td><td class="num">3,9 млн<span class="hide-m"> ₸</span></td><td class="num"><span class="pb"><i style="--w:88%;--c:var(--red)"></i>18–24 мес.</span></td><td><span class="rk hi">Высокий</span></td></tr>
+          </table>
+          <div class="srcs">
+            <span class="src"><i style="--c:#2F6FEB">K</i>kapital.kz</span>
+            <span class="src"><i style="--c:#0E9F6E">S</i>stat.gov.kz</span>
+            <span class="src"><i style="--c:#F26B1D">K</i>krisha.kz</span>
+            <span class="src"><i style="--c:#1F8FFF">e</i>egov.kz</span>
+            <span class="src"><i style="--c:#3A3F4B">F</i>forbes.kz</span>
+            <span class="src">+33</span>
+          </div>
+          <div class="writing"><span class="spin"></span><span class="wt">Пишу раздел «Что проверить перед арендой»…</span><div class="lines"><i></i><i style="width:70%"></i></div></div>
+          <div class="ract">
+            <button class="btn btn-gold"><i class="ic i-file s18"></i>Открыть полный отчёт (PDF)</button>
+            <button class="btn"><i class="ic i-chart s18"></i>Сделать презентацию</button>
+            <span class="sp"></span>
+            <button class="ibtn b"><i class="ic i-download s18"></i></button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="mbar">
+      <button class="btn btn-gold"><i class="ic i-file s18"></i>Открыть полный отчёт (PDF)</button>
+      <button class="btn"><i class="ic i-chart s18"></i>Сделать презентацию</button>
+    </div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qyran — макеты интерфейса</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#0A0C11;--s:#151922;--l:rgba(255,255,255,.08);--t:#ECEEF3;--m:#A3ABBA;--d:#6E7689;--g:linear-gradient(135deg,#FAD06A,#F4B843 40%,#E7832C)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(900px 420px at 50% -120px,rgba(244,184,67,.16),transparent 70%),var(--bg);color:var(--t);font:15px/1.5 "Inter",-apple-system,system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:40px 24px 60px}
+header{display:flex;align-items:center;gap:18px;margin-bottom:10px}
+.mk{width:64px;height:64px;border-radius:20px;background:var(--g);display:grid;place-items:center;box-shadow:0 12px 40px rgba(244,184,67,.4);flex:none}
+.mk svg{width:40px;height:40px}
+h1{font-size:40px;letter-spacing:-.8px;line-height:1.05}
+h1 span{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--m);font-size:16px;margin:4px 0 0}
+.note{display:inline-block;margin:18px 0 30px;padding:8px 14px;border-radius:12px;background:rgba(244,184,67,.1);border:1px solid rgba(244,184,67,.3);color:#F6D58A;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:var(--s);border:1px solid var(--l);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.pics{display:grid;grid-template-columns:1fr 26%;gap:10px;padding:12px 12px 0;align-items:start}
+.pics img{width:100%;display:block;border-radius:12px;border:1px solid var(--l)}
+.meta{display:flex;align-items:center;gap:14px;padding:14px 16px 16px}
+.num{font:700 13px ui-monospace,monospace;color:#1A1205;background:var(--g);border-radius:9px;padding:4px 8px;flex:none}
+.meta div{flex:1;min-width:0}
+h2{font-size:18px;line-height:1.2}
+.meta p{color:var(--d);font-size:13.5px}
+.open{flex:none;color:#1A1205;background:var(--g);font-weight:700;font-size:14px;padding:10px 14px;border-radius:12px;text-decoration:none}
+footer{color:var(--d);font-size:13px;margin-top:30px;text-align:center}
+@media (max-width:860px){.grid{grid-template-columns:1fr} h1{font-size:30px} .wrap{padding:24px 14px 40px} .mk{width:52px;height:52px;border-radius:16px} .meta{flex-wrap:wrap} .open{width:100%;text-align:center;padding:13px}}
+</style></head><body><div class="wrap">
+<header><div class="mk"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></div><div><h1>Qyran — <span>видит дальше</span></h1><p class="sub">Макеты интерфейса будущего ИИ: компьютер и телефон · 20 экранов</p></div></header>
+<div class="note">Это картинки интерфейса. Сам ИИ ещё не работает: кнопки на экранах пока не нажимаются. Обновлено 19.12.2026.</div>
+<div class="grid">
+  <article class="card" id="00-names">
+    <div class="pics">
+      <a class="pc" href="shots/00-names-pc.png"><img loading="lazy" src="thumbs/00-names-pc.jpg" alt="Название — компьютер"></a>
+      <a class="ph" href="shots/00-names-phone.png"><img loading="lazy" src="thumbs/00-names-phone.jpg" alt="Название — телефон"></a>
+    </div>
+    <div class="meta">
+      <span class="num">01</span>
+      <div><h2>Название</h2><p>Варианты имени и почему Qyran — беркут, который видит дальше всех.</p></div>
+      <a class="open" href="screens/00-names.html">Открыть экран</a>
+    </div>
+  </article>
+  <article class="card" id="01-main">
+    <div class="pics">
+      <a class="pc" href="shots/01-main-pc.png"><img loading="lazy" src="thumbs/01-main-pc.jpg" alt="Главная — компьютер"></a>
+      <a class="ph" href="shots/01-main-phone.png"><img loading="lazy" src="thumbs/01-main-phone.jpg" alt="Главная — телефон"></a>
+    </div>
+    <div class="meta">
+      <span class="num">02</span>
+      <div><h2>Главная</h2><p>Скажите словами — и Qyran сделает: ответ, фильм, трек, игру, сервер, мод.</p></div>
+      <a class="open" href="screens/01-main.html">Открыть экран</a>
+    </div>
+  </article>
+  <article class="card" id="02-chat">
+    <div class="pics">
+      <a class="pc" href="shots/02-chat-pc.png"><img loading="lazy" src="thumbs/02-chat-pc.jpg" alt="Чат с ответом — компьютер"></a>
+      <a class="ph" href="shots/02-chat-phone.png"><img loading="lazy" src="thumbs/02-chat-phone.jpg" alt="Чат с ответом — телефон"></a>
+    </div>
+    <div class="meta">
+      <span class="num">03</span>
+      <div><h2>Чат с ответом</h2><p>Думает перед ответом, проверяет расчёт дважды, таблица и совет.</p></div>
+      <a class="open" href="screens/02-chat.html">Открыть экран</a>
+    </div>
+  </article>
+  <article class="card" id="07-models">
+    <div class="pics">
+      <a class="pc" href="shots/07-models-pc.png"><img loading="lazy" src="thumbs/07-models-pc.jpg" alt="Выбор модели — компьютер"></a>
+      <a class="ph" href="shots/07-models-phone.png"><img loading="lazy" src="thumbs/07-models-phone.jpg" alt="Выбор модели — телефон"></a>
+    </div>
+    <div class="meta">
+      <span class="num">04</span>
+      <div><h2>Выбор модели</h2><p>Быстрый, Умный, Глубокий, Ultra и режим «За гранью ума».</p></div>
+      <a class="open" href="screens/07-models.html">Открыть экран</a>
+    </div>
+  </article>
+  <article class="card" id="16-language">
+    <div class="pics">
+      <a class="pc" href="shots/16-language-pc.png"><img loading="lazy" src="thumbs/16-language-pc.jpg" alt="Языки мира — компьютер"></a>
+      <a class="ph" href="shots/16-language-phone.png"><img loading="lazy" src="thumbs/16-language-phone.jpg" alt="Языки мира — телефон"></a>
+    </div>
+    <div class="meta">
+      <span class="num">05</span>
+      <div><h2>Языки мира</h2><p>Кнопка-планета: все языки и поиск сверху.</p></div>
+      <a class="open" href="screens/16-language.html">Открыть экран</a>
+    </div>
+  </article>
+  <article class="card" id="03-voice">
+    <div class="pics">
+      <a class="pc" href="shots/03-voice-pc.png"><img loading="lazy" src="thumbs/03-voice-pc.jpg" alt="Голос — компьютер"></a>
+      <a class="ph" href="shots/03-voice-phone.png"><img loading="lazy" src="thumbs/03-voice-phone.jpg" alt="Голос — телефон"></a>
+    </div>
+    <div class="meta">
+      <span class="num">06</span>
+      <div><h2>Голос</h2><p>Живой разговор голосом, можно показать камерой.</p></div>
+      <a class="open" href="screens/03-voice.html">Открыть экран</a>
+    </div>
+  </article>
+  <article class="card" id="19-calls">
+    <div class="pics">
+      <a class="pc" href="shots/19-calls-pc.png"><img loading="lazy" src="thumbs/19-calls-pc.jpg" alt="Звонки и сообщения — компьютер"></a>
+      <a class="ph" href="shots/19-calls-phone.png"><img loading="lazy" src="thumbs/19-calls-phone.jpg" alt="Звонки и сообщения — телефон"></a>
+    </div>
+    <div class="meta">
+      <span class="num">07</span>
+      <div><h2>Звонки и сообщения</h2><p>«Позвони Ивану в WhatsApp», «Отправь Гульмире…» — с подтверждением.</p></div>
+      <a class="open" href="screens/19-calls.html">Открыть экран</a>
+    </div>
+  </article>
+  <article class="card" id="04-images">
+    <div class="pics">
+      <a class="pc" href="shots/04-images-pc.png"><img loading="lazy" src="thumbs/04-images-pc.jpg" alt="Картинки — компьютер"></a>
+      <a class="ph" href="shots/04-images-phone.png"><img loading="lazy" src="thumbs/04-images-phone.jpg" alt="Картинки — телефон"></a>
+    </div>
+    <div class="meta">
+      <span class="num">08</span>
+      <div><h2>Картинки</h2><p>Реалистичные картинки по описанию.</p></div>
+      <a class="open" href="screens/04-images.html">Открыть экран</a>
+    </div>
+  </article>
+  <article class="card" id="14-video">
+    <div class="pics">
+      <a class="pc" href="shots/14-video-pc.png"><img loading="lazy" src="thumbs/14-video-pc.jpg" alt="Видео любой длины — компьютер"></a>
+      <a class="ph" href="shots/14-video-phone.png"><img loading="lazy" src="thumbs/14-video-phone.jpg" alt="Видео любой длины — телефон"></a>
+    </div>
+    <div class="meta">
+      <span class="num">09</span>
+      <div><h2>Видео любой длины</h2><p>От 15 секунд до нескольких часов, кино 4K, голос диктора.</p></div>
+      <a class="open" href="screens/14-video.html">Открыть экран</a>
+    </div>
+  </article>
+  <article class="card" id="12-music">
+    <div class="pics">
+      <a class="pc" href="shots/12-music-pc.png"><img loading="lazy" src="thumbs/12-music-pc.jpg" alt="Музыка — компьютер"></a>
+      <a class="ph" href="shots/12-music-phone.png"><img loading="lazy" src="thumbs/12-music-phone.jpg" alt="Музыка — телефон"></a>
+    </div>
+    <div class="meta">
+      <span class="num">10</span>
+      <div><h2>Музыка</h2><p>Треки с вокалом на казахском, русском, английском.</p></div>
+      <a class="open" href="screens/12-music.html">Открыть экран</a>
+    </div>
+  </article>
+  <article class="card" id="13-games">
+    <div class="pics">
+      <a class="pc" href="shots/13-games-pc.png"><img loading="lazy" src="thumbs/13-games-pc.jpg" alt="Игры — компьютер"></a>
+      <a class="ph" href="shots/13-games-phone.png"><img loading="lazy" src="thumbs/13-games-phone.jpg" alt="Игры — телефон"></a>
+    </div>
+    <div class="meta">
+      <span class="num">11</span>
+      <div><h2>Игры</h2><p>Делает игру по описанию и выкладывает на GitHub одной кнопкой.</p></div>
+      <a class="open" href="screens/13-games.html">Открыть экран</a>
+    </div>
+  </article>
+  <article class="card" id="17-minecraft">
+    <div class="pics">
+      <a class="pc" href="shots/17-minecraft-pc.png"><img loading="lazy" src="thumbs/17-minecraft-pc.jpg" alt="Сервер Minecraft — компьютер"></a>
+      <a class="ph" href="shots/17-minecraft-phone.png"><img loading="lazy" src="thumbs/17-minecraft-phone.jpg" alt="Сервер Minecraft — телефон"></a>
+    </div>
+    <div class="meta">
+      <span class="num">12</span>
+      <div><h2>Сервер Minecraft</h2><p>Сам поднимает сервер: плагины, вход с телефона, игроки онлайн.</p></div>
+      <a class="open" href="screens/17-minecraft.html">Открыть экран</a>
+    </div>
+  </article>
+  <article class="card" id="20-mc-bot">
+    <div class="pics">
+      <a class="pc" href="shots/20-mc-bot-pc.png"><img loading="lazy" src="thumbs/20-mc-bot-pc.jpg" alt="Бот в Minecraft — компьютер"></a>
+      <a class="ph" href="shots/20-mc-bot-phone.png"><img loading="lazy" src="thumbs/20-mc-bot-phone.jpg" alt="Бот в Minecraft — телефон"></a>
+    </div>
+    <div class="meta">
+      <span class="num">13</span>
+      <div><h2>Бот в Minecraft</h2><p>Заходит в игру и строит, а вы смотрите вживую.</p></div>
+      <a class="open" href="screens/20-mc-bot.html">Открыть экран</a>
+    </div>
+  </article>
+  <article class="card" id="05-documents">
+    <div class="pics">
+      <a class="pc" href="shots/05-documents-pc.png"><img loading="lazy" src="thumbs/05-documents-pc.jpg" alt="Документы — компьютер"></a>
+      <a class="ph" href="shots/05-documents-phone.png"><img loading="lazy" src="thumbs/05-documents-phone.jpg" alt="Документы — телефон"></a>
+    </div>
+    <div class="meta">
+      <span class="num">14</span>
+      <div><h2>Документы</h2><p>Находит риски в договоре и предлагает правки.</p></div>
+      <a class="open" href="screens/05-documents.html">Открыть экран</a>
+    </div>
+  </article>
+  <article class="card" id="06-research">
+    <div class="pics">
+      <a class="pc" href="shots/06-research-pc.png"><img loading="lazy" src="thumbs/06-research-pc.jpg" alt="Исследование — компьютер"></a>
+      <a class="ph" href="shots/06-research-phone.png"><img loading="lazy" src="thumbs/06-research-phone.jpg" alt="Исследование — телефон"></a>
+    </div>
+    <div class="meta">
+      <span class="num">15</span>
+      <div><h2>Исследование</h2><p>Читает сотни источников и пишет отчёт.</p></div>
+      <a class="open" href="screens/06-research.html">Открыть экран</a>
+    </div>
+  </article>
+  <article class="card" id="08-agents">
+    <div class="pics">
+      <a class="pc" href="shots/08-agents-pc.png"><img loading="lazy" src="thumbs/08-agents-pc.jpg" alt="Агенты — компьютер"></a>
+      <a class="ph" href="shots/08-agents-phone.png"><img loading="lazy" src="thumbs/08-agents-phone.jpg" alt="Агенты — телефон"></a>
+    </div>
+    <div class="meta">
+      <span class="num">16</span>
+      <div><h2>Агенты</h2><p>Готовые помощники: бухгалтер, закупщик, юрист, SMM.</p></div>
+      <a class="open" href="screens/08-agents.html">Открыть экран</a>
+    </div>
+  </article>
+  <article class="card" id="21-app-agent">
+    <div class="pics">
+      <a class="pc" href="shots/21-app-agent-pc.png"><img loading="lazy" src="thumbs/21-app-agent-pc.jpg" alt="Агент в приложениях — компьютер"></a>
+      <a class="ph" href="shots/21-app-agent-phone.png"><img loading="lazy" src="thumbs/21-app-agent-phone.jpg" alt="Агент в приложениях — телефон"></a>
+    </div>
+    <div class="meta">
+      <span class="num">17</span>
+      <div><h2>Агент в приложениях</h2><p>Сам ищет в Pinduoduo, Kaspi, OLX — говорит план и время.</p></div>
+      <a class="open" href="screens/21-app-agent.html">Открыть экран</a>
+    </div>
+  </article>
+  <article class="card" id="09-pricing">
+    <div class="pics">
+      <a class="pc" href="shots/09-pricing-pc.png"><img loading="lazy" src="thumbs/09-pricing-pc.jpg" alt="Тарифы — компьютер"></a>
+      <a class="ph" href="shots/09-pricing-phone.png"><img loading="lazy" src="thumbs/09-pricing-phone.jpg" alt="Тарифы — телефон"></a>
+    </div>
+    <div class="meta">
+      <span class="num">18</span>
+      <div><h2>Тарифы</h2><p>Бесплатно, Pro, Ultra, Бизнес — в тенге.</p></div>
+      <a class="open" href="screens/09-pricing.html">Открыть экран</a>
+    </div>
+  </article>
+  <article class="card" id="10-settings">
+    <div class="pics">
+      <a class="pc" href="shots/10-settings-pc.png"><img loading="lazy" src="thumbs/10-settings-pc.jpg" alt="Настройки — компьютер"></a>
+      <a class="ph" href="shots/10-settings-phone.png"><img loading="lazy" src="thumbs/10-settings-phone.jpg" alt="Настройки — телефон"></a>
+    </div>
+    <div class="meta">
+      <span class="num">19</span>
+      <div><h2>Настройки</h2><p>Память: что Qyran помнит о вас.</p></div>
+      <a class="open" href="screens/10-settings.html">Открыть экран</a>
+    </div>
+  </article>
+  <article class="card" id="11-login">
+    <div class="pics">
+      <a class="pc" href="shots/11-login-pc.png"><img loading="lazy" src="thumbs/11-login-pc.jpg" alt="Вход — компьютер"></a>
+      <a class="ph" href="shots/11-login-phone.png"><img loading="lazy" src="thumbs/11-login-phone.jpg" alt="Вход — телефон"></a>
+    </div>
+    <div class="meta">
+      <span class="num">20</span>
+      <div><h2>Вход</h2><p>Google, Apple или номер телефона.</p></div>
+      <a class="open" href="screens/11-login.html">Открыть экран</a>
+    </div>
+  </article>
+</div>
+<footer>Qyran (Қыран — беркут) · макеты для обсуждения</footer>
+</div></body></html>

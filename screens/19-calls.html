@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qyran — звонки и сообщения</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  :root{--wa:#2BD46A}
+  .grid{display:grid;grid-template-columns:1fr 360px;gap:28px;max-width:1120px;margin:0 auto;padding:4px 28px 0;height:100%}
+  .col{min-width:0;display:flex;flex-direction:column;gap:18px;padding-bottom:20px}
+  .ph-h{display:flex;align-items:center;gap:12px;margin:2px 0 2px}
+  .ph-h h1{font-size:24px;letter-spacing:-.3px}
+  .ph-h .seg{margin-left:auto}
+  .ch{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;color:var(--wa);background:rgba(43,212,106,.1);border:1px solid rgba(43,212,106,.28)}
+  .ch i.dot{width:7px;height:7px;border-radius:50%;background:var(--wa)}
+  .say{align-self:flex-end;display:flex;align-items:center;gap:10px;max-width:86%;background:var(--surface2);border:1px solid var(--line);padding:11px 16px;border-radius:20px 20px 6px 20px}
+  .say .ic{color:var(--gold)}
+  .act{background:var(--surface);border:1px solid var(--line2);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+  .act-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:600;font-size:14px;color:var(--muted)}
+  .act-h .sp{flex:1}
+  .who{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .who .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;color:#fff;background:linear-gradient(135deg,#E86A9A,#9B5CF6)}
+  .who b{display:block;font-size:16px;line-height:1.2}
+  .who span{font-size:13px;color:var(--dim)}
+  .who .chg{margin-left:auto;font-size:13px;color:var(--gold);font-weight:600}
+  .bubble{position:relative;background:#103A26;border:1px solid rgba(43,212,106,.25);color:#E7FFF0;padding:11px 14px 18px;border-radius:16px 16px 4px 16px;font-size:15px;line-height:1.45;margin-left:56px}
+  .bubble small{position:absolute;right:10px;bottom:4px;font-size:11px;color:rgba(231,255,240,.55)}
+  .btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .btns .btn{height:42px;border-radius:12px}
+  .btns .btn-gold{padding:0 20px}
+  .safe{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12.5px;color:var(--dim)}
+  .safe .ic{color:var(--green)}
+  .calling{display:flex;align-items:center;gap:14px}
+  .calling .av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(135deg,#3B82F6,#06B6D4);position:relative}
+  .calling .av::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(43,212,106,.55);box-shadow:0 0 0 6px rgba(43,212,106,.12)}
+  .calling b{display:block;font-size:16px}
+  .calling span{font-size:13px;color:var(--wa);font-weight:600}
+  .calling .end{margin-left:auto;width:46px;height:46px;border-radius:50%;background:#E5484D;display:grid;place-items:center;color:#fff}
+  .calling .end .ic{transform:rotate(135deg)}
+  .grp{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+  .grp span{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 10px 0 4px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);font-size:13px}
+  .grp span i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--c)}
+  .mini{font-size:14px;color:var(--muted);margin-bottom:4px}
+
+  /* Телефон справа */
+  .side{display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:6px}
+  .phone{width:300px;height:610px;border-radius:46px;background:#05060A;border:10px solid #1E2330;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.06);position:relative;overflow:hidden;
+    background:radial-gradient(260px 260px at 50% 34%,rgba(43,212,106,.18),transparent 70%),linear-gradient(180deg,#0B1A14,#06080C 70%)}
+  .phone .notch{position:absolute;top:10px;left:50%;width:96px;height:26px;margin-left:-48px;border-radius:99px;background:#000}
+  .phone .st{display:flex;justify-content:space-between;padding:14px 24px 0;font-size:12px;font-weight:600;color:#cfd5df}
+  .phone .tag{margin:46px auto 0;width:max-content}
+  .phone .big{width:112px;height:112px;border-radius:50%;margin:26px auto 0;display:grid;place-items:center;font-size:44px;font-weight:700;color:#fff;background:linear-gradient(135deg,#3B82F6,#06B6D4);position:relative}
+  .phone .big::before,.phone .big::after{content:"";position:absolute;border-radius:50%;border:2px solid rgba(43,212,106,.4)}
+  .phone .big::before{inset:-14px}
+  .phone .big::after{inset:-30px;border-color:rgba(43,212,106,.18)}
+  .phone h3{text-align:center;font-size:24px;margin-top:40px}
+  .phone .sub{text-align:center;color:var(--wa);font-size:14px;font-weight:600;margin-top:4px}
+  .phone .qs{margin:22px 18px 0;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:12.5px;color:#cfd5df;display:flex;gap:8px;align-items:flex-start}
+  .phone .qs .qm{width:20px;height:20px;border-radius:6px;background:var(--grad);flex:none;display:grid;place-items:center}
+  .phone .qs .qm svg{width:13px;height:13px}
+  .phone .ctr{position:absolute;bottom:34px;left:0;right:0;display:flex;justify-content:center;gap:18px}
+  .phone .ctr b{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff}
+  .phone .ctr b.red{background:#E5484D}
+  .phone .ctr b.red .ic{transform:rotate(135deg)}
+  .side p{font-size:13px;color:var(--dim);text-align:center;max-width:300px;line-height:1.5}
+  .side p b{color:var(--muted)}
+
+  .dock{padding:6px 24px 14px;position:relative;z-index:3}
+  .dock .bar{max-width:1064px;margin:0 auto;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line2);border-radius:99px;padding:8px 8px 8px 20px}
+  .dock .bar .ph{flex:1;color:var(--dim);font-size:15px}
+  .dock .bar .mic{width:46px;height:46px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#1A1205;box-shadow:0 6px 22px rgba(244,184,67,.35)}
+
+  @media (max-width:760px){
+    .grid{display:block;padding:0 16px}
+    .side{display:none}
+    .ph-h{display:none}
+    .col{gap:14px}
+    .act{padding:14px;box-shadow:none}
+    .bubble{margin-left:0}
+    .btns .btn{flex:1;height:46px}
+    .btns .btn-gold{flex:1.4}
+    .hide-call-m{display:none}
+    .who .chg{display:none}
+    .who span{white-space:nowrap}
+    .dock .bar .ph{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .dock{padding:6px 10px 12px}
+    .dock .bar{padding:6px 6px 6px 16px}
+    .mtop .ttl-m{flex:1;text-align:center;font-weight:600;font-size:15px;line-height:1.2}
+    .mtop .ttl-m span{display:block;font-size:12px;color:var(--dim);font-weight:500}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="sb">
+    <div class="sb-top">
+      <div class="logo">
+        <span class="logo-mark"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></span>
+        Qyran
+      </div>
+      <button class="ibtn"><i class="ic i-left s18"></i></button>
+    </div>
+    <a class="sb-new" href="#"><i class="ic i-plus s18"></i>Новый чат<span class="kbd">⌘K</span></a>
+    <div class="sb-search"><i class="ic i-search s18"></i>Поиск по чатам</div>
+    <nav class="nav">
+      <a href="#" data-k="chat"><i class="ic i-chat s18"></i>Чат</a>
+      <a href="#" data-k="beyond" class="beyond"><i class="ic i-infinity s18"></i>За гранью ума<span class="new">MAX</span></a>
+      <a href="#" data-k="images"><i class="ic i-image s18"></i>Картинки</a>
+      <a href="#" data-k="video"><i class="ic i-film s18"></i>Видео</a>
+      <a href="#" data-k="music"><i class="ic i-music s18"></i>Музыка</a>
+      <a href="#" data-k="games"><i class="ic i-game s18"></i>Игры</a>
+      <a href="#" data-k="voice"><i class="ic i-wave s18"></i>Голос</a>
+      <a href="#" data-k="calls" class="on"><i class="ic i-phone s18"></i>Звонки и сообщения</a>
+      <a href="#" data-k="docs"><i class="ic i-file s18"></i>Документы</a>
+      <a href="#" data-k="research"><i class="ic i-globe s18"></i>Исследование</a>
+      <a href="#" data-k="agents"><i class="ic i-agent s18"></i>Агенты</a>
+    </nav>
+    <div class="sb-h">Сегодня</div>
+    <div class="hist">
+      <a href="#">План продаж на январь</a>
+      <a href="#">Перевод договора на казахский</a>
+      <a href="#">Скрипт для учёта склада</a>
+    </div>
+    <div class="sb-user">
+      <span class="ava">А</span>
+      <div class="meta"><b>Александр</b><span>Qyran Pro</span></div>
+      <i class="ic i-gear s18"></i>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <button class="model">Qyran 1 <span class="tag">Умный</span><i class="ic i-down s16"></i></button>
+      <span class="sp"></span>
+      <button class="ibtn b globe" title="Язык"><i class="ic i-globe"></i></button>
+      <button class="btn"><i class="ic i-gear s16"></i>Доступ к контактам</button>
+    </div>
+    <div class="mtop">
+      <button class="ibtn"><i class="ic i-menu"></i></button>
+      <div class="ttl-m">Звонки и сообщения<span>WhatsApp · Telegram · SMS</span></div>
+      <button class="ibtn"><i class="ic i-globe"></i></button>
+    </div>
+
+    <div class="scroll">
+      <div class="grid">
+        <div class="col">
+          <div class="ph-h">
+            <h1>Скажите — Qyran позвонит или напишет</h1>
+            <div class="seg"><a class="on">WhatsApp</a><a>Telegram</a><a>SMS</a><a>Звонок</a></div>
+          </div>
+
+          <div class="say"><i class="ic i-mic s18"></i>Отправь Гульмире в WhatsApp: завтра приёмка в 10</div>
+
+          <div class="act">
+            <div class="act-h"><i class="ic i-msg s18"></i>Сообщение готово<span class="sp"></span><span class="ch"><i class="dot"></i>WhatsApp</span></div>
+            <div class="who">
+              <span class="av">Г</span>
+              <div><b>Гульмира</b><span>Продавец · +7 7•• ••• 12 34</span></div>
+              <span class="chg">Другой контакт</span>
+            </div>
+            <div class="bubble">Гульмира, добрый вечер! Завтра приёмка в 10:00. Подойдите, пожалуйста, к складу пораньше.<small>19:42</small></div>
+            <div class="btns">
+              <button class="btn btn-gold"><i class="ic i-send s16"></i>Отправить</button>
+              <button class="btn"><i class="ic i-pen s16"></i>Изменить</button>
+              <button class="btn btn-ghost">Отмена</button>
+            </div>
+            <div class="safe"><i class="ic i-shield s16"></i>Без вашего «да» ничего не уходит. Можно сказать голосом: «Да, отправляй».</div>
+          </div>
+
+          <div class="say"><i class="ic i-mic s18"></i>Позвони Ивану в WhatsApp</div>
+
+          <div class="act">
+            <div class="calling">
+              <span class="av">И</span>
+              <div><b>Иван · склад</b><span>Звоню в WhatsApp… 0:12</span></div>
+              <span class="end"><i class="ic i-phone s18"></i></span>
+            </div>
+          </div>
+
+          <div class="say hide-call-m"><i class="ic i-mic s18"></i>Напомни всем продавцам про инвентаризацию в субботу</div>
+          <div class="act hide-call-m">
+            <div class="mini">Нашёл группу «Продавцы» — 4 человека:</div>
+            <div class="grp">
+              <span><i style="--c:#E86A9A">Г</i>Гульмира</span>
+              <span><i style="--c:#F59E0B">А</i>Айгерим</span>
+              <span><i style="--c:#10B981">Д</i>Данияр</span>
+              <span><i style="--c:#6366F1">С</i>Сауле</span>
+            </div>
+            <div class="btns" style="margin-top:4px">
+              <button class="btn btn-gold"><i class="ic i-users s16"></i>Показать и отправить всем 4</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="side">
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="st"><span>19:43</span><span>5G · 82 %</span></div>
+            <div class="tag"><span class="ch"><i class="dot"></i>WhatsApp-звонок</span></div>
+            <div class="big">И</div>
+            <h3>Иван · склад</h3>
+            <div class="sub">0:12</div>
+            <div class="qs"><span class="qm"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></span>Qyran набрал по вашей просьбе. Скажите «положи трубку» — и он завершит.</div>
+            <div class="ctr">
+              <b><i class="ic i-mic s24"></i></b>
+              <b><i class="ic i-speaker s24"></i></b>
+              <b class="red"><i class="ic i-phone s24"></i></b>
+            </div>
+          </div>
+          <p><b>Работает через приложение Qyran на телефоне</b>, как голосовой помощник. Сам WhatsApp не меняем — номер в безопасности.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dock">
+      <div class="bar">
+        <i class="ic i-phone s18 gold"></i>
+        <span class="ph">Скажите: «Позвони…» или «Напиши…»</span>
+        <span class="mic"><i class="ic i-mic s24"></i></span>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

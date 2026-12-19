@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qyran — голосовой режим</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ---------- свои иконки ---------- */
+.i-cc{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='4.5' width='19' height='15' rx='3.5'/%3E%3Cpath d='M6.5 12.5h4M13 12.5h4.5M6.5 15.8h7.5M16.5 15.8h1'/%3E%3C/svg%3E")}
+.i-hang{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M12 8.6c-3.6 0-6.9 1-9.3 2.8-.8.6-1.1 1.6-.8 2.5l.7 2c.3.9 1.3 1.4 2.2 1.1l3-1c.8-.3 1.3-1.1 1.2-1.9l-.2-1.6c1-.4 2.1-.6 3.2-.6s2.2.2 3.2.6l-.2 1.6c-.1.8.4 1.6 1.2 1.9l3 1c.9.3 1.9-.2 2.2-1.1l.7-2c.3-.9 0-1.9-.8-2.5C18.9 9.6 15.6 8.6 12 8.6z'/%3E%3C/svg%3E")}
+
+/* ---------- сцена ---------- */
+.vmain{background:
+  radial-gradient(700px 520px at 50% 44%,rgba(244,184,67,.13),transparent 70%),
+  radial-gradient(900px 400px at 50% 110%,rgba(231,131,44,.10),transparent 70%),
+  var(--bg)}
+.vmain::before{display:none}
+.vtop .ttl{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px}
+.live{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 11px;border-radius:99px;background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.22);color:#FF9A9A;font:600 12.5px var(--mono)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(255,107,107,.2)}
+.voicesel{display:flex;align-items:center;gap:10px;height:42px;padding:0 14px 0 6px;border-radius:99px;background:var(--surface);border:1px solid var(--line2);font-size:14.5px;font-weight:600}
+.voicesel .vava{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#1A1205;
+  background:radial-gradient(circle at 35% 30%,#FFE9A8,#F4B843 45%,#C2601C)}
+.voicesel .dim{font-weight:500}
+.voicesel .ic{color:var(--dim)}
+.lang{display:inline-flex;padding:3px;background:var(--surface);border:1px solid var(--line2);border-radius:99px;gap:2px}
+.lang a{min-width:42px;height:34px;display:grid;place-items:center;border-radius:99px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.lang a.on{background:var(--grad);color:#1A1205}
+
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1;padding:0 24px}
+.status{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600;letter-spacing:.1px}
+.status .bars{display:flex;align-items:center;gap:3px;height:18px}
+.status .bars b{width:3px;border-radius:2px;background:var(--gold)}
+.status small{display:block;text-align:center;font-size:13.5px;font-weight:500;color:var(--dim);margin-top:4px}
+.status-w{text-align:center}
+
+/* сфера */
+.orbw{position:relative;width:420px;height:420px;display:grid;place-items:center;margin:6px 0 4px}
+.orbw .halo{position:absolute;inset:-10px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(250,208,106,.42) 0%,rgba(244,184,67,.22) 50%,rgba(231,131,44,.08) 76%,transparent 100%);filter:blur(14px)}
+.orbw .ring{position:absolute;border-radius:50%;border:1px solid rgba(244,184,67,.16)}
+.orbw .r1{inset:30px}
+.orbw .r2{inset:4px;border-color:rgba(244,184,67,.08)}
+.orbw .r3{inset:30px;border:0;background:conic-gradient(from 210deg,transparent 0 62%,rgba(255,214,120,.55) 74%,transparent 86%);
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px))}
+.orbw svg.eq{position:absolute;inset:0;width:100%;height:100%}
+.orb{width:226px;height:226px;border-radius:50%;position:relative;overflow:hidden;isolation:isolate;
+  background:radial-gradient(circle at 34% 28%,#FFF7DD 0%,#FFE08A 12%,#F9C24E 28%,#EE9A33 50%,#C25A16 74%,#5E2208 100%);
+  box-shadow:inset -26px -34px 60px rgba(70,18,0,.55),inset 14px 18px 40px rgba(255,244,210,.30)}
+.orbglow{position:absolute;width:430px;height:430px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,214,120,.62) 50%,rgba(244,170,70,.30) 60%,rgba(231,131,44,.12) 76%,rgba(231,131,44,.04) 88%,transparent 100%)}
+.orb::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(55% 38% at 72% 74%,rgba(255,150,50,.45),transparent 70%),radial-gradient(46% 34% at 22% 66%,rgba(255,236,170,.30),transparent 70%),radial-gradient(36% 26% at 78% 26%,rgba(255,226,140,.28),transparent 70%)}
+.orb::after{content:"";position:absolute;top:9%;left:20%;width:44%;height:26%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.6),rgba(255,255,255,0));transform:rotate(-18deg)}
+.orb svg{position:absolute;inset:0;width:100%;height:100%}
+.spark{position:absolute;border-radius:50%;background:#FFE3A0;box-shadow:0 0 10px #F4B843}
+
+/* расшифровка */
+.tr{max-width:700px;width:100%;display:flex;flex-direction:column;gap:14px;text-align:center;margin-top:4px}
+.tr .who{display:block;font-size:11.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:3px}
+.tr .me{color:#8E96A7;font-size:17px;line-height:1.5}
+.tr .me .who{color:var(--dim)}
+.tr .bot{color:#fff;font-size:20px;line-height:1.5;font-weight:500;letter-spacing:-.1px}
+.tr .bot .who{color:var(--gold)}
+.tr .bot .later{color:rgba(255,255,255,.34)}
+.tr .bot .now{background:linear-gradient(transparent 62%,rgba(244,184,67,.28) 62%);border-radius:2px}
+
+/* кнопки */
+.ctrls{display:flex;justify-content:center;gap:30px;padding:8px 0 6px;position:relative;z-index:1}
+.cb{display:flex;flex-direction:column;align-items:center;gap:9px;font-size:13px;color:var(--muted);font-weight:500}
+.rb{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;color:var(--text);
+  background:rgba(255,255,255,.07);border:1px solid var(--line2);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.rb.mic{background:#ECEEF3;color:#0A0C11;border-color:transparent;box-shadow:0 0 0 6px rgba(236,238,243,.08),0 10px 30px rgba(0,0,0,.4)}
+.rb.cc{background:var(--gold-soft);border-color:rgba(244,184,67,.5);color:var(--gold)}
+.rb.end{background:#F2484B;border-color:transparent;color:#fff;box-shadow:0 10px 34px rgba(242,72,75,.38)}
+.cb.on span{color:var(--text)}
+.cb .gold{color:var(--gold)}
+.hint{text-align:center;color:var(--dim);font-size:12.5px;padding:10px 0 18px;position:relative;z-index:1}
+.hint b{color:var(--muted);font-weight:600}
+
+/* ---------- телефон ---------- */
+@media (max-width:760px){
+  .vmain{background:
+    radial-gradient(420px 420px at 50% 36%,rgba(244,184,67,.14),transparent 70%),
+    radial-gradient(500px 300px at 50% 110%,rgba(231,131,44,.10),transparent 70%),var(--bg)}
+  .mtop{padding:10px 14px 0;gap:8px}
+  .mtop .sp{flex:1}
+  .voicesel{height:40px;font-size:14px;padding:0 12px 0 5px;gap:8px}
+  .voicesel .vava{width:28px;height:28px}
+  .lang a{min-width:38px;height:32px;font-size:13px}
+  .stage{justify-content:center;padding:4px 20px 0}
+  .status{font-size:19px}
+  .orbw{width:350px;height:350px;margin:2px 0 0}
+  .orbw .halo{inset:-8px}
+  .orbw .r1{inset:21px}.orbw .r3{inset:21px}
+  .orbw .r2{inset:3px}
+  .orb{width:190px;height:190px}
+  .orbglow{width:360px;height:360px}
+  .tr{gap:12px}
+  .tr .me{font-size:15.5px}
+  .tr .bot{font-size:18px;line-height:1.45}
+  .ctrls{gap:0;justify-content:space-between;padding:6px 22px 4px}
+  .rb{width:66px;height:66px}
+  .cb{font-size:12.5px;gap:8px;width:74px}
+  .hint{padding:8px 24px 22px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Боковая панель -->
+  <aside class="sb">
+    <div class="sb-top">
+      <div class="logo">
+        <span class="logo-mark"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></span>
+        Qyran
+      </div>
+      <button class="ibtn"><i class="ic i-left s18"></i></button>
+    </div>
+    <a class="sb-new" href="#"><i class="ic i-plus s18"></i>Новый чат<span class="kbd">⌘K</span></a>
+    <div class="sb-search"><i class="ic i-search s18"></i>Поиск по чатам</div>
+    <nav class="nav">
+      <a href="#" data-k="chat"><i class="ic i-chat s18"></i>Чат</a>
+      <a href="#" data-k="beyond" class="beyond"><i class="ic i-infinity s18"></i>За гранью ума<span class="new">MAX</span></a>
+      <a href="#" data-k="images"><i class="ic i-image s18"></i>Картинки</a>
+      <a href="#" data-k="video"><i class="ic i-film s18"></i>Видео</a>
+      <a href="#" data-k="music"><i class="ic i-music s18"></i>Музыка</a>
+      <a href="#" data-k="games"><i class="ic i-game s18"></i>Игры</a>
+      <a href="#" data-k="voice" class="on"><i class="ic i-wave s18"></i>Голос</a>
+      <a href="#" data-k="docs"><i class="ic i-file s18"></i>Документы</a>
+      <a href="#" data-k="research"><i class="ic i-globe s18"></i>Исследование</a>
+      <a href="#" data-k="agents"><i class="ic i-agent s18"></i>Агенты</a>
+    </nav>
+    <div class="sb-h">Сегодня</div>
+    <div class="hist">
+      <a href="#" class="on">Доставка ковра в Астану</a>
+      <a href="#">План продаж на январь</a>
+      <a href="#">Перевод договора на казахский</a>
+      <a href="#">Скрипт для учёта склада</a>
+      <div class="sb-h" style="padding-left:12px">Вчера</div>
+      <a href="#">Идеи для рилс про ковры</a>
+      <a href="#">Сравнить тарифы доставки</a>
+      <a href="#">Рецепт плова на 10 человек</a>
+      <div class="sb-h" style="padding-left:12px">7 дней</div>
+      <a href="#">Как открыть ТОО в Алматы</a>
+      <a href="#">Логотип для кофейни</a>
+    </div>
+    <div class="sb-user">
+      <span class="ava">А</span>
+      <div class="meta"><b>Александр</b><span>Qyran Pro</span></div>
+      <i class="ic i-gear s18"></i>
+    </div>
+  </aside>
+
+  <!-- Основная часть -->
+  <main class="main vmain">
+    <div class="top vtop">
+      <div class="ttl">Голосовой режим <span class="live"><i></i>02:47</span></div>
+      <span class="sp"></span>
+      <button class="voicesel"><span class="vava"><i class="ic i-wave s16"></i></span>Голос: Арман <span class="dim">· низкий</span><i class="ic i-down s16"></i></button>
+      <div class="lang"><a class="on">RU</a><a>KZ</a><a>EN</a></div>
+      <span class="sp"></span>
+      <button class="ibtn b"><i class="ic i-chat s18"></i></button>
+      <button class="ibtn b"><i class="ic i-gear s18"></i></button>
+    </div>
+    <div class="mtop">
+      <button class="ibtn b"><i class="ic i-down"></i></button>
+      <span class="sp"></span>
+      <button class="voicesel"><span class="vava"><i class="ic i-wave s16"></i></span>Арман <span class="dim">· низкий</span><i class="ic i-down s16"></i></button>
+      <span class="sp"></span>
+      <div class="lang"><a class="on">RU</a><a>KZ</a></div>
+    </div>
+
+    <section class="stage">
+      <div class="status-w">
+        <div class="status"><span class="bars"><b style="height:7px"></b><b style="height:15px"></b><b style="height:10px"></b><b style="height:18px"></b><b style="height:8px"></b></span>Слушаю…</div>
+        <small class="hide-m" style="display:block;text-align:center;font-size:13.5px;color:var(--dim);margin-top:2px">Говорите — можно перебивать</small>
+      </div>
+
+      <div class="orbw">
+        <div class="halo"></div>
+        <div class="orbglow"></div>
+        <div class="ring r2"></div>
+        <svg class="eq" id="eq" viewBox="0 0 460 460"></svg>
+        <div class="ring r1"></div>
+        <div class="ring r3"></div>
+        <div class="orb">
+          <svg viewBox="0 0 250 250" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="wl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#FFF3CF" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            </defs>
+            <path d="M-10 128 C 30 96, 60 96, 90 124 S 150 160, 180 122 S 235 92, 262 124" fill="none" stroke="url(#wl)" stroke-width="3"/>
+            <path d="M-10 132 C 25 150, 55 156, 88 132 S 148 96, 178 130 S 230 160, 262 130" fill="none" stroke="url(#wl)" stroke-width="2" opacity=".7"/>
+            <path d="M-10 126 C 40 112, 70 140, 110 128 S 170 108, 200 128 S 240 140, 262 126" fill="none" stroke="url(#wl)" stroke-width="1.4" opacity=".55"/>
+          </svg>
+        </div>
+        <span class="spark" style="width:5px;height:5px;left:15%;top:26%;opacity:.8"></span>
+        <span class="spark" style="width:3px;height:3px;left:85%;top:33%;opacity:.6"></span>
+        <span class="spark" style="width:4px;height:4px;left:80%;top:76%;opacity:.7"></span>
+        <span class="spark" style="width:3px;height:3px;left:21%;top:75%;opacity:.5"></span>
+        <span class="spark" style="width:2px;height:2px;left:56%;top:6%;opacity:.6"></span>
+      </div>
+
+      <div class="tr">
+        <div class="me"><span class="who">Вы</span>Сколько стоит отправить ковёр 2×3 из Алматы в Астану?</div>
+        <div class="bot"><span class="who">Qyran</span>Около 5&nbsp;500&nbsp;₸ через СДЭК, дойдёт за&nbsp;2&nbsp;дня. <span class="now">Казпочта дешевле —</span><span class="later"> 3&nbsp;900&nbsp;₸, но едет неделю.</span></div>
+      </div>
+    </section>
+
+    <div class="ctrls">
+      <div class="cb on"><button class="rb mic"><i class="ic i-mic s28"></i></button><span>Микрофон</span></div>
+      <div class="cb"><button class="rb"><i class="ic i-video s28"></i></button><span>Показать</span></div>
+      <div class="cb on"><button class="rb cc"><i class="ic i-cc s28"></i></button><span>Субтитры</span></div>
+      <div class="cb"><button class="rb end"><i class="ic i-hang s32"></i></button><span>Завершить</span></div>
+    </div>
+    <div class="hint"><span class="hide-m">Включите камеру и покажите товар, документ или вид из окна — </span><span class="only-m">Покажите товар камерой — </span><b>Qyran увидит<span class="hide-m"> и объяснит</span></b></div>
+  </main>
+</div>
+
+<script>
+// Декоративное «кольцо-эквалайзер» вокруг сферы (только картинка)
+(function(){
+  var svg=document.getElementById('eq'),c=230,R=140,n=120,out='';
+  out+='<defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE29A"/><stop offset="1" stop-color="#E7832C"/></linearGradient></defs>';
+  for(var i=0;i<n;i++){
+    var a=i/n*Math.PI*2-Math.PI/2;
+    var v=Math.abs(Math.sin(i*0.21)*0.55+Math.sin(i*0.53+1.3)*0.3+Math.sin(i*1.7)*0.15);
+    var env=0.45+0.55*Math.pow(Math.abs(Math.cos(a-0.4)),1.6);
+    var L=4+v*env*34;
+    var x1=c+Math.cos(a)*R,y1=c+Math.sin(a)*R,x2=c+Math.cos(a)*(R+L),y2=c+Math.sin(a)*(R+L);
+    out+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="url(#eg)" stroke-width="2.2" stroke-linecap="round" opacity="'+(0.25+v*0.6).toFixed(2)+'"/>';
+  }
+  svg.innerHTML=out;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qyran — игры</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .i-full{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'/%3E%3C/svg%3E")}
+  .i-android{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M7.2 4.2 5.9 2.3a.4.4 0 0 1 .7-.4l1.4 2a8 8 0 0 1 8 0l1.4-2a.4.4 0 0 1 .7.4l-1.3 1.9A6.9 6.9 0 0 1 19.6 9H4.4a6.9 6.9 0 0 1 2.8-4.8zM9 6.4a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8zm6 0a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8zM4.4 10h15.2v7.6a1.6 1.6 0 0 1-1.6 1.6h-1v2.4a1.4 1.4 0 0 1-2.8 0v-2.4h-4.4v2.4a1.4 1.4 0 0 1-2.8 0v-2.4H6a1.6 1.6 0 0 1-1.6-1.6z'/%3E%3C/svg%3E")}
+
+  .gm{background:var(--bg)}
+  .gm::before{display:none}
+  .gm .top{padding:12px 20px 12px 24px;border-bottom:1px solid var(--line)}
+  .ttl{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;white-space:nowrap}
+  .ttl .tic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold)}
+  .ttl .slash{color:var(--dim);font-weight:400}
+  .ttl .proj{font-weight:600}
+  .ver{font:700 11.5px var(--mono);color:var(--green);background:rgba(85,217,140,.1);border:1px solid rgba(85,217,140,.25);padding:2px 8px;border-radius:99px;display:inline-flex;align-items:center;gap:6px}
+  .ver i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(85,217,140,.18)}
+  .saved{font-size:12.5px;color:var(--dim);display:inline-flex;align-items:center;gap:6px;margin-right:6px}
+  .btn-gh{height:40px;padding:0 18px;font-size:14.5px;border-radius:12px}
+  .btn-gh .ic{color:#1A1205}
+
+  .gm-body{flex:1;min-height:0;display:grid;grid-template-columns:404px minmax(0,1fr)}
+
+  /* ---------- чат ---------- */
+  .chat{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:linear-gradient(180deg,#0D1016,#0B0E13)}
+  .chat .scroll{padding:18px 22px 0}
+  .chat .thread{padding:0 0 16px;gap:20px}
+  .chat .u{max-width:92%;font-size:14.5px;line-height:1.5}
+  .chat .a{gap:12px}
+  .chat .a .am{width:28px;height:28px}
+  .chat .body{font-size:14.5px;line-height:1.55}
+  .chat .body p{margin-bottom:10px}
+  .chat .steps{gap:7px;margin-bottom:12px;font-size:13.5px}
+  .chat .steps div{color:var(--muted)}
+  .chat .steps b{color:var(--text);font-weight:600}
+  .ready{list-style:none;margin:0 0 12px !important;display:grid;gap:6px}
+  .ready li{display:flex;align-items:center;gap:10px;margin:0 !important;padding:8px 10px;border-radius:11px;background:var(--surface);border:1px solid var(--line);font-size:13.5px}
+  .ready li .ri{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+  .ready li b{font-weight:600}
+  .ready li .rd{color:var(--dim);margin-left:auto;font-size:12.5px;white-space:nowrap}
+  .chat .follow{margin-top:10px}
+  .chat .follow a{font-size:13.5px;padding:8px 12px}
+  .chat .dockc{padding:10px 16px 14px}
+  .chat .composer{padding:12px 12px 8px 14px;border-radius:18px;box-shadow:none}
+  .chat .composer .ph{font-size:14.5px;padding-bottom:8px;min-height:0}
+  .chat .send{width:36px;height:36px}
+
+  /* ---------- рабочая область ---------- */
+  .ws{display:flex;flex-direction:column;min-height:0;padding:14px 24px 16px;gap:12px;position:relative;
+    background:radial-gradient(700px 360px at 60% 0%,rgba(122,176,255,.07),transparent 70%)}
+  .wbar{display:flex;align-items:center;gap:8px}
+  .wbar .sp{flex:1}
+  .wbar .seg a{display:inline-flex;align-items:center;gap:7px}
+  .wbar .seg a .ic{color:var(--dim)}
+  .wbar .seg a.on .ic{color:var(--gold)}
+  .wbar .seg a small{font:600 11px var(--mono);color:var(--dim);background:var(--surface2);padding:0 6px;border-radius:99px}
+  .dev{display:inline-flex;gap:2px;padding:3px;border-radius:11px;background:var(--surface);border:1px solid var(--line)}
+  .dev a{width:32px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--dim)}
+  .dev a.on{background:var(--surface3);color:var(--text)}
+  .dev svg{width:16px;height:16px}
+
+  .frame{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:#070A1C;box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.02);flex:1;min-height:0;display:flex;flex-direction:column}
+  .fbar{display:flex;align-items:center;gap:10px;height:38px;padding:0 12px;background:#121621;border-bottom:1px solid var(--line);flex:none}
+  .fbar .dots{display:flex;gap:6px}
+  .fbar .dots i{width:10px;height:10px;border-radius:50%;background:#2A3040}
+  .fbar .url{flex:1;max-width:420px;margin:0 auto;height:26px;border-radius:8px;background:#0B0E15;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:7px;font-size:12.5px;color:var(--muted)}
+  .fbar .url .ic{color:var(--green)}
+  .fbar .url b{color:var(--text);font-weight:600}
+  .fbar .fr{display:flex;gap:2px;color:var(--dim)}
+  .fbar .fr .ibtn{width:28px;height:28px;border-radius:8px;color:var(--dim)}
+  .game{position:relative;flex:1;min-height:0;overflow:hidden}
+  .game svg.sc{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+  .hud{position:absolute;left:16px;right:16px;top:14px;display:flex;align-items:center;gap:10px;z-index:2}
+  .hud .sp{flex:1}
+  .hp{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px 0 10px;border-radius:99px;background:rgba(8,10,30,.55);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);font-weight:700;font-size:15px;color:#fff}
+  .hp .st{width:24px;height:24px}
+  .hp em{font-style:normal;font-weight:500;color:rgba(255,255,255,.65);font-size:13px}
+  .hp b{font:800 17px var(--font);letter-spacing:.2px;background:linear-gradient(#FFE7A3,#F4B843);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lvl{display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 14px;border-radius:99px;background:rgba(8,10,30,.55);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);font-size:13px;font-weight:600;color:#DDE3FF}
+  .lvl .pips{display:flex;gap:4px}
+  .lvl .pips i{width:18px;height:5px;border-radius:99px;background:rgba(255,255,255,.2)}
+  .lvl .pips i.on{background:var(--gold)}
+  .hearts{display:flex;align-items:center;gap:4px;height:38px;padding:0 10px;border-radius:99px;background:rgba(8,10,30,.55);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px)}
+  .hearts svg{width:22px;height:22px}
+  .hud .pz{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(8,10,30,.55);border:1px solid rgba(255,255,255,.14);color:#fff}
+
+  .start{position:absolute;left:0;right:0;bottom:0;padding:70px 20px 22px;text-align:center;z-index:2;
+    background:linear-gradient(transparent,rgba(5,7,22,.78) 55%)}
+  .gtitle{font-size:30px;font-weight:800;letter-spacing:-.4px;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6);line-height:1.1}
+  .gtitle em{font-style:normal;background:linear-gradient(#FFE7A3,#F4B843 60%,#E7832C);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .gsub{font-size:13px;color:rgba(221,227,255,.7);margin:6px 0 14px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .playb{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 38px;border-radius:99px;background:var(--grad);color:#1A1205;font-weight:800;font-size:18px;letter-spacing:.2px;
+    box-shadow:0 10px 34px rgba(244,184,67,.5),inset 0 -3px 0 rgba(0,0,0,.15),inset 0 2px 0 rgba(255,255,255,.35)}
+  .playb .ic{color:#1A1205}
+  .lvls{display:flex;justify-content:center;gap:8px;margin-top:14px}
+  .lvls span{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:99px;font-size:12px;font-weight:600;color:rgba(221,227,255,.75);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+  .lvls span.on{color:#1A1205;background:#F4D27A;border-color:transparent}
+  .lvls .ic{width:12px;height:12px}
+
+  /* плашка успеха */
+  .okp{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:14px;row-gap:12px;padding:14px 16px;border-radius:18px;
+    background:linear-gradient(90deg,rgba(85,217,140,.10),rgba(85,217,140,.03) 60%,rgba(255,255,255,.02));border:1px solid rgba(85,217,140,.28)}
+  .okp .oi{align-self:start;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#06140C;box-shadow:0 0 0 6px rgba(85,217,140,.14)}
+  .okp .ot{min-width:0}
+  .okp .ot b{display:block;font-size:15px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .okp .ot b a{color:var(--green);text-decoration:underline;text-decoration-color:rgba(85,217,140,.4);text-underline-offset:3px}
+  .okp .ot span{font-size:13px;color:var(--muted)}
+  .okp .ob{grid-column:2;display:flex;align-items:center;gap:8px}
+  .okp .when{margin-left:auto;font-size:12px;color:var(--dim)}
+  .okp .repo{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);height:32px;padding:0 10px;border-radius:9px;border:1px solid var(--line)}
+  .okp .btn{height:40px}
+  .okp .btn.cp{background:var(--surface2)}
+  .okp .btn .ic{color:var(--muted)}
+  .okp .btn.cp .ic{color:var(--green)}
+  .stats{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .stat{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+  .stat .si{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c);flex:none}
+  .stat b{display:block;font-size:14px;line-height:1.2}
+  .stat span{font-size:12px;color:var(--dim)}
+
+  .mdock,.mpub{display:none}
+
+  /* ---------- телефон ---------- */
+  @media (max-width:760px){
+    .mtop{padding:10px 10px 8px}
+    .mtop .mt-t{flex:1;text-align:center;font-weight:650;font-size:16px;line-height:1.2}
+    .mtop .mt-t span{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--green);font-weight:600}
+    .mtop .mt-t span i{width:6px;height:6px;border-radius:50%;background:var(--green)}
+    .gm-body{display:flex;flex-direction:column}
+    .ws{order:-1;flex:none;padding:2px 14px 0;gap:10px;background:none}
+    .wbar,.stats,.okp,.fbar{display:none}
+    .frame{flex:none;height:212px;border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+    .hud{left:10px;right:10px;top:10px;gap:6px}
+    .hp{height:30px;padding:0 10px 0 7px;font-size:13px;gap:6px}
+    .hp .st{width:18px;height:18px}
+    .hp b{font-size:14px}
+    .lvl{display:none}
+    .hearts svg{width:16px;height:16px}
+    .hearts{height:30px;padding:0 8px;gap:3px}
+    .hud .pz{width:30px;height:30px}
+    .start{padding:40px 10px 12px}
+    .gtitle,.gsub,.lvls{display:none}
+    .playb{height:42px;padding:0 26px;font-size:15.5px}
+    .mfull{position:absolute;right:10px;bottom:12px;z-index:3;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(8,10,30,.55);border:1px solid rgba(255,255,255,.16);color:#fff}
+    .mpub{display:flex;align-items:center;gap:10px;height:54px;padding:0 6px 0 12px;border-radius:14px;background:rgba(85,217,140,.08);border:1px solid rgba(85,217,140,.25);font-size:13.5px}
+    .mpub .oi{width:22px;height:22px;border-radius:50%;background:var(--green);color:#06140C;display:grid;place-items:center;flex:none}
+    .mpub .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+    .mpub .t small{display:block;font-size:12px;color:var(--muted)}
+    .mpub .t b{display:block;color:var(--green);font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis}
+    .mpub .cpy{width:40px;height:40px;padding:0;justify-content:center;border-radius:9px;display:inline-flex;align-items:center;gap:6px;background:var(--surface2);font-size:12.5px;font-weight:600;color:var(--text)}
+    .mpub .cpy .ic{color:var(--green)}
+    .chat{flex:1;border-right:0;background:none}
+    .chat .scroll{padding:14px 16px 0}
+    .chat .thread{gap:14px;padding-bottom:180px}
+    .chat .u{font-size:14.5px;padding:10px 14px}
+    .ready{display:none !important}
+    .chat .acts,.chat .follow{display:none}
+    .chat .steps{margin-bottom:10px}
+    .chat .dockc{display:none}
+    .mdock{display:block;position:fixed;left:0;right:0;bottom:0;z-index:5;padding:28px 12px 14px;background:linear-gradient(transparent,var(--bg) 26%)}
+    .mdock .btn-gold{width:100%;height:56px;font-size:16.5px;border-radius:18px;gap:10px}
+    .mdock .btn-gold .ic{color:#1A1205}
+    .mdock .mrow{display:flex;align-items:center;gap:8px;margin-top:10px;height:50px;padding:0 6px 0 16px;border-radius:99px;background:var(--surface);border:1px solid var(--line2);color:var(--dim);font-size:15px}
+    .mdock .mrow .sp{flex:1}
+    .mdock .mrow .ibtn{width:38px;height:38px}
+  }
+  .mfull{display:none}
+  @media (max-width:760px){.mfull{display:grid}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050822"/><stop offset=".45" stop-color="#121A4A"/><stop offset=".75" stop-color="#2A2A66"/><stop offset="1" stop-color="#4B3A78"/>
+    </linearGradient>
+    <radialGradient id="g-mglow"><stop offset="0" stop-color="#FFF1C9" stop-opacity=".45"/><stop offset=".4" stop-color="#FFE2A0" stop-opacity=".12"/><stop offset="1" stop-color="#FFE2A0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g-moon" cx=".4" cy=".35"><stop offset="0" stop-color="#FFF8E6"/><stop offset="1" stop-color="#F3D9A4"/></radialGradient>
+    <linearGradient id="g-eagle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE8A6"/><stop offset=".45" stop-color="#F4B843"/><stop offset="1" stop-color="#C8621C"/></linearGradient>
+    <linearGradient id="g-trail" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#F4B843" stop-opacity=".55"/><stop offset="1" stop-color="#F4B843" stop-opacity="0"/></linearGradient>
+    <linearGradient id="g-m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3577"/><stop offset="1" stop-color="#1B2152"/></linearGradient>
+    <linearGradient id="g-m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2258"/><stop offset="1" stop-color="#10153A"/></linearGradient>
+    <linearGradient id="g-aur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#55D98C" stop-opacity="0"/><stop offset=".3" stop-color="#55D98C" stop-opacity=".35"/><stop offset=".7" stop-color="#7AB0FF" stop-opacity=".28"/><stop offset="1" stop-color="#A98BFF" stop-opacity="0"/></linearGradient>
+    <filter id="blur18" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="blur6" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
+    <polygon id="star5" points="0,-20 5.3,-7.3 19,-6.2 8.6,2.8 11.8,16.2 0,9 -11.8,16.2 -8.6,2.8 -19,-6.2 -5.3,-7.3"/>
+    <path id="eagle" d="M150 38C158 38 163 44 163 52C168 54 176 54 184 52C214 44 250 30 286 26L297 33L281 38L295 46L279 50L290 60L273 60L281 72L264 68L268 80L252 76C240 82 228 80 220 86C210 84 200 88 192 90C184 90 176 94 168 96L178 136L164 142L150 146L136 142L122 136L132 96C124 94 116 90 108 90C100 88 90 84 80 86C72 80 60 82 48 76L32 80L36 68L19 72L27 60L10 60L21 50L5 46L19 38L3 33L14 26C50 30 86 44 116 52C124 54 132 54 137 52C137 44 142 38 150 38Z"/>
+    <g id="cstar">
+      <use href="#star5" fill="#F4B843" filter="url(#blur6)" opacity=".9"/>
+      <use href="#star5" fill="#FFD45E" stroke="#FFE7A3" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M-4 -6 L0 -14 L3 -6Z" fill="#FFF6D6" opacity=".8"/>
+    </g>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.8 1.3 5.3 3.1 1.5-1.8 3.1-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+
+  <aside class="sb">
+    <div class="sb-top">
+      <div class="logo">
+        <span class="logo-mark"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></span>
+        Qyran
+      </div>
+      <button class="ibtn"><i class="ic i-left s18"></i></button>
+    </div>
+    <a class="sb-new" href="#"><i class="ic i-plus s18"></i>Новый чат<span class="kbd">⌘K</span></a>
+    <div class="sb-search"><i class="ic i-search s18"></i>Поиск по чатам</div>
+    <nav class="nav">
+      <a href="#" data-k="chat"><i class="ic i-chat s18"></i>Чат</a>
+      <a href="#" data-k="beyond" class="beyond"><i class="ic i-infinity s18"></i>За гранью ума<span class="new">MAX</span></a>
+      <a href="#" data-k="images"><i class="ic i-image s18"></i>Картинки</a>
+      <a href="#" data-k="video"><i class="ic i-film s18"></i>Видео</a>
+      <a href="#" data-k="music"><i class="ic i-music s18"></i>Музыка</a>
+      <a href="#" data-k="games" class="on"><i class="ic i-game s18"></i>Игры</a>
+      <a href="#" data-k="voice"><i class="ic i-wave s18"></i>Голос</a>
+      <a href="#" data-k="calls"><i class="ic i-phone s18"></i>Звонки и сообщения</a>
+      <a href="#" data-k="docs"><i class="ic i-file s18"></i>Документы</a>
+      <a href="#" data-k="research"><i class="ic i-globe s18"></i>Исследование</a>
+      <a href="#" data-k="agents"><i class="ic i-agent s18"></i>Агенты</a>
+    </nav>
+    <div class="sb-h">Мои игры</div>
+    <div class="hist">
+      <a href="#" class="on">Беркут и звёзды</a>
+      <a href="#">Гонки по Аль-Фараби</a>
+      <a href="#">Кубокрафт: остров</a>
+      <a href="#">Змейка для сына</a>
+    </div>
+    <div class="sb-user">
+      <span class="ava">А</span>
+      <div class="meta"><b>Александр</b><span>Qyran Pro</span></div>
+      <i class="ic i-gear s18"></i>
+    </div>
+  </aside>
+
+  <main class="main gm">
+    <div class="top">
+      <div class="ttl"><span class="tic"><i class="ic i-game s18"></i></span>Игры <span class="slash">/</span> <span class="proj">Беркут и звёзды</span></div>
+      <span class="ver"><i></i>v1.0 на GitHub</span>
+      <span class="sp"></span>
+      <span class="saved"><i class="ic i-check s16"></i>Сохранено</span>
+      <button class="btn"><i class="ic i-android s16" style="color:var(--green)"></i>Скачать APK</button>
+      <button class="btn btn-gold btn-gh"><i class="ic i-github s18"></i>Выложить на GitHub</button>
+      <button class="ibtn"><i class="ic i-dots"></i></button>
+    </div>
+    <div class="mtop">
+      <button class="ibtn"><i class="ic i-menu"></i></button>
+      <div class="mt-t">Беркут и звёзды<span><i></i>v1.0 · на GitHub</span></div>
+      <button class="ibtn"><i class="ic i-dots"></i></button>
+    </div>
+
+    <div class="gm-body">
+      <!-- Чат -->
+      <section class="chat">
+        <div class="scroll">
+          <div class="thread">
+            <div class="u">Сделай игру: беркут летит над горами и ловит звёзды, 3 уровня, управление пальцем</div>
+            <div class="a">
+              <div class="am"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></div>
+              <div class="body">
+                <span class="think"><i class="ic i-brain s16"></i>Работал 3 мин 12 с<i class="ic i-down s16"></i></span>
+                <div class="steps">
+                  <div><i class="ic i-check s16"></i>Нарисовал персонажа и 3 карты</div>
+                  <div><i class="ic i-check s16"></i>Написал код <b>(1 840 строк)</b></div>
+                  <div><i class="ic i-check s16"></i>Записал музыку на домбыре</div>
+                  <div><i class="ic i-check s16"></i>Проверил на телефоне и компьютере</div>
+                </div>
+                <p class="lead">Готово! Игра «Беркут и звёзды» уже работает <span class="hide-m">справа</span><span class="only-m">сверху</span> — нажмите «Играть».</p>
+                <ul class="ready">
+                  <li style="--c:#F4B843"><span class="ri"><i class="ic i-star s16"></i></span><b>3 уровня</b><span class="rd">Алатау · Чарын · Ночь</span></li>
+                  <li style="--c:#A98BFF"><span class="ri"><i class="ic i-music s16"></i></span><b>Музыка и звуки</b><span class="rd">домбыра, ветер</span></li>
+                  <li style="--c:#55D98C"><span class="ri"><i class="ic i-chart s16"></i></span><b>Рекорды</b><span class="rd">таблица друзей</span></li>
+                  <li style="--c:#7AB0FF"><span class="ri"><i class="ic i-game s16"></i></span><b>Телефон + компьютер</b><span class="rd">палец, мышь</span></li>
+                </ul>
+                <div class="acts">
+                  <button class="ibtn"><i class="ic i-copy s18"></i></button>
+                  <button class="ibtn"><i class="ic i-like s18"></i></button>
+                  <button class="ibtn"><i class="ic i-refresh s18"></i></button>
+                </div>
+                <div class="follow">
+                  <a href="#"><i class="ic i-right s16"></i>Добавь босса на 3 уровне</a>
+                  <a href="#"><i class="ic i-right s16"></i>Сделай магазин скинов для беркута</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dockc">
+          <div class="composer">
+            <div class="ph">Что изменить в игре?</div>
+            <div class="row">
+              <button class="tool"><i class="ic i-plus s18"></i></button>
+              <button class="tool on"><i class="ic i-brain s16"></i><span class="tl">Думать глубже</span></button>
+              <span class="sp"></span>
+              <button class="ibtn"><i class="ic i-mic"></i></button>
+              <button class="send off"><i class="ic i-send s18"></i></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Предпросмотр -->
+      <section class="ws">
+        <div class="wbar">
+          <div class="seg">
+            <a class="on"><i class="ic i-play s16"></i>Игра</a>
+            <a><i class="ic i-code s16"></i>Код <small>1 840</small></a>
+            <a><i class="ic i-folder s16"></i>Файлы <small>14</small></a>
+          </div>
+          <div class="dev">
+            <a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></a>
+            <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></a>
+          </div>
+          <span class="sp"></span>
+          <button class="ibtn"><i class="ic i-refresh s18"></i></button>
+          <button class="btn"><i class="ic i-full s16"></i>Играть на весь экран</button>
+        </div>
+
+        <div class="frame">
+          <div class="fbar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="url"><i class="ic i-lock s16"></i><span>vamshop.github.io/<b>berkut-stars</b></span></div>
+            <div class="fr"><button class="ibtn"><i class="ic i-link s16"></i></button></div>
+          </div>
+          <div class="game">
+            <svg class="sc" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid slice">
+              <rect width="1000" height="620" fill="url(#g-sky)"/>
+              <g id="bgstars"></g>
+              <path d="M-50 200 C 200 120, 420 250, 640 150 S 960 110, 1080 170 L1080 230 C 900 190, 760 260, 600 230 S 220 200, -50 270Z" fill="url(#g-aur)" filter="url(#blur18)" opacity=".9"/>
+              <circle cx="830" cy="118" r="130" fill="url(#g-mglow)"/>
+              <circle cx="830" cy="118" r="44" fill="url(#g-moon)"/>
+              <circle cx="816" cy="108" r="8" fill="#E9CF96" opacity=".6"/><circle cx="842" cy="132" r="5" fill="#E9CF96" opacity=".5"/><circle cx="846" cy="100" r="3.5" fill="#E9CF96" opacity=".5"/>
+              <!-- дальние горы -->
+              <path d="M0 400 L70 330 L120 360 L210 250 L280 320 L330 290 L420 200 L500 300 L560 270 L640 330 L720 240 L800 300 L870 270 L1000 350 V620 H0Z" fill="url(#g-m1)"/>
+              <path d="M210 250 L188 278 L202 274 L212 284 L224 270 L236 280 L246 268Z M420 200 L392 236 L410 230 L420 242 L434 228 L448 238 L456 226Z M720 240 L698 268 L712 264 L722 274 L734 262 L748 270Z M560 270 L548 284 L560 282 L570 288 L578 280Z" fill="#C9D3FF" opacity=".55"/>
+              <!-- средние горы -->
+              <path d="M0 470 L90 400 L160 440 L250 360 L330 430 L400 400 L470 450 L560 370 L650 440 L740 390 L830 450 L920 400 L1000 440 V620 H0Z" fill="url(#g-m2)"/>
+              <path d="M250 360 L232 382 L246 378 L254 388 L264 376 L274 384Z M560 370 L540 394 L556 390 L564 400 L576 386 L588 394Z M740 390 L726 406 L738 404 L746 410 L756 400Z" fill="#AFBBEF" opacity=".45"/>
+              <!-- ближний склон с елями -->
+              <path d="M0 540 C 150 500, 300 520, 430 505 S 700 480, 820 500 S 950 520, 1000 510 V620 H0Z" fill="#080B24"/>
+              <g fill="#080B24" id="pines"></g>
+              <!-- след звёзд -->
+              <path d="M470 250 C 540 240, 590 250, 640 262 S 760 210, 880 262" fill="none" stroke="#FFE7A3" stroke-width="2" stroke-dasharray="2 12" stroke-linecap="round" opacity=".45"/>
+              <use href="#cstar" transform="translate(640 262) scale(1.05)"/>
+              <use href="#cstar" transform="translate(735 226) scale(.9) rotate(12)"/>
+              <use href="#cstar" transform="translate(880 262) scale(.8) rotate(-8)"/>
+              <use href="#cstar" transform="translate(520 150) scale(.75) rotate(20)"/>
+              <use href="#cstar" transform="translate(680 360) scale(.7) rotate(-14)"/>
+              <use href="#cstar" transform="translate(150 150) scale(.6) rotate(10)" opacity=".85"/>
+              <!-- взятая звезда -->
+              <g transform="translate(560 228)" opacity=".95">
+                <circle r="26" fill="none" stroke="#FFE7A3" stroke-width="2" opacity=".5"/>
+                <g stroke="#FFE7A3" stroke-width="3" stroke-linecap="round"><path d="M0 -38V-46M27 -27L33 -33M38 0H46M27 27L33 33M0 38V46M-27 27L-33 33M-38 0H-46M-27 -27L-33 -33"/></g>
+                <text x="0" y="-56" text-anchor="middle" font-family="Inter,-apple-system,sans-serif" font-weight="800" font-size="26" fill="#FFE7A3">+1</text>
+              </g>
+              <!-- беркут -->
+              <g opacity=".9">
+                <path d="M120 420 C 190 400, 250 380, 318 352" fill="none" stroke="#F4B843" stroke-width="10" stroke-linecap="round" opacity=".25" filter="url(#blur6)"/>
+                <g fill="#FFE7A3"><circle cx="300" cy="362" r="3.2"/><circle cx="270" cy="374" r="2.6" opacity=".8"/><circle cx="240" cy="386" r="2.2" opacity=".65"/><circle cx="210" cy="396" r="1.8" opacity=".5"/><circle cx="182" cy="404" r="1.5" opacity=".38"/><circle cx="156" cy="411" r="1.2" opacity=".25"/><circle cx="286" cy="352" r="1.6" opacity=".7"/><circle cx="252" cy="366" r="1.4" opacity=".5"/><circle cx="226" cy="402" r="1.3" opacity=".45"/></g>
+              </g>
+              <g transform="translate(250 228) rotate(-10 150 90)">
+                <use href="#eagle" fill="#F4B843" filter="url(#blur18)" opacity=".5"/>
+                <use href="#eagle" fill="url(#g-eagle)" stroke="#6B3009" stroke-width="2" stroke-linejoin="round"/>
+                <g stroke="#9A4A14" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6">
+                  <path d="M178 66C206 62 236 52 262 42M182 78C210 74 236 68 256 62M122 66C94 62 64 52 38 42M118 78C90 74 64 68 44 62"/>
+                  <path d="M262 42L281 38M266 54L279 50M262 64L273 60M38 42L19 38M34 54L21 50M38 64L27 60" opacity=".8"/>
+                  <path d="M150 112V138M140 110L134 134M160 110L166 134" opacity=".7"/>
+                </g>
+                <path d="M138 50C138 42 143 38 150 38C157 38 162 42 162 50C158 54 154 56 150 56C146 56 142 54 138 50Z" fill="#FFF0C4"/>
+                <circle cx="145" cy="48" r="2.1" fill="#2A1204"/><circle cx="155" cy="48" r="2.1" fill="#2A1204"/>
+                <path d="M141 44.5L147 46M159 44.5L153 46" stroke="#5A2A08" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M146 53C147 60 150 64 153 62C154 59 154 55 154 53Z" fill="#3A1A06"/>
+              </g>
+            </svg>
+
+            <div class="hud">
+              <span class="hp"><svg class="st" viewBox="-24 -24 48 48"><use href="#star5" fill="#FFD45E" stroke="#FFE7A3" stroke-width="3" stroke-linejoin="round"/></svg><em>Звёзды</em><b>24</b></span>
+              <span class="lvl">Уровень 1 · Алатау<span class="pips"><i class="on"></i><i></i><i></i></span></span>
+              <span class="sp"></span>
+              <span class="hearts"><svg fill="#FF6B7D"><use href="#heart"/></svg><svg fill="#FF6B7D"><use href="#heart"/></svg><svg fill="rgba(255,255,255,.22)"><use href="#heart"/></svg></span>
+              <span class="pz"><i class="ic i-pause s16"></i></span>
+            </div>
+
+            <div class="start">
+              <div class="gtitle">Беркут и <em>звёзды</em></div>
+              <div class="gsub">Веди пальцем — беркут летит за ним · Рекорд 31</div>
+              <span class="playb"><i class="ic i-play s18"></i>Играть</span>
+              <div class="lvls">
+                <span class="on">1 · Алатау</span>
+                <span><i class="ic i-lock"></i>2 · Чарын</span>
+                <span><i class="ic i-lock"></i>3 · Ночь</span>
+              </div>
+            </div>
+            <span class="mfull"><i class="ic i-full s16"></i></span>
+          </div>
+        </div>
+
+        <div class="mpub"><span class="oi"><i class="ic i-check s16"></i></span><span class="t"><small>Опубликовано — отправьте друзьям</small><b>vamshop.github.io/berkut-stars</b></span><span class="cpy"><i class="ic i-copy s18"></i></span></div>
+
+        <div class="okp">
+          <span class="oi"><i class="ic i-check s24"></i></span>
+          <div class="ot">
+            <b>Опубликовано: <a href="#">vamshop.github.io/berkut-stars</a></b>
+            <span>Ссылку можно отправить друзьям — игра откроется на телефоне и компьютере</span>
+          </div>
+          <div class="ob">
+            <button class="btn cp"><i class="ic i-copy s16"></i>Скопировать ссылку</button>
+            <button class="btn"><i class="ic i-refresh s16"></i>Обновить версию 1.1</button>
+            <a class="repo" href="#"><i class="ic i-github s16"></i>vamshop/berkut-stars</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Низ на телефоне -->
+    <div class="mdock">
+      <button class="btn btn-gold"><i class="ic i-github s24"></i>Выложить на GitHub</button>
+      <div class="mrow"><i class="ic i-plus s18" style="color:var(--muted)"></i>&nbsp;Что изменить в игре?<span class="sp"></span><button class="ibtn"><i class="ic i-mic"></i></button></div>
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  var seed=7; function r(){seed=(seed*9301+49297)%233280;return seed/233280}
+  var g=document.getElementById('bgstars'), h='';
+  for(var i=0;i<140;i++){var x=r()*1000,y=r()*380,s=r();h+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(s<.85?(.6+s*.9):(1.6+s)).toFixed(2)+'" fill="#fff" opacity="'+(.25+r()*.7).toFixed(2)+'"/>';}
+  g.innerHTML=h;
+  var p=document.getElementById('pines'), t='';
+  for(var x=-10;x<1010;x+=18+r()*26){
+    var base=540-28*Math.sin(x/160)-10*Math.cos(x/70)-6, hh=26+r()*34, w=hh*.42;
+    t+='<path d="M'+x.toFixed(1)+' '+(base-hh).toFixed(1)+' L'+(x+w).toFixed(1)+' '+(base+4).toFixed(1)+' L'+(x-w).toFixed(1)+' '+(base+4).toFixed(1)+'Z"/>';
+  }
+  p.innerHTML=t;
+})();
+</script>
+</body>
+</html>

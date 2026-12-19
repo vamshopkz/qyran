@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qyran — агенты</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .top .search{display:flex;align-items:center;gap:10px;width:340px;height:40px;padding:0 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--dim);font-size:14px}
+  .top .search .kbd{margin-left:auto}
+
+  .ag{flex:1;min-height:0;display:grid;grid-template-columns:1fr 452px;grid-template-rows:auto 1fr;grid-template-areas:"head run" "list run";
+    gap:0 28px;padding:4px 28px 24px 32px;position:relative}
+  .ag-head{grid-area:head;padding:6px 0 18px}
+  .ag-head h1{font-size:32px;line-height:1.15;letter-spacing:-.6px;font-weight:700}
+  .ag-head p{color:var(--muted);font-size:15px;margin-top:8px;max-width:560px}
+  .ag-head .flt{display:flex;align-items:center;gap:10px;margin-top:18px}
+  .ag-head .flt .seg a{display:inline-flex;align-items:center;gap:6px}
+  .ag-head .flt .cnt{font-size:11px;font-weight:700;color:var(--dim);background:var(--surface2);border-radius:99px;padding:0 6px}
+
+  .list{grid-area:list;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+  .agc{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px}
+  .agc .hd{display:flex;align-items:center;gap:12px}
+  .agc .t{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+  .agc .nm{line-height:1.25;min-width:0}
+  .agc .nm b{display:block;font-size:15.5px;font-weight:650}
+  .agc .nm span{font-size:12.5px;color:var(--dim)}
+  .agc .go{margin-left:auto;width:34px;height:34px;border-radius:10px;border:1px solid var(--line2);display:grid;place-items:center;color:var(--muted);flex:none}
+  .agc p{color:var(--muted);font-size:13.5px;line-height:1.45}
+  .agc .tg{display:flex;gap:6px;flex-wrap:wrap}
+  .agc .tg span{font-size:11.5px;font-weight:600;color:var(--muted);background:var(--surface2);border:1px solid var(--line);padding:2px 8px;border-radius:7px}
+  .agc.live{border-color:rgba(85,217,140,.35);background:linear-gradient(180deg,rgba(85,217,140,.06),transparent 60%),var(--surface)}
+  .live-pill{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--green);background:rgba(85,217,140,.12);padding:3px 10px;border-radius:99px;flex:none}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(85,217,140,.22);flex:none}
+  .agc.new{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;border:1.5px dashed rgba(244,184,67,.4);background:rgba(244,184,67,.04);padding:14px 16px}
+  .agc.new .t{background:var(--grad);color:#1A1205;box-shadow:0 4px 16px rgba(244,184,67,.3)}
+  .agc.new .nm span{font-size:13px;color:var(--muted)}
+  .agc.new .btn{margin-left:auto}
+
+  /* ---- Сейчас работает ---- */
+  .run{grid-area:run;align-self:start;background:#12161E;border:1px solid var(--line2);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:14px;
+    box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .run-h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.6px}
+  .run-h .n{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:500;color:var(--dim)}
+  .who{display:flex;align-items:center;gap:12px}
+  .who .t{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold);flex:none;position:relative}
+  .who .t::after{content:"";position:absolute;right:-2px;bottom:-2px;width:12px;height:12px;border-radius:50%;background:var(--green);border:2.5px solid #12161E}
+  .who b{display:block;font-size:16px;line-height:1.25}
+  .who span{font-size:12.5px;color:var(--dim)}
+  .who .tm{margin-left:auto;font:600 13px var(--mono);color:var(--muted);background:var(--surface2);padding:4px 9px;border-radius:8px}
+  .task{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+  .task small{display:block;font-size:11.5px;color:var(--dim);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+  .task b{display:block;font-size:15px;font-weight:600;line-height:1.35;margin-top:2px}
+  .prog{display:flex;flex-direction:column;gap:6px}
+  .prog .bar{height:6px;border-radius:99px;background:var(--surface3);overflow:hidden}
+  .prog .bar i{display:block;height:100%;width:64%;border-radius:99px;background:var(--grad)}
+  .prog .lb{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dim)}
+  .prog .lb b{color:var(--text);font-weight:600}
+  .sts{display:flex;flex-direction:column;gap:7px;font-size:13.5px}
+  .st{display:flex;align-items:center;gap:10px;color:var(--muted)}
+  .st .m{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;flex:none}
+  .st.done .m{background:rgba(85,217,140,.15);color:var(--green)}
+  .st.now{color:var(--text);font-weight:600}
+  .st.now .m{border:2px solid rgba(244,184,67,.25);border-top-color:var(--gold);border-right-color:var(--gold)}
+  .st.wait{color:var(--dim)}
+  .st.wait .m{border:1.5px dashed rgba(255,255,255,.2)}
+  .st .r{margin-left:auto;font-size:12px;color:var(--dim);font-weight:500}
+
+  /* мини-браузер */
+  .br{border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#F5F5F7;position:relative}
+  .br-bar{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#1D2230;border-bottom:1px solid var(--line)}
+  .br-bar .dots{display:flex;gap:5px}
+  .br-bar .dots i{width:9px;height:9px;border-radius:50%;background:#3A4152}
+  .br-bar .url{flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:7px;background:#121621;color:var(--muted);font:12px var(--mono);white-space:nowrap;overflow:hidden}
+  .br-bar .url .ic{color:var(--green)}
+  .br-bar .url .addr{overflow:hidden;text-overflow:ellipsis}
+  .br-bar .ctl{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#1A1205;background:var(--grad);padding:2px 8px 2px 6px;border-radius:99px;white-space:nowrap}
+  .br-page{padding:8px 10px 10px;color:#1A1C22}
+  .br-s{display:flex;align-items:center;gap:8px;height:28px;border-radius:99px;background:#fff;border:1.5px solid #E02E24;padding:0 3px 0 10px;font-size:12px;color:#333}
+  .br-s .q{flex:1;white-space:nowrap;overflow:hidden}
+  .br-s .go{background:#E02E24;color:#fff;font-weight:700;font-size:11px;padding:3px 10px;border-radius:99px}
+  .br-f{display:flex;gap:6px;margin:7px 0 8px;font-size:11px;color:#666}
+  .br-f span{padding:2px 8px;border-radius:99px;background:#EBEBEE}
+  .br-f span.on{background:#FFE7E5;color:#E02E24;font-weight:600}
+  .pg{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .pc{background:#fff;border-radius:9px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08);position:relative}
+  .pc .rug{aspect-ratio:1;margin:5px;border-radius:5px;
+    background:
+      radial-gradient(circle at 50% 50%,var(--k3) 0 9%,transparent 10%),
+      radial-gradient(ellipse 34% 26% at 50% 50%,var(--k2) 0 70%,transparent 72%),
+      radial-gradient(ellipse 44% 34% at 50% 50%,var(--k3) 0 62%,transparent 64%),
+      repeating-linear-gradient(45deg,rgba(255,255,255,.09) 0 3px,transparent 3px 7px),
+      var(--k1);
+    box-shadow:inset 0 0 0 4px var(--k2),inset 0 0 0 6px var(--k3),inset 0 0 0 10px var(--k1),inset 0 0 0 11px var(--k3)}
+  .pc .pi{padding:0 6px 6px;font-size:10px;line-height:1.3}
+  .pc .pi .nm{color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pc .pi .pr{font-weight:800;color:#E02E24;font-size:12px;white-space:nowrap}
+  .pc .pi .kz{display:block;font-weight:700;color:#1A1C22;font-size:10.5px}
+  .pc .pi .rt{color:#888;display:flex;align-items:center;gap:3px}
+  .pc .pi .rt .ic{width:9px;height:9px;color:#F5A623}
+  .pc.pick{box-shadow:0 0 0 2.5px var(--gold),0 6px 18px rgba(231,131,44,.35)}
+  .pc.pick .ok{position:absolute;top:4px;right:4px;width:18px;height:18px;border-radius:50%;background:var(--green);color:#06210F;display:grid;place-items:center}
+  .pc.bad{opacity:.42}
+  .pc.bad::after{content:"дороже";position:absolute;top:8px;left:8px;font-size:9.5px;font-weight:700;color:#fff;background:#6E7689;padding:1px 6px;border-radius:5px}
+  .cursor{position:absolute;width:22px;height:22px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+  .cur-lbl{position:absolute;font-size:10.5px;font-weight:700;color:#1A1205;background:var(--gold);padding:2px 7px;border-radius:6px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+
+  .run-b{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .run-b .btn{height:44px;border-radius:13px;font-size:14.5px}
+  .btn-stop{color:#FF8A8A;border-color:rgba(255,107,107,.35);background:rgba(255,107,107,.08)}
+  .safe{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--dim);justify-content:center;margin-top:-4px}
+  .safe .ic{color:var(--green)}
+
+  .mtop .ttl{flex:1;text-align:center;font-weight:700;font-size:17px}
+  .sec-m{display:none}
+
+  @media (max-width:760px){
+    .ag{display:flex;flex-direction:column;padding:0 16px 24px;gap:0;overflow:hidden}
+    .ag-head{padding:4px 2px 14px}
+    .ag-head h1{font-size:27px;letter-spacing:-.4px}
+    .ag-head p,.ag-head .flt{display:none}
+    .run{align-self:stretch;min-width:0;padding:14px;gap:12px;border-radius:22px;box-shadow:none}
+    .run-h{display:none}
+    .who .t{width:42px;height:42px}
+    .task{padding:10px 12px}
+    .sts .st.done,.sts .st.wait{display:none}
+    .sts{font-size:14px}
+    .pg{grid-template-columns:repeat(3,1fr)}
+    .pc.x4,.br-f{display:none}
+    .br-s{margin-bottom:8px}
+    .br-bar .url{font-size:11px}
+    .pc .pi .nm{display:none}
+    .cursor{left:56px !important;top:104px !important}
+    .cur-lbl{left:30px !important;top:132px !important}
+    .run-b .btn{height:48px;font-size:15px;border-radius:14px}
+    .safe{display:none}
+    .sec-m{display:flex;grid-column:1/-1;align-items:center;justify-content:space-between;margin:20px 2px 0}
+    .sec-m b{font-size:18px}
+    .sec-m a{color:var(--gold);font-size:14px;font-weight:600}
+    .list{gap:10px}
+    .agc{padding:13px;border-radius:16px;gap:8px}
+    .agc .hd{flex-direction:column;align-items:flex-start;gap:10px}
+    .agc .go,.agc .tg,.agc .nm span,.live-pill{display:none}
+    .agc p{font-size:13px;line-height:1.4}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Боковая панель -->
+  <aside class="sb">
+    <div class="sb-top">
+      <div class="logo">
+        <span class="logo-mark"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></span>
+        Qyran
+      </div>
+      <button class="ibtn"><i class="ic i-left s18"></i></button>
+    </div>
+    <a class="sb-new" href="#"><i class="ic i-plus s18"></i>Новый чат<span class="kbd">⌘K</span></a>
+    <div class="sb-search"><i class="ic i-search s18"></i>Поиск по чатам</div>
+    <nav class="nav">
+      <a href="#" data-k="chat"><i class="ic i-chat s18"></i>Чат</a>
+      <a href="#" data-k="beyond" class="beyond"><i class="ic i-infinity s18"></i>За гранью ума<span class="new">MAX</span></a>
+      <a href="#" data-k="images"><i class="ic i-image s18"></i>Картинки</a>
+      <a href="#" data-k="video"><i class="ic i-film s18"></i>Видео</a>
+      <a href="#" data-k="music"><i class="ic i-music s18"></i>Музыка</a>
+      <a href="#" data-k="games"><i class="ic i-game s18"></i>Игры</a>
+      <a href="#" data-k="voice"><i class="ic i-wave s18"></i>Голос</a>
+      <a href="#" data-k="docs"><i class="ic i-file s18"></i>Документы</a>
+      <a href="#" data-k="research"><i class="ic i-globe s18"></i>Исследование</a>
+      <a href="#" data-k="agents" class="on"><i class="ic i-agent s18"></i>Агенты</a>
+    </nav>
+    <div class="sb-h">Сегодня</div>
+    <div class="hist">
+      <a href="#">План продаж на январь</a>
+      <a href="#">Перевод договора на казахский</a>
+      <a href="#">Скрипт для учёта склада</a>
+      <div class="sb-h" style="padding-left:12px">Вчера</div>
+      <a href="#">Идеи для рилс про ковры</a>
+      <a href="#">Сравнить тарифы доставки</a>
+      <a href="#">Рецепт плова на 10 человек</a>
+    </div>
+    <div class="sb-user">
+      <span class="ava">А</span>
+      <div class="meta"><b>Александр</b><span>Qyran Pro</span></div>
+      <i class="ic i-gear s18"></i>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <div class="search"><i class="ic i-search s18"></i>Найти агента или задачу<span class="kbd">/</span></div>
+      <span class="sp"></span>
+      <button class="btn btn-ghost"><i class="ic i-clock s18"></i>История задач</button>
+      <button class="btn"><i class="ic i-star s16 gold"></i>Тарифы</button>
+    </div>
+    <div class="mtop">
+      <button class="ibtn"><i class="ic i-menu"></i></button>
+      <div class="ttl">Агенты</div>
+      <button class="ibtn"><i class="ic i-plus"></i></button>
+    </div>
+
+    <div class="ag">
+      <div class="ag-head">
+        <h1>Агенты делают <span class="grad-text">дела за вас</span></h1>
+        <p>Дайте задачу словами — агент сам откроет сайты, заполнит формы и пришлёт готовый результат.</p>
+        <div class="flt">
+          <div class="seg">
+            <a href="#" class="on">Все</a>
+            <a href="#">Бизнес</a>
+            <a href="#">Продажи</a>
+            <a href="#">Документы</a>
+            <a href="#">Мои <span class="cnt">2</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Сейчас работает -->
+      <section class="run">
+        <div class="run-h"><span class="dot"></span>Сейчас работает<span class="n">1 из 3 задач</span></div>
+        <div class="who">
+          <span class="t"><i class="ic i-search s24"></i></span>
+          <div><b>Закупщик</b><span>Шаг 4 из 5 · Qyran 1 Глубокий</span></div>
+          <span class="tm">04:12</span>
+        </div>
+        <div class="task">
+          <small>Задача</small>
+          <b>Найти 5 поставщиков ковров дешевле 3000 ₸</b>
+        </div>
+        <div class="prog">
+          <div class="bar"><i></i></div>
+          <div class="lb"><span><b>3 из 5</b> поставщиков найдено</span><span>осталось ≈ 2 мин</span></div>
+        </div>
+        <div class="sts">
+          <div class="st done"><span class="m"><i class="ic i-check s16"></i></span>Открыл Pinduoduo и 1688<span class="r">0:18</span></div>
+          <div class="st done"><span class="m"><i class="ic i-check s16"></i></span>Нашёл 126 ковров 160×230<span class="r">1:05</span></div>
+          <div class="st done"><span class="m"><i class="ic i-check s16"></i></span>Посчитал цену с доставкой до Алматы<span class="r">2:40</span></div>
+          <div class="st now"><span class="m"></span>Проверяю отзывы и фото продавцов</div>
+          <div class="st wait"><span class="m"></span>Собрать таблицу и прислать вам</div>
+        </div>
+
+        <div class="br">
+          <div class="br-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="url"><i class="ic i-lock s16"></i><span class="addr">mobile.yangkeduo.com/search?q=地毯</span></span>
+            <span class="ctl"><i class="ic i-agent s16"></i>Агент</span>
+          </div>
+          <div class="br-page">
+            <div class="br-s"><i class="ic i-search s16" style="color:#999"></i><span class="q">地毯 160×230 客厅</span><span class="go">搜索</span></div>
+            <div class="br-f"><span class="on">综合</span><span>销量</span><span>价格 ↑</span><span>好评 4.8+</span></div>
+            <div class="pg">
+              <div class="pc pick" style="--k1:#8E2431;--k2:#4E111A;--k3:#E9C98C">
+                <div class="rug"></div>
+                <span class="ok"><i class="ic i-check" style="width:12px;height:12px"></i></span>
+                <div class="pi"><div class="nm">北欧客厅地毯</div><div class="pr">¥39,8<span class="kz">≈ 2 690 ₸</span></div><div class="rt"><i class="ic i-star"></i>4,9 · 2,3万</div></div>
+              </div>
+              <div class="pc" style="--k1:#24395E;--k2:#13213A;--k3:#C9B48A">
+                <div class="rug"></div>
+                <div class="pi"><div class="nm">复古波斯地毯</div><div class="pr">¥42,5<span class="kz">≈ 2 870 ₸</span></div><div class="rt"><i class="ic i-star"></i>4,8 · 9千</div></div>
+              </div>
+              <div class="pc bad" style="--k1:#B9A88C;--k2:#6F5F48;--k3:#EFE6D4">
+                <div class="rug"></div>
+                <div class="pi"><div class="nm">简约家用地垫</div><div class="pr">¥58,0<span class="kz">≈ 3 920 ₸</span></div><div class="rt"><i class="ic i-star"></i>4,6 · 1千</div></div>
+              </div>
+              <div class="pc x4" style="--k1:#3E4A3C;--k2:#222B21;--k3:#D8C48F">
+                <div class="rug"></div>
+                <div class="pi"><div class="nm">加厚卧室地毯</div><div class="pr">¥36,9<span class="kz">≈ 2 490 ₸</span></div><div class="rt"><i class="ic i-star"></i>4,9 · 5千</div></div>
+              </div>
+            </div>
+          </div>
+          <svg class="cursor" style="left:62px;top:122px" viewBox="0 0 24 24"><path d="M4 2l15 11-6.5 1.2L16 21l-3 1.3-3.4-6.9L4 19z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <span class="cur-lbl" style="left:82px;top:142px">Открываю отзывы</span>
+        </div>
+
+        <div class="run-b">
+          <button class="btn"><i class="ic i-pause s18"></i>Пауза</button>
+          <button class="btn btn-stop"><i class="ic i-stop s18"></i>Остановить</button>
+        </div>
+        <div class="safe"><i class="ic i-shield s16"></i>Без вашего «да» агент ничего не оплатит и не отправит</div>
+      </section>
+
+      <div class="list">
+        <div class="sec-m"><b>Готовые агенты</b><a href="#">Все 48</a></div>
+        <div class="agc" style="--c:#55D98C">
+          <div class="hd"><span class="t"><i class="ic i-table"></i></span><div class="nm"><b>Бухгалтер</b><span>Налоги и отчёты</span></div><span class="go"><i class="ic i-right s16"></i></span></div>
+          <p>Считает налоги ИП, заполняет форму 910 и напоминает о сроках.</p>
+          <div class="tg"><span>910 форма</span><span>ИП на упрощёнке</span></div>
+        </div>
+        <div class="agc" style="--c:#FF8FA3">
+          <div class="hd"><span class="t"><i class="ic i-chat"></i></span><div class="nm"><b>Продавец OLX / Kaspi</b><span>Продажи</span></div><span class="go"><i class="ic i-right s16"></i></span></div>
+          <p>Пишет объявления, ставит цены и отвечает покупателям за вас.</p>
+          <div class="tg"><span>OLX</span><span>Kaspi</span><span>WhatsApp</span></div>
+        </div>
+        <div class="agc" style="--c:#7AB0FF">
+          <div class="hd"><span class="t"><i class="ic i-translate"></i></span><div class="nm"><b>Переводчик договоров</b><span>Документы</span></div><span class="go"><i class="ic i-right s16"></i></span></div>
+          <p>Переводит договоры на казахский и английский, сохраняя оформление.</p>
+          <div class="tg"><span>RU · KZ · EN</span><span>Word, PDF</span></div>
+        </div>
+        <div class="agc" style="--c:#A98BFF">
+          <div class="hd"><span class="t"><i class="ic i-video"></i></span><div class="nm"><b>SMM</b><span>Маркетинг</span></div><span class="go"><i class="ic i-right s16"></i></span></div>
+          <p>Придумывает рилсы, пишет посты и план публикаций на месяц.</p>
+          <div class="tg"><span>Instagram</span><span>TikTok</span></div>
+        </div>
+        <div class="agc live" style="--c:#F4B843">
+          <div class="hd"><span class="t"><i class="ic i-search"></i></span><div class="nm"><b>Закупщик</b><span>Закуп из Китая</span></div><span class="live-pill"><span class="dot"></span>Работает</span></div>
+          <p>Ищет товары и цены в Китае, считает доставку до Алматы.</p>
+          <div class="tg"><span>Pinduoduo</span><span>1688</span><span>Taobao</span></div>
+        </div>
+        <div class="agc" style="--c:#4FD1C5">
+          <div class="hd"><span class="t"><i class="ic i-shield"></i></span><div class="nm"><b>Юрист</b><span>Право РК</span></div><span class="go"><i class="ic i-right s16"></i></span></div>
+          <p>Проверяет договоры, находит риски и предлагает правки.</p>
+          <div class="tg"><span>Договоры</span><span>Законы РК</span></div>
+        </div>
+        <div class="agc new">
+          <span class="t"><i class="ic i-plus"></i></span>
+          <div class="nm"><b>Создать своего агента</b><span>Опишите словами, что делать, — Qyran соберёт агента за минуту</span></div>
+          <button class="btn hide-m"><i class="ic i-wand s16 gold"></i>Создать</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
