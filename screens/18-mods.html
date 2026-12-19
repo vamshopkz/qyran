@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qyran — Моды для игр</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* свои иконки этого экрана (маски, как в icons.css) */
+  .i-cube{--i:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'><path d='M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z'/><path d='M3.5 7.25L12 12l8.5-4.75M12 12v9.5'/></svg>")}
+  .i-bag{--i:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><path d='M4.5 8h15l-1.3 12.1a1 1 0 0 1-1 .9H6.8a1 1 0 0 1-1-.9z'/><path d='M9 10.5V6.5a3 3 0 0 1 6 0v4'/></svg>")}
+  .i-puzzle{--i:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><path d='M4 8h3.5a2.5 2.5 0 1 1 5 0H16v3.5a2.5 2.5 0 1 1 0 5V20H4v-3.5a2.5 2.5 0 1 0 0-5z'/></svg>")}
+  .i-snow{--i:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'><path d='M12 2.5v19M3.8 7.25l16.4 9.5M20.2 7.25L3.8 16.75'/><path d='M9.5 4l2.5 2 2.5-2M9.5 20l2.5-2 2.5 2M4.2 10.4l3.1-.6-1-3M19.8 13.6l-3.1.6 1 3M19.8 10.4l-3.1-.6 1-3M4.2 13.6l3.1.6-1 3'/></svg>")}
+  .i-android{--i:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='6.5' y='2.5' width='11' height='19' rx='2.5'/><path d='M11 18h2'/></svg>")}
+  .i-info{--i:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'><circle cx='12' cy='12' r='9'/><path d='M12 11v5.5M12 7.6v.1'/></svg>")}
+  .i-car{--i:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3.5 16.5v-4l2.2-5.2A2 2 0 0 1 7.5 6h9a2 2 0 0 1 1.8 1.3l2.2 5.2v4z'/><path d='M3.5 12.5h17'/><circle cx='7.5' cy='17' r='1.8'/><circle cx='16.5' cy='17' r='1.8'/></svg>")}
+  .i-sprout{--i:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 21v-9'/><path d='M12 12C12 7.5 9 5 4 5c0 4.5 3 7 8 7z'/><path d='M12 14.5c0-4 2.6-6.5 7.5-6.5 0 4-2.6 6.5-7.5 6.5z'/><path d='M7 21h10'/></svg>")}
+  .i-sword{--i:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14.5 3.5H20.5V9.5L10 20l-6-6z'/><path d='M7 13l4 4M3.5 20.5l3-3'/></svg>")}
+  .i-figure{--i:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'><rect x='8' y='2.5' width='8' height='7' rx='1.5'/><rect x='6' y='11' width='12' height='10.5' rx='2'/></svg>")}
+
+  /* ---------- верх ---------- */
+  .top.gtop{display:grid;grid-template-columns:1fr auto 1fr;border-bottom:1px solid var(--line);padding:11px 20px}
+  .crumb{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:500;font-size:14.5px}
+  .crumb .ic{color:var(--dim)}
+  .crumb .g{color:var(--gold)}
+  .crumb b{color:var(--text);font-weight:600}
+  .tabs a{display:inline-flex;align-items:center;gap:8px;padding:7px 13px}
+  .tabs a .ic{color:var(--dim)}
+  .tabs a.on .ic{color:var(--gold)}
+  .tr{justify-self:end;display:flex;gap:8px;align-items:center}
+  .cnt{font:600 11.5px var(--font);color:var(--muted);background:var(--surface3);padding:1px 7px;border-radius:99px}
+
+  /* ---------- раскладка ---------- */
+  .gx{flex:1;min-height:0;display:grid;grid-template-columns:340px 1fr;position:relative;z-index:1}
+  .gchat{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:linear-gradient(rgba(15,18,24,.55),rgba(15,18,24,.2))}
+  .gch-h{display:flex;align-items:center;gap:8px;padding:12px 16px 4px}
+  .gch-h .model{font-size:14.5px;padding:6px 8px;margin-left:-8px}
+  .gch-h .sp{flex:1}
+  .gch-h .when{font-size:12px;color:var(--dim)}
+  .gscroll{flex:1;min-height:0;overflow:hidden;padding:8px 16px 0}
+  .gscroll .thread{padding:6px 0 0;gap:18px}
+  .gscroll .u{max-width:92%;font-size:14.5px;line-height:1.5;padding:11px 14px}
+  .gscroll .a{gap:10px}
+  .gscroll .a .am{width:26px;height:26px;border-radius:8px}
+  .gscroll .a .am svg{width:16px;height:16px}
+  .gscroll .body{font-size:14.5px;line-height:1.5}
+  .gscroll .body p{margin-bottom:10px}
+  .think{margin-bottom:10px;font-size:13px}
+  .steps.ok{color:var(--muted);font-size:13.5px;margin:0 0 12px 6px;gap:8px;border-left-color:rgba(85,217,140,.35)}
+  .steps.ok div{align-items:flex-start;gap:9px;line-height:1.35}
+  .steps.ok .ck{width:18px;height:18px;border-radius:6px;background:rgba(85,217,140,.14);display:grid;place-items:center;flex:none;margin-top:-1px}
+  .steps.ok .ck .ic{width:13px;height:13px;color:var(--green)}
+  .steps.ok em{font-style:normal;color:var(--dim)}
+  .modfile{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 8px;border-radius:13px;background:var(--surface);border:1px solid var(--line2);margin:0 0 10px}
+  .modfile .mi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#8CC4F2,#3D6FC0);color:#fff}
+  .modfile .mt{min-width:0;flex:1;line-height:1.25}
+  .modfile .mt b{display:block;font-size:13.5px}
+  .modfile .mt span{font-size:12px;color:var(--dim)}
+  .modfile .dl{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold)}
+  .gscroll .acts .ibtn{width:30px;height:30px}
+  .gscroll .acts .time{margin-left:auto;font-size:12px;color:var(--dim);align-self:center}
+  .gscroll .follow{margin-top:10px}
+  .gscroll .follow a{font-size:13.5px;padding:8px 11px}
+  .gdock{padding:8px 14px 14px}
+  .gdock .composer{padding:12px 10px 8px 14px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .gdock .composer .ph{font-size:14.5px;padding-bottom:10px;min-height:24px}
+  .gdock .tool{height:34px;font-size:13px;white-space:nowrap}
+  .gdock .ibtn{width:34px;height:34px}
+  .gdock .voice{width:36px;height:36px}
+
+  /* ---------- правая часть ---------- */
+  .res{min-width:0;min-height:0;padding:14px 22px 18px;display:flex;flex-direction:column;gap:12px}
+  .win{border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#0D1016;flex:none;
+    box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .win-h{display:flex;align-items:center;gap:10px;height:44px;padding:0 10px 0 14px;border-bottom:1px solid var(--line)}
+  .dots3{display:flex;gap:6px}
+  .dots3 i{width:10px;height:10px;border-radius:50%;background:#2A303D}
+  .win-h .t{font-size:13.5px;font-weight:600;color:var(--muted)}
+  .win-h .t b{color:var(--text)}
+  .win-h .sp{flex:1}
+  .pill-s{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted);background:var(--surface2);border:1px solid var(--line);padding:2px 9px;border-radius:99px;white-space:nowrap}
+  .pill-s .ic{color:var(--green)}
+  .btn.sm{height:32px;padding:0 12px;font-size:13px;border-radius:10px}
+  .btn.sm .ic{color:var(--gold)}
+  .stage{position:relative;height:392px}
+  .wq{display:none}
+  .stage svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hud{position:absolute;inset:0;padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+  .hud-p{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:12px;background:rgba(16,30,56,.55);border:1px solid rgba(255,255,255,.28);
+    color:#fff;font-weight:700;font-size:14px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-shadow:0 1px 0 rgba(0,0,0,.25)}
+  .hud-p svg{display:block}
+  .hud-c{display:flex;gap:8px}
+  .lvl{position:absolute;left:50%;top:14px;transform:translateX(-50%);height:34px !important;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:99px;
+    background:rgba(16,30,56,.6);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:13px;font-weight:600;white-space:nowrap;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .lvl .ic{color:#BFE3FF}
+  .lvl .sep{opacity:.5}
+  .playb{position:absolute;right:16px;bottom:14px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#1A1205;
+    box-shadow:0 8px 26px rgba(231,131,44,.5),0 0 0 6px rgba(255,255,255,.18)}
+
+  /* карточка мода */
+  .mod{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;flex:none}
+  .mod-r1{display:flex;align-items:center;gap:14px}
+  .mod-ic{width:54px;height:54px;border-radius:15px;flex:none;display:grid;place-items:center;color:#fff;
+    background:radial-gradient(circle at 30% 25%,#CFE9FF,#6FA8E6 45%,#2F5EA8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 6px 18px rgba(63,124,224,.35)}
+  .mod-t{flex:1;min-width:0}
+  .mod-t h3{font-size:19px;line-height:1.2;font-weight:700;display:flex;align-items:center;gap:8px}
+  .ver{font:600 12px var(--mono);color:var(--gold);background:var(--gold-soft);border:1px solid rgba(244,184,67,.3);padding:1px 7px;border-radius:7px}
+  .mod-t .meta{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px;margin-top:4px;white-space:nowrap}
+  .mod-t .meta .d{color:var(--dim)}
+  .ok-s{display:inline-flex;align-items:center;gap:5px;color:var(--green);font-weight:600}
+  .ok-s .ic{width:14px;height:14px}
+  .btn-dl{height:48px;padding:0 22px;font-size:15px;border-radius:14px}
+  .mod-r2{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .mod-r2 .btn .ic{color:var(--muted)}
+  .mod-r2 .sp{flex:1}
+  .inside{display:flex;gap:6px}
+  .tg{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:99px;font-size:12.5px;color:var(--muted);background:var(--surface2);border:1px solid var(--line)}
+  .tg .ic{width:14px;height:14px;color:var(--c,var(--blue))}
+  .honest{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:13px;padding:0 4px;margin-top:-2px;flex:none}
+  .honest .ic{color:var(--dim)}
+
+  /* другие игры */
+  .more{flex:1;min-height:0;display:flex;flex-direction:column}
+  .more-h{display:flex;align-items:center;gap:8px;margin:0 2px 10px}
+  .more-h b{font-size:15px}
+  .more-h span{color:var(--dim);font-size:13px}
+  .more-h .sp{flex:1}
+  .more-h a{color:var(--gold);font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+  .gl{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .gc{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 13px 12px}
+  .gc .sq{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;margin-bottom:11px;background:var(--g);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+  .gc .sq .ic{width:19px;height:19px}
+  .gc b{display:block;font-size:14px;line-height:1.25;white-space:nowrap}
+  .gc span{display:block;font-size:12px;color:var(--dim);margin-top:3px;line-height:1.35}
+  .gc .go{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:var(--dim);border:1px solid var(--line2)}
+  .gc .go .ic{width:14px;height:14px}
+
+  .mtabs{display:none}
+  @media (max-width:760px){
+    .top.gtop{display:none}
+    .mtop .ttl-m{flex:1;text-align:center;font-weight:700;font-size:16px;line-height:1.2}
+    .mtop .ttl-m span{display:block;font-size:12px;color:var(--dim);font-weight:500}
+    .mtabs{display:grid;grid-template-columns:1fr 1fr .8fr 1fr;margin:2px 16px 0;padding:4px}
+    .mtabs a{text-align:center;font-size:13.5px;padding:7px 2px;white-space:nowrap}
+    .gx{display:flex;flex-direction:column}
+    .gchat{display:contents}
+    .gch-h{display:none}
+    .gscroll{flex:none;padding:12px 16px 0}
+    .gscroll .thread{gap:10px;padding:0}
+    .gscroll .u{max-width:88%;font-size:14.5px;padding:10px 14px}
+    .gscroll .a{display:block}
+    .gscroll .a .am,.gscroll .body p,.gscroll .steps,.gscroll .modfile,.gscroll .acts,.gscroll .follow{display:none}
+    .gscroll .think{margin:0}
+    .gdock{position:fixed;left:10px;right:10px;bottom:12px;z-index:6;padding:0}
+    .gdock .composer{box-shadow:0 -12px 34px rgba(10,12,17,.95);border-radius:24px}
+    .gdock .composer .ph{font-size:15.5px}
+    .gdock .tool{width:36px;padding:0;justify-content:center}
+    .gdock .tool .tl{display:none}
+    .res{padding:10px 16px 0;gap:10px}
+    .win{border-radius:18px}
+    .win-h{height:40px;padding:0 8px 0 12px}
+    .win-h .t{font-size:13px}
+    .win-h .btn,.dots3,.win-h .t{display:none}
+    .wq{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600}
+    .wm{width:24px;height:24px;border-radius:8px;background:var(--grad);display:grid;place-items:center}
+    .wm svg{width:15px;height:15px}
+    .gscroll .think{display:none}
+    .stage{height:212px}
+    .hud{padding:9px 10px}
+    .hud-p{height:28px;padding:0 9px;font-size:12.5px;gap:6px;border-radius:10px}
+    .hud-p svg{width:15px;height:15px}
+    .hud-c{gap:6px}
+    .lvl{display:none}
+    .playb{width:42px;height:42px;right:10px;bottom:10px;box-shadow:0 6px 18px rgba(231,131,44,.5),0 0 0 4px rgba(255,255,255,.18)}
+    .mod{padding:12px;border-radius:18px}
+    .mod-r1{flex-wrap:wrap;gap:12px}
+    .mod-ic{width:46px;height:46px;border-radius:13px}
+    .mod-t h3{font-size:17px}
+    .mod-t .meta{font-size:12.5px;gap:6px}
+    .mod-t .meta .hm{display:none}
+    .btn-dl{width:100%;height:54px;font-size:16px;border-radius:16px}
+    .mod-r2{margin-top:10px;padding-top:0;border-top:0;gap:8px}
+    .mod-r2{display:grid;grid-template-columns:1.3fr 1fr}
+    .mod-r2 .btn{height:46px;border-radius:13px;font-size:13.5px;padding:0 8px;gap:6px}
+    .mod-r2 .sp,.inside{display:none}
+    .honest{font-size:12.5px;line-height:1.35;align-items:flex-start;padding:0 2px}
+    .honest .ic{margin-top:1px}
+    .more{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="sb">
+    <div class="sb-top">
+      <div class="logo">
+        <span class="logo-mark"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></span>
+        Qyran
+      </div>
+      <button class="ibtn"><i class="ic i-left s18"></i></button>
+    </div>
+    <a class="sb-new" href="#"><i class="ic i-plus s18"></i>Новый чат<span class="kbd">⌘K</span></a>
+    <div class="sb-search"><i class="ic i-search s18"></i>Поиск по чатам</div>
+    <nav class="nav">
+      <a href="#" data-k="chat"><i class="ic i-chat s18"></i>Чат</a>
+      <a href="#" data-k="beyond" class="beyond"><i class="ic i-infinity s18"></i>За гранью ума<span class="new">MAX</span></a>
+      <a href="#" data-k="images"><i class="ic i-image s18"></i>Картинки</a>
+      <a href="#" data-k="video"><i class="ic i-film s18"></i>Видео</a>
+      <a href="#" data-k="music"><i class="ic i-music s18"></i>Музыка</a>
+      <a href="#" data-k="games" class="on"><i class="ic i-game s18"></i>Игры</a>
+      <a href="#" data-k="voice"><i class="ic i-wave s18"></i>Голос</a>
+      <a href="#" data-k="docs"><i class="ic i-file s18"></i>Документы</a>
+      <a href="#" data-k="research"><i class="ic i-globe s18"></i>Исследование</a>
+      <a href="#" data-k="agents"><i class="ic i-agent s18"></i>Агенты</a>
+    </nav>
+    <div class="sb-h">Сегодня</div>
+    <div class="hist">
+      <a href="#" class="on">Мод: зимний медведь</a>
+      <a href="#">Сервер WARCRAFT для друзей</a>
+      <a href="#">Трек для трейлера игры</a>
+      <div class="sb-h" style="padding-left:12px">Вчера</div>
+      <a href="#">Платформер — выложить на GitHub</a>
+      <a href="#">Видео про замок, 2 часа</a>
+      <a href="#">Скин беркута 64×64</a>
+    </div>
+    <div class="sb-user">
+      <span class="ava">А</span>
+      <div class="meta"><b>Александр</b><span>Qyran Pro</span></div>
+      <i class="ic i-gear s18"></i>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="top gtop">
+      <div class="crumb"><i class="ic i-game s18 g"></i>Игры<i class="ic i-right s16"></i><b>Моды</b></div>
+      <div class="seg tabs">
+        <a href="#"><i class="ic i-game s16"></i>Мои игры</a>
+        <a href="#"><i class="ic i-cube s16"></i>Сервер Minecraft</a>
+        <a href="#" class="on"><i class="ic i-puzzle s16"></i>Моды</a>
+        <a href="#"><i class="ic i-bag s16"></i>Магазин</a>
+      </div>
+      <div class="tr">
+        <button class="btn"><i class="ic i-folder s16"></i>Мои моды<span class="cnt">3</span></button>
+        <button class="ibtn"><i class="ic i-dots"></i></button>
+      </div>
+    </div>
+    <div class="mtop">
+      <button class="ibtn"><i class="ic i-menu"></i></button>
+      <div class="ttl-m">Моды для игр<span>Игры · Зимний медведь</span></div>
+      <button class="ibtn"><i class="ic i-pen"></i></button>
+    </div>
+    <div class="seg mtabs">
+      <a href="#">Мои игры</a>
+      <a href="#">Сервер</a>
+      <a href="#" class="on">Моды</a>
+      <a href="#">Магазин</a>
+    </div>
+
+    <div class="gx">
+      <!-- ===== чат ===== -->
+      <section class="gchat">
+        <div class="gch-h">
+          <button class="model">Qyran 1 <span class="tag">Умный</span><i class="ic i-down s16"></i></button>
+          <span class="sp"></span><span class="when">сегодня, 20:05</span>
+        </div>
+        <div class="gscroll">
+          <div class="thread">
+            <div class="u">Сделай мод для Super Bear Adventure: зимний уровень, медведь в шапке-ушанке, кидаться снежками</div>
+            <div class="a">
+              <div class="am"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></div>
+              <div class="body">
+                <span class="think"><i class="ic i-check s16" style="color:var(--green)"></i>Мод готов за 3 мин 10 с<i class="ic i-down s16"></i></span>
+                <p>Готово! Мод <strong>«Зимний медведь»</strong> собран и проверен:</p>
+                <div class="steps ok">
+                  <div><span class="ck"><i class="ic i-check"></i></span><span>Изучил игру и формат модов</span></div>
+                  <div><span class="ck"><i class="ic i-check"></i></span><span>Нарисовал зимний уровень <em>(Снежный лес, 3 зоны)</em></span></div>
+                  <div><span class="ck"><i class="ic i-check"></i></span><span>Добавил снежки и шапку-ушанку</span></div>
+                  <div><span class="ck"><i class="ic i-check"></i></span><span>Проверил на Android <em>— без ошибок</em></span></div>
+                </div>
+                <div class="modfile">
+                  <span class="mi"><i class="ic i-snow s18"></i></span>
+                  <div class="mt"><b>zimniy-medved-1.0.zip</b><span>4,2 МБ · мод для Android</span></div>
+                  <span class="dl"><i class="ic i-download s16"></i></span>
+                </div>
+                <div class="acts">
+                  <button class="ibtn"><i class="ic i-copy s18"></i></button>
+                  <button class="ibtn"><i class="ic i-like s18"></i></button>
+                  <button class="ibtn"><i class="ic i-dislike s18"></i></button>
+                  <button class="ibtn"><i class="ic i-refresh s18"></i></button>
+                  <span class="time">20:08</span>
+                </div>
+                <div class="follow">
+                  <a href="#"><i class="ic i-right s16"></i>Добавь босса — снежного йети</a>
+                  <a href="#"><i class="ic i-right s16"></i>Сделай летнюю версию</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="gdock">
+          <div class="composer">
+            <div class="ph">Попросите Qyran: добавь босса-йети…</div>
+            <div class="row">
+              <button class="tool"><i class="ic i-plus s18"></i></button>
+              <button class="tool on"><i class="ic i-snow s16"></i><span class="tl">Зимний медведь</span></button>
+              <span class="sp"></span>
+              <button class="ibtn"><i class="ic i-mic s18"></i></button>
+              <button class="voice"><i class="ic i-wave s18"></i></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== результат: мод ===== -->
+      <section class="res">
+        <div class="win">
+          <div class="win-h">
+            <span class="dots3"><i></i><i></i><i></i></span>
+            <span class="t">Предпросмотр · <b>Зимний медведь</b></span>
+            <span class="wq"><span class="wm"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></span>Мод готов за 3 мин</span>
+            <span class="sp"></span>
+            <span class="pill-s"><i class="ic i-check s16"></i><span><span class="hide-m">Проверен на </span>Android</span></span>
+            <button class="btn sm"><i class="ic i-play s16"></i>Пробная игра</button>
+          </div>
+          <div class="stage">
+            <svg class="scene" viewBox="0 0 720 340" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#5E97DD"/><stop offset=".55" stop-color="#A8CCF2"/><stop offset="1" stop-color="#E4F0FB"/>
+                </linearGradient>
+                <radialGradient id="sun" cx=".82" cy=".12" r=".45">
+                  <stop offset="0" stop-color="#FFF8E6" stop-opacity=".95"/><stop offset=".25" stop-color="#FFF3D1" stop-opacity=".45"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="snowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE9F7"/></linearGradient>
+                <linearGradient id="iceG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9F9FF"/><stop offset=".3" stop-color="#B7E3F6"/><stop offset="1" stop-color="#7CBEE0"/></linearGradient>
+                <radialGradient id="ball" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#EEF5FC"/><stop offset="1" stop-color="#B9CFE6"/></radialGradient>
+                <radialGradient id="coin" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFE9A6"/><stop offset=".55" stop-color="#F4B843"/><stop offset="1" stop-color="#D9822B"/></radialGradient>
+                <radialGradient id="fur" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#B07448"/><stop offset="1" stop-color="#7E4B2C"/></radialGradient>
+                <radialGradient id="head" cx=".42" cy=".35" r=".75"><stop offset="0" stop-color="#B9804F"/><stop offset="1" stop-color="#85502F"/></radialGradient>
+                <linearGradient id="hat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6F82AC"/><stop offset="1" stop-color="#46577D"/></linearGradient>
+                <linearGradient id="flap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF6EC"/><stop offset="1" stop-color="#D9CDB8"/></linearGradient>
+                <g id="pine">
+                  <path d="M0-120 L26-78 H14 L40-40 H22 L52 0 H-52 L-22-40 H-40 L-14-78 H-26 Z" fill="#2F6B5E"/>
+                  <path d="M0-120 L26-78 H14 L40-40 H22 L52 0 H0 Z" fill="#245548"/>
+                  <path d="M0-120 L16-94 L8-92 L2-98 L-6-90 L-16-94 Z M-24-76 L-14-78 L-8-72 L0-80 L10-72 L16-78 L26-76 L20-70 L-20-70 Z M-38-40 L-22-40 L-14-34 L-4-42 L8-34 L22-40 L40-40 L32-34 L-32-34 Z M-50 0 L-30-6 L-18 0 L-4-8 L10 0 L26-6 L50 0 Z" fill="#F4F9FF"/>
+                  <rect x="-6" y="-2" width="12" height="12" fill="#5A3D2A"/>
+                  <ellipse cx="0" cy="10" rx="34" ry="7" fill="#FFFFFF"/><ellipse cx="6" cy="11" rx="22" ry="4" fill="#E1ECF8"/>
+                </g>
+                <g id="pineFar">
+                  <path d="M0-90 L22-52 H12 L34-18 H16 L42 8 H-42 L-16-18 H-34 L-12-52 H-22 Z" fill="#7FA6C2"/>
+                  <path d="M0-90 L13-68 L-13-68 Z M-20-50 L20-50 L14-44 L-14-44 Z M-32-18 L32-18 L26-12 L-26-12 Z" fill="#EEF5FD"/>
+                </g>
+                <g id="flake"><circle r="2.2" fill="#fff"/></g>
+              </defs>
+
+              <!-- небо -->
+              <rect width="720" height="340" fill="url(#sky)"/>
+              <rect width="720" height="340" fill="url(#sun)"/>
+              <!-- дальние горы -->
+              <path d="M0 170 L70 110 L120 140 L190 80 L260 135 L330 95 L410 150 L480 92 L560 140 L630 100 L720 150 V260 H0Z" fill="#CFE1F3"/>
+              <path d="M190 80 L215 98 L200 104 L222 122 L190 108 L170 118 L180 98Z M480 92 L505 110 L490 112 L515 132 L480 118 L462 124 L470 108Z M630 100 L650 116 L638 118 L660 134 L630 122 L612 128 Z M70 110 L88 124 L74 126 L92 140 L66 128 L50 132Z" fill="#FFFFFF" opacity=".9"/>
+              <path d="M190 80 L260 135 L330 95 L410 150 L480 92 L560 140 L630 100 L720 150 V260 H0 V170 L70 110 L120 140Z" fill="#B7CFE8" opacity=".55"/>
+              <!-- дальний лес -->
+              <g opacity=".95">
+                <use href="#pineFar" x="40" y="214"/><use href="#pineFar" x="92" y="222" transform="translate(0 0)"/>
+                <use href="#pineFar" x="150" y="210"/><use href="#pineFar" x="520" y="212"/><use href="#pineFar" x="575" y="220"/><use href="#pineFar" x="690" y="212"/>
+              </g>
+              <!-- холмы -->
+              <path d="M0 236 C 90 206 170 214 250 228 C 340 244 420 214 520 216 C 600 218 660 232 720 226 V340 H0Z" fill="#EAF2FB"/>
+              <path d="M0 262 C 120 240 230 248 330 262 C 430 276 540 250 720 258 V340 H0Z" fill="url(#snowG)"/>
+              <path d="M0 262 C 120 240 230 248 330 262 C 430 276 540 250 720 258" fill="none" stroke="#C7DBF0" stroke-width="3"/>
+              <!-- передние ёлки -->
+              <use href="#pine" transform="translate(64 268) scale(1.15)"/>
+              <use href="#pine" transform="translate(150 274) scale(.8)"/>
+              <use href="#pine" transform="translate(676 276) scale(1.05)"/>
+
+              <!-- ледяные платформы и монеты -->
+              <g>
+                <rect x="430" y="168" width="96" height="22" rx="8" fill="url(#iceG)"/>
+                <rect x="430" y="168" width="96" height="6" rx="3" fill="#FFFFFF" opacity=".85"/>
+                <path d="M444 190 l4 10 4-10 M480 190 l3 8 3-8 M506 190 l4 12 4-12" fill="#BFE6F5"/>
+                <rect x="548" y="118" width="78" height="20" rx="8" fill="url(#iceG)"/>
+                <rect x="548" y="118" width="78" height="6" rx="3" fill="#FFFFFF" opacity=".85"/>
+                <path d="M560 138 l3 9 3-9 M598 138 l4 11 4-11" fill="#BFE6F5"/>
+              </g>
+              <g>
+                <circle cx="456" cy="148" r="10" fill="url(#coin)"/><circle cx="456" cy="148" r="5.5" fill="none" stroke="#FFF3C4" stroke-width="2"/>
+                <circle cx="482" cy="140" r="10" fill="url(#coin)"/><circle cx="482" cy="140" r="5.5" fill="none" stroke="#FFF3C4" stroke-width="2"/>
+                <circle cx="508" cy="148" r="10" fill="url(#coin)"/><circle cx="508" cy="148" r="5.5" fill="none" stroke="#FFF3C4" stroke-width="2"/>
+                <circle cx="587" cy="96" r="10" fill="url(#coin)"/><circle cx="587" cy="96" r="5.5" fill="none" stroke="#FFF3C4" stroke-width="2"/>
+              </g>
+
+              <!-- снеговик-мишень -->
+              <g transform="translate(600 296)">
+                <ellipse cx="0" cy="4" rx="44" ry="8" fill="#9FBCD8" opacity=".55"/>
+                <circle cx="0" cy="-26" r="32" fill="url(#ball)"/>
+                <circle cx="0" cy="-74" r="24" fill="url(#ball)"/>
+                <circle cx="0" cy="-112" r="18" fill="url(#ball)"/>
+                <path d="M-14 -126 h28 l-3 -20 h-22z" fill="#3D5A8A"/><rect x="-18" y="-128" width="36" height="5" rx="2" fill="#2E4670"/>
+                <circle cx="-6" cy="-114" r="2.4" fill="#2B2B33"/><circle cx="6" cy="-114" r="2.4" fill="#2B2B33"/>
+                <path d="M0 -109 l18 4 -18 3z" fill="#F08A3C"/>
+                <circle cx="0" cy="-80" r="2.6" fill="#2B2B33"/><circle cx="0" cy="-68" r="2.6" fill="#2B2B33"/>
+                <path d="M-22 -78 L-48 -96 M-40 -91 l-4 -10 M22 -78 L46 -98 M38 -92 l6 -8" stroke="#6B4A2B" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                <!-- попадание -->
+                <g transform="translate(-20 -112)">
+                  <circle r="11" fill="#fff"/>
+                  <path d="M-18 -4 l-10 -4 M-16 8 l-11 5 M-4 -16 l-3 -10 M10 -14 l5 -9 M-20 2 h-10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+                  <circle cx="-24" cy="-14" r="3" fill="#fff"/><circle cx="-28" cy="12" r="2.5" fill="#fff"/><circle cx="6" cy="-24" r="2.5" fill="#fff"/>
+                </g>
+              </g>
+
+              <!-- полёт снежка -->
+              <path d="M352 168 C 420 96 500 92 566 150" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" opacity=".9"/>
+              <circle cx="540" cy="128" r="9" fill="url(#ball)"/>
+              <path d="M528 122 l-14 -4 M528 130 l-12 2" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+
+              <!-- медведь в ушанке (свой персонаж) -->
+              <g transform="translate(300 300)">
+                <ellipse cx="0" cy="2" rx="56" ry="9" fill="#9FBCD8" opacity=".6"/>
+                <!-- ноги -->
+                <ellipse cx="-24" cy="-8" rx="18" ry="12" fill="#7A4A2D"/>
+                <ellipse cx="24" cy="-8" rx="18" ry="12" fill="#7A4A2D"/>
+                <ellipse cx="-24" cy="-6" rx="9" ry="6" fill="#E1B98C"/>
+                <ellipse cx="24" cy="-6" rx="9" ry="6" fill="#E1B98C"/>
+                <!-- тело -->
+                <ellipse cx="0" cy="-52" rx="44" ry="46" fill="url(#fur)"/>
+                <ellipse cx="0" cy="-44" rx="27" ry="31" fill="#E2B888"/>
+                <!-- левая лапа вниз -->
+                <path d="M-36 -70 Q -58 -54 -52 -32" stroke="#83502F" stroke-width="22" stroke-linecap="round" fill="none"/>
+                <!-- шарф -->
+                <path d="M-40 -92 Q 0 -78 40 -92 L 42 -78 Q 0 -64 -42 -78 Z" fill="#E84D4D"/>
+                <path d="M-30 -86 l6 14 M-10 -80 l4 14 M10 -80 l-2 14 M30 -86 l-6 14" stroke="#F4B843" stroke-width="4" stroke-linecap="round"/>
+                <path d="M22 -78 Q 30 -60 24 -44 L 38 -46 Q 42 -62 36 -80 Z" fill="#D63F45"/>
+                <path d="M26 -50 l10 -1" stroke="#F4B843" stroke-width="3"/>
+                <!-- правая лапа вверх со снежком -->
+                <path d="M32 -80 Q 56 -94 64 -124" stroke="#83502F" stroke-width="22" stroke-linecap="round" fill="none"/>
+                <circle cx="68" cy="-136" r="15" fill="url(#ball)"/>
+                <ellipse cx="64" cy="-124" rx="11" ry="8" fill="#8A5634"/>
+                <!-- голова -->
+                <circle cx="0" cy="-124" r="46" fill="url(#head)"/>
+                <!-- клапаны ушанки -->
+                <path d="M-50 -140 Q -60 -112 -52 -88 Q -44 -78 -34 -86 Q -36 -112 -32 -134 Z" fill="url(#flap)"/>
+                <path d="M50 -140 Q 60 -112 52 -88 Q 44 -78 34 -86 Q 36 -112 32 -134 Z" fill="url(#flap)"/>
+                <path d="M-44 -84 q -4 12 2 20 M44 -84 q 4 12 -2 20" stroke="#C9BBA2" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <circle cx="-42" cy="-62" r="5" fill="#F4ECDD"/><circle cx="42" cy="-62" r="5" fill="#F4ECDD"/>
+                <!-- шапка -->
+                <path d="M-46 -140 C -46 -192 46 -192 46 -140 Z" fill="url(#hat)"/>
+                <path d="M-20 -178 C -8 -186 12 -186 22 -178" stroke="#8597C0" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+                <rect x="-52" y="-156" width="104" height="26" rx="13" fill="url(#flap)"/>
+                <path d="M-40 -150 l4 6 M-26 -152 l3 7 M-12 -150 l4 6 M14 -151 l3 7 M28 -150 l4 6 M40 -152 l3 7" stroke="#D6C8AE" stroke-width="2" stroke-linecap="round"/>
+                <g transform="translate(0 -143)">
+                  <circle r="9" fill="url(#coin)"/>
+                  <path d="M-6 -2.2c2 0 3.8 1 6 3.8 2.2-2.8 4-3.8 6-3.8-1.5.8-3.4 2.8-6 6.3-2.6-3.5-4.5-5.5-6-6.3z" fill="#5A3608"/>
+                </g>
+                <!-- лицо -->
+                <ellipse cx="0" cy="-106" rx="23" ry="17" fill="#EED2AC"/>
+                <ellipse cx="0" cy="-114" rx="9" ry="6.5" fill="#2B1A12"/>
+                <ellipse cx="-3" cy="-116" rx="3" ry="1.8" fill="#fff" opacity=".7"/>
+                <path d="M0 -108 v6 M-8 -98 q 8 7 16 0" stroke="#2B1A12" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                <ellipse cx="-17" cy="-128" rx="5.5" ry="7" fill="#1E130D"/>
+                <ellipse cx="17" cy="-128" rx="5.5" ry="7" fill="#1E130D"/>
+                <circle cx="-15" cy="-131" r="2.2" fill="#fff"/><circle cx="19" cy="-131" r="2.2" fill="#fff"/>
+                <ellipse cx="-30" cy="-108" rx="7" ry="4.5" fill="#FF7E7E" opacity=".55"/>
+                <ellipse cx="30" cy="-108" rx="7" ry="4.5" fill="#FF7E7E" opacity=".55"/>
+              </g>
+
+              <!-- снег -->
+              <g opacity=".95">
+                <use href="#flake" x="40" y="40"/><use href="#flake" x="120" y="70"/><use href="#flake" x="210" y="28"/><use href="#flake" x="260" y="96"/>
+                <use href="#flake" x="330" y="50"/><use href="#flake" x="398" y="24"/><use href="#flake" x="420" y="110"/><use href="#flake" x="470" y="60"/>
+                <use href="#flake" x="640" y="40"/><use href="#flake" x="690" y="88"/><use href="#flake" x="600" y="190"/><use href="#flake" x="170" y="150"/>
+                <use href="#flake" x="80" y="120"/><use href="#flake" x="230" y="190"/><use href="#flake" x="380" y="200"/><use href="#flake" x="700" y="180"/>
+                <use href="#flake" x="20" y="180"/><use href="#flake" x="660" y="140"/><use href="#flake" x="300" y="140"/><use href="#flake" x="510" y="230"/>
+              </g>
+              <g opacity=".6">
+                <circle cx="90" cy="30" r="3.5" fill="#fff"/><circle cx="280" cy="64" r="3" fill="#fff"/><circle cx="450" cy="40" r="3.5" fill="#fff"/>
+                <circle cx="610" cy="70" r="3" fill="#fff"/><circle cx="190" cy="110" r="3.5" fill="#fff"/><circle cx="560" cy="250" r="3" fill="#fff"/>
+              </g>
+            </svg>
+            <div class="hud">
+              <span class="hud-p">
+                <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3.1A4.6 4.6 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#FF5A6E"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3.1A4.6 4.6 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#FF5A6E"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3.1A4.6 4.6 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#FF5A6E"/></svg>
+              </span>
+              <span class="hud-c">
+                <span class="hud-p"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#F4B843"/><circle cx="12" cy="12" r="5" fill="none" stroke="#FFF3C4" stroke-width="2"/></svg>124</span>
+                <span class="hud-p"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#fff"/><circle cx="14.5" cy="14.5" r="5" fill="#C9DDF0"/></svg>× 12</span>
+              </span>
+            </div>
+            <span class="lvl"><i class="ic i-snow s16"></i>Снежный лес<span class="sep">·</span>зона 1 из 3</span>
+            <span class="playb"><i class="ic i-play s24"></i></span>
+          </div>
+        </div>
+
+        <div class="mod">
+          <div class="mod-r1">
+            <span class="mod-ic"><i class="ic i-snow s28"></i></span>
+            <div class="mod-t">
+              <h3>Зимний медведь <span class="ver">v1.0</span></h3>
+              <div class="meta">4,2 МБ<span class="d">·</span>для Super Bear Adventure<span class="d hm">·</span><span class="ok-s hm"><i class="ic i-check"></i>Android</span></div>
+            </div>
+            <button class="btn btn-gold btn-dl"><i class="ic i-download s18"></i>Скачать мод</button>
+          </div>
+          <div class="mod-r2">
+            <button class="btn"><i class="ic i-book s16"></i><span class="hide-m">Как установить</span><span class="only-m">Установка</span> <span class="dim">(3 шага)</span></button>
+            <button class="btn"><i class="ic i-github s16"></i><span class="hide-m">Выложить на GitHub</span><span class="only-m">На GitHub</span></button>
+            <span class="sp"></span>
+            <span class="inside">
+              <span class="tg" style="--c:#8CC4F2"><i class="ic i-snow"></i>3 зоны</span>
+              <span class="tg" style="--c:#F4B843"><i class="ic i-star"></i>ушанка</span>
+              <span class="tg" style="--c:#fff"><i class="ic i-bolt"></i>снежки</span>
+            </span>
+          </div>
+        </div>
+        <div class="honest"><i class="ic i-info s16"></i>Работает, если игра поддерживает моды на вашем устройстве</div>
+
+        <div class="more">
+          <div class="more-h"><b>Сделать мод для другой игры</b><span>— просто напишите, что хотите</span><span class="sp"></span><a href="#">Все игры<i class="ic i-right s16"></i></a></div>
+          <div class="gl">
+            <div class="gc"><span class="sq" style="--g:linear-gradient(135deg,#6CC24A,#2F7D32)"><i class="ic i-cube"></i></span><b>Minecraft</b><span>блоки, мобы, миры</span><span class="go"><i class="ic i-plus"></i></span></div>
+            <div class="gc"><span class="sq" style="--g:linear-gradient(135deg,#FF6B6B,#A3303D)"><i class="ic i-figure"></i></span><b>Roblox</b><span>режимы и скины</span><span class="go"><i class="ic i-plus"></i></span></div>
+            <div class="gc"><span class="sq" style="--g:linear-gradient(135deg,#4FD1C5,#1F6E8C)"><i class="ic i-sword"></i></span><b>Terraria</b><span>оружие и боссы</span><span class="go"><i class="ic i-plus"></i></span></div>
+            <div class="gc"><span class="sq" style="--g:linear-gradient(135deg,#FFA45C,#C2456E)"><i class="ic i-car"></i></span><b>GTA</b><span>машины и миссии</span><span class="go"><i class="ic i-plus"></i></span></div>
+            <div class="gc"><span class="sq" style="--g:linear-gradient(135deg,#FAD06A,#5FA83A)"><i class="ic i-sprout"></i></span><b>Stardew Valley</b><span>фермы и герои</span><span class="go"><i class="ic i-plus"></i></span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

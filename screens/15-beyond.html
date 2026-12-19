@@ -43,7 +43,7 @@
 
   /* ---------- Лента ---------- */
   .scroll.bottom{display:flex;flex-direction:column-reverse}
-  .wrap{max-width:880px}
+  .wrap{max-width:880px;width:100%}
   .thread{gap:20px;padding:10px 0 18px}
   .u .att{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-bottom:6px}
   .u .att i.dot{width:22px;height:22px;border-radius:6px;background:rgba(85,217,140,.15);display:grid;place-items:center;color:var(--green)}
@@ -73,10 +73,10 @@
   .st .sx .si{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(85,217,140,.14);color:var(--green);margin-top:1px}
   .st .sx .si .ic{width:13px;height:13px}
   .st .sx b{display:block;font-size:14px;font-weight:600;line-height:1.3}
-  .st .sx span{display:block;font-size:12.5px;color:var(--dim);line-height:1.35}
+  .st .sx .m{display:block;font-size:12.5px;color:var(--dim);line-height:1.35}
   .st .sx.fix{background:rgba(197,139,255,.08);border:1px solid rgba(197,139,255,.22)}
   .st .sx.fix .si{background:rgba(197,139,255,.2);color:var(--vio)}
-  .st .sx.fix span{color:#BFA6E6}
+  .st .sx.fix .m{color:#BFA6E6}
 
   /* ---------- Ответ ---------- */
   .lead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 10px}
@@ -93,6 +93,8 @@
   .stp .n i{font:800 13px var(--font);font-style:normal;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:var(--bx);color:#1A1205}
   .stp .n span{font-size:12px;color:var(--dim);font-weight:500}
   .stp b{display:block;font-size:14.5px;line-height:1.3}
+  .stp b .sub{display:none}
+  .bxt{background:var(--bx);-webkit-background-clip:text;background-clip:text;color:transparent !important}
   .stp .sum{font-size:20px;font-weight:800;color:var(--green);letter-spacing:-.3px;margin:2px 0 3px;white-space:nowrap}
   .stp .sum small{font-size:12.5px;font-weight:600;color:var(--dim)}
   .stp p{margin:0;font-size:13px;line-height:1.4;color:var(--muted)}
@@ -132,51 +134,55 @@
     .mtop .ttl-m .l1 em{font-style:normal;background:var(--bx);-webkit-background-clip:text;background-clip:text;color:transparent}
     .mtop .ttl-m .l1 .max{font-size:9.5px;padding:2px 6px}
     .mtop .ttl-m .l2{font-size:12px;color:var(--dim);margin-top:2px}
-    .thread{gap:14px;padding:6px 0 12px}
-    .u{font-size:14.5px;padding:10px 14px}
-    .mind{padding:12px 12px;border-radius:18px;margin-bottom:12px}
-    .mh{gap:6px 8px}
-    .mh .mi{width:26px;height:26px}
-    .mh b{font-size:14.5px}
+    .thread{gap:10px;padding:4px 0 8px}
+    .u{font-size:14.5px;padding:8px 14px;line-height:1.45}
+    .u .att{margin-bottom:4px}
+    .mind{padding:10px 10px 10px;border-radius:18px;margin-bottom:10px}
+    .mh{gap:6px;flex-wrap:nowrap}
+    .mh .mi{width:26px;height:26px;flex:none}
+    .mh .mi .ic{width:16px;height:16px}
+    .mh b{font-size:14px;white-space:nowrap}
     .mh .more{display:none}
-    .mh .pills{display:flex;gap:6px;width:100%}
     .pill{height:24px;font-size:11.5px;padding:0 8px}
-    .mb{grid-template-columns:1fr;gap:8px;margin-top:10px}
-    .cv{padding:4px 4px 20px}
-    .cv .cl{font-size:10px}
-    .st{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-    .st .sx{padding:7px 8px;gap:7px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
-    .st .sx .si{width:18px;height:18px}
+    .pill .ic{display:none}
+    .mb{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:8px}
+    .cv{padding:2px 2px 18px}
+    .cv .cl{font-size:10px;bottom:4px}
+    .st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+    .st .sx{padding:6px 7px;gap:6px;align-items:center;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px}
+    .st .sx .si{width:18px;height:18px;margin:0}
     .st .sx .si .ic{width:11px;height:11px}
-    .st .sx b{font-size:12.5px;line-height:1.28}
-    .st .sx span{display:none}
-    .lead{margin-bottom:10px;align-items:center}
-    .lead h2{font-size:17px}
-    .lead p{font-size:13px}
-    .x2 b{font-size:28px}
-    .plan{grid-template-columns:1fr;gap:6px;margin-bottom:10px}
-    .stp{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:2px 10px;padding:9px 12px;border-radius:13px}
+    .st .sx b{font-size:12.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+    .st .sx>div{min-width:0}
+    .st .sx .m{display:none}
+    .lead{margin-bottom:8px}
+    .lead h2{font-size:17.5px}
+    .lead p{font-size:13px;margin-top:1px}
+    .x2{display:none}
+    .plan{grid-template-columns:minmax(0,1fr);gap:6px;margin-bottom:8px}
+    .stp{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:0 10px;padding:7px 12px;border-radius:13px}
     .stp .n{display:contents}
     .stp .n span{display:none}
-    .stp b{font-size:14px}
-    .stp b small{display:block;font-size:11.5px;color:var(--dim);font-weight:500}
-    .stp .sum{font-size:16px;margin:0;grid-column:3;grid-row:1}
+    .stp b{font-size:13.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .stp b .sub{display:block;font-size:11.5px;color:var(--dim);font-weight:500}
+    .stp .sum{font-size:15.5px;margin:0;grid-column:3;grid-row:1}
     .stp .sum small{display:none}
     .stp p{display:none}
-    .res{flex-wrap:wrap;gap:10px;padding:10px}
-    .res .sp{display:none}
-    .res .rt{flex:1}
-    .res .btn{flex:1;height:46px;font-size:13.5px;padding:0 10px}
-    .ring,.ring svg{width:44px;height:44px}
-    .ring b{font-size:13.5px}
+    .res{padding:0;border:0;background:none;gap:8px}
+    .res .ring,.res .rt,.res .sp{display:none}
+    .res .btn{flex:1;height:46px;font-size:14px;padding:0 10px;border-radius:13px}
     .aura{width:420px;height:260px;margin-left:-210px;top:30%;filter:blur(70px)}
     .acts{display:none}
     .dock{padding:6px 10px 10px}
-    .bcomp{border-radius:24px;padding:11px 10px 8px 14px}
+    .bcomp{display:flex;align-items:center;gap:8px;border-radius:26px;padding:7px 7px 7px 8px}
+    .bcomp .row{display:contents}
+    .bcomp .row .sp,.bcomp .row .ibtn,.bcomp .row .tool:nth-child(2){display:none}
     .bcomp .tool .tl{display:none}
-    .bcomp .tool{width:36px;padding:0;justify-content:center}
-    .bcomp .tool.bx{width:auto;padding:0 11px}
-    .bcomp .tool.bx .tl{display:inline}
+    .bcomp .tool{width:38px;height:38px;padding:0;justify-content:center;flex:none}
+    .bcomp .row .tool:first-child{order:1}
+    .bcomp .ph{order:2;flex:1;min-width:0;padding:0 2px;font-size:15.5px;white-space:nowrap;overflow:hidden}
+    .bcomp .tool.bx{order:3}
+    .bcomp .send{order:4;width:40px;height:40px;flex:none}
     .note{display:none}
   }
 </style>
@@ -258,7 +264,7 @@
                   <span class="mi"><i class="ic i-brain s18"></i></span>
                   <b>Думал 3 мин 12 с</b>
                   <span class="pills" style="display:contents">
-                    <span class="pill v"><i class="ic i-sparkles s16"></i>64 мысли параллельно</span>
+                    <span class="pill v"><i class="ic i-sparkles s16"></i><span>64 мысли<span class="hide-m"> параллельно</span></span></span>
                     <span class="pill g"><i class="ic i-shield s16"></i>9 проверок</span>
                   </span>
                   <span class="sp"></span>
@@ -277,10 +283,10 @@
                     <span class="cl f" style="left:93%"><b>1</b> ответ</span>
                   </div>
                   <div class="st">
-                    <div class="sx"><span class="si"><i class="ic i-check"></i></span><div><b>Изучил ваши продажи за год</b><span>48 300 чеков · 2 140 товаров</span></div></div>
-                    <div class="sx"><span class="si"><i class="ic i-check"></i></span><div><b>Сравнил 1 200 магазинов</b><span>Алматы, Астана, Шымкент</span></div></div>
-                    <div class="sx"><span class="si"><i class="ic i-check"></i></span><div><b>Проверил 3 стратегии на модели</b><span>10 000 симуляций каждой</span></div></div>
-                    <div class="sx fix"><span class="si"><i class="ic i-refresh"></i></span><div><b>Нашёл слабые места в плане и исправил</b><span>Забыл про сезонность и рост аренды — учёл</span></div></div>
+                    <div class="sx"><span class="si"><i class="ic i-check"></i></span><div><b><span class="hide-m">Изучил ваши продажи за год</span><span class="only-m">Изучил продажи</span></b><span class="m">48 300 чеков · 2 140 товаров</span></div></div>
+                    <div class="sx"><span class="si"><i class="ic i-check"></i></span><div><b><span class="hide-m">Сравнил 1 200 магазинов</span><span class="only-m">1 200 магазинов</span></b><span class="m">Алматы, Астана, Шымкент</span></div></div>
+                    <div class="sx"><span class="si"><i class="ic i-check"></i></span><div><b><span class="hide-m">Проверил 3 стратегии на модели</span><span class="only-m">Проверил 3 плана</span></b><span class="m">10 000 симуляций каждой</span></div></div>
+                    <div class="sx fix"><span class="si"><i class="ic i-refresh"></i></span><div><b><span class="hide-m">Нашёл слабые места в плане и исправил</span><span class="only-m">Исправил ошибки</span></b><span class="m">Забыл про сезонность и рост аренды — учёл</span></div></div>
                   </div>
                 </div>
               </div>
@@ -289,7 +295,8 @@
               <div class="lead">
                 <div>
                   <h2>Удвоить реально — <em>к июню 2027</em></h2>
-                  <p>Прибыль <b>3,4 млн ₸</b> в месяц → <b>7,0 млн ₸</b>. Три шага, по порядку:</p>
+                  <p class="hide-m">Прибыль <b>3,4 млн ₸</b> в месяц → <b>7,0 млн ₸</b>. Три шага, по порядку:</p>
+                  <p class="only-m"><b>3,4 → 7,0 млн ₸</b> в месяц · <b class="bxt">×2,06</b> · уверенность&nbsp;<b>92&nbsp;%</b></p>
                 </div>
                 <div class="x2"><b>×2,06</b><span>прибыль за 6 мес.</span></div>
               </div>
@@ -297,19 +304,19 @@
               <div class="plan">
                 <div class="stp gb">
                   <div class="n"><i>1</i><span>Месяц 1–2</span></div>
-                  <b>Наценка на ходовые товары<small class="only-m">Месяц 1–2 · цены +8 % на 140 товаров</small></b>
+                  <b>Наценка на ходовые товары<small class="sub">Месяц 1–2 · цены +8 %</small></b>
                   <div class="sum">+1,2 млн ₸<small> / мес</small></div>
                   <p>Цены +8 % на 140 товаров, где вы дешевле всех в районе.</p>
                 </div>
                 <div class="stp gb">
                   <div class="n"><i>2</i><span>Месяц 2–4</span></div>
-                  <b>Онлайн-витрина и доставка<small class="only-m">Месяц 2–4 · доставка за 2 часа</small></b>
+                  <b>Онлайн-витрина и доставка<small class="sub">Месяц 2–4 · доставка 2 ч</small></b>
                   <div class="sum">+1,5 млн ₸<small> / мес</small></div>
                   <p>Маркетплейсы и свой сайт, доставка по Алматы за 2 часа.</p>
                 </div>
                 <div class="stp gb">
                   <div class="n"><i>3</i><span>Месяц 3–6</span></div>
-                  <b>Закупка напрямую в Китае<small class="only-m">Месяц 3–6 · себестоимость −18 %</small></b>
+                  <b>Закупка напрямую в Китае<small class="sub">Месяц 3–6 · закуп −18 %</small></b>
                   <div class="sum">+0,9 млн ₸<small> / мес</small></div>
                   <p>Без посредников: себестоимость −18 % на 300 товаров.</p>
                 </div>
@@ -324,8 +331,8 @@
                 </div>
                 <div class="rt"><b>Уверенность 92 %</b><span>Даже в плохом сценарии прибыль ×1,6</span></div>
                 <span class="sp"></span>
-                <button class="btn btn-gold"><i class="ic i-check s16"></i>Сделать пошаговый план</button>
-                <button class="btn"><i class="ic i-table s16"></i>Посчитать в Excel</button>
+                <button class="btn btn-gold"><i class="ic i-check s16"></i><span class="hide-m">Сделать пошаговый план</span><span class="only-m">Пошаговый план</span></button>
+                <button class="btn"><i class="ic i-table s16"></i><span class="hide-m">Посчитать в Excel</span><span class="only-m">В Excel</span></button>
               </div>
 
               <div class="acts">
@@ -345,7 +352,7 @@
     <div class="dock">
       <div class="wrap">
         <div class="bcomp gb">
-          <div class="ph">Задайте самый сложный вопрос…</div>
+          <div class="ph"><span class="hide-m">Задайте самый сложный вопрос…</span><span class="only-m">Самый сложный вопрос…</span></div>
           <div class="row">
             <button class="tool"><i class="ic i-plus s18"></i></button>
             <button class="tool"><i class="ic i-globe s16"></i><span class="tl">Поиск</span></button>
