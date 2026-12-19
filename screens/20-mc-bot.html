@@ -112,15 +112,15 @@
   .bh .bsub{font-size:12px;color:var(--dim);white-space:nowrap;margin-left:-2px}
   .bh .sp{flex:1}
   .adm{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--green);background:rgba(85,217,140,.1);border:1px solid rgba(85,217,140,.25);padding:2px 8px;border-radius:99px}
-  .cmds{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-  .cmd{display:flex;align-items:center;gap:9px;padding:6px 9px;white-space:nowrap;min-width:0;border-radius:12px;background:var(--surface2);border:1px solid var(--line2);text-align:left}
-  .cmd .ci2{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c);flex:none}
+  .cmds{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .cmd{display:flex;align-items:center;gap:10px;padding:10px 10px;white-space:nowrap;min-width:0;border-radius:12px;background:var(--surface2);border:1px solid var(--line2);text-align:left}
+  .cmd .ci2{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c);flex:none}
   .cmd b{display:block;font-size:13px;font-weight:600;line-height:1.3}
   .cmd code{display:block;font:500 10.5px/1.4 var(--mono);color:var(--dim)}
-  .warn{display:flex;gap:8px;margin-top:auto;padding-top:8px;font-size:12px;line-height:1.4;color:var(--dim)}
+  .warn{display:flex;gap:8px;margin-top:auto;padding-top:9px;border-top:1px solid var(--line);font-size:12px;line-height:1.4;color:var(--dim)}
   .warn .ic{margin-top:1px;flex:none}
 
-  .log{font:11.5px/1.5 var(--mono);display:flex;flex-direction:column;gap:2px;overflow:hidden;
+  .log{font:12px/1.5 var(--mono);display:flex;flex-direction:column;gap:4px;overflow:hidden;
     -webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
   .log div{display:flex;gap:8px;white-space:nowrap}
   .log .t{color:var(--dim)}
@@ -140,7 +140,7 @@
   .bch .nm b{display:block;font:700 14.5px var(--mono)}
   .bch .nm span{font-size:12.5px;color:var(--green)}
   .bch .sp{flex:1}
-  .bth{flex:1;min-height:0;overflow:hidden;padding:12px 12px 4px;display:flex;flex-direction:column;gap:12px}
+  .bth{flex:1;min-height:0;overflow:hidden;padding:12px 12px 4px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding-bottom:14px}
   .bth .u{max-width:94%;font-size:14px;padding:9px 13px;line-height:1.42}
   .bmsg{display:flex;flex-direction:column;gap:7px;font-size:14px}
   .bmsg .who{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--dim)}
@@ -186,11 +186,11 @@
 
   @media (max-width:760px){
     .top.gtop{display:none}
-    .mtop{padding:8px 10px 4px}
+    .mtop{padding:6px 10px 4px}
     .mtop .ttl-m{flex:1;text-align:center;font-weight:600;font-size:16px;line-height:1.2}
     .mtop .ttl-m span{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--dim);font-weight:500;margin-top:2px}
     .mtop .ttl-m span i{width:6px;height:6px;border-radius:50%;background:var(--green)}
-    .mtabs{display:grid;grid-template-columns:.95fr .8fr 1.15fr .72fr;margin:4px 12px 10px;padding:4px;gap:2px;position:relative;z-index:2}
+    .mtabs{display:grid;grid-template-columns:.95fr .8fr 1.15fr .72fr;margin:2px 12px 8px;padding:4px;gap:2px;position:relative;z-index:2}
     .mtabs a{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;padding:7px 2px;white-space:nowrap}
     .mtabs a.on{background:var(--surface3);color:var(--text)}
 
@@ -202,14 +202,15 @@
     .ov.tl{top:10px;left:10px}
     .ov.tr2{top:10px;right:10px;flex-direction:row;gap:6px}
     .glass,.live{height:30px}
-    .nick{font-size:11px;padding:2px 7px 2px 5px}
+    .stage .scene{transform:scale(1.2);transform-origin:55% 30%}
+    .nick{font-size:11px;padding:2px 7px 2px 5px;left:60.4%;top:34%}
     .nick .hp{display:none}
     .mctl-ov{display:flex;position:absolute;right:10px;bottom:10px;z-index:3;gap:6px}
     .gbtn{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(8,9,14,.62);
       -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);color:#fff}
     .gbtn.w{width:auto;padding:0 11px;gap:6px;display:flex;align-items:center;font-size:12.5px;font-weight:600}
 
-    .mstat{display:block;margin:12px 12px 0;padding:14px;border-radius:20px;background:var(--surface);border:1px solid var(--line2)}
+    .mstat{display:block;margin:12px 12px 0;padding:13px 13px 12px;border-radius:20px;background:var(--surface);border:1px solid var(--line2)}
     .mstat .r1{display:flex;align-items:center;gap:12px}
     .mstat .ti{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--grad);color:#1A1205;flex:none;box-shadow:0 6px 18px rgba(244,184,67,.3)}
     .mstat .tx{flex:1;min-width:0;line-height:1.3}
@@ -217,28 +218,26 @@
     .mstat .tx span{font-size:13px;color:var(--muted)}
     .mstat .pc{font-size:26px;font-weight:800;letter-spacing:-.5px;line-height:1}
     .mstat .bar{height:8px;margin-top:12px;background:rgba(255,255,255,.08)}
-    .mstat .nx{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--dim)}
-    .mstat .nx .ic{color:var(--dim)}
-    .mstat .nx b{color:var(--muted);font-weight:600}
-    .mstat .nx .ok{margin-left:auto;display:flex;align-items:center;gap:6px;color:var(--green);font-weight:600}
-    .mstat .ctl{margin-top:12px;grid-template-columns:1fr 1fr;gap:10px}
-    .mstat .ctl .btn{height:50px;font-size:15.5px;border-radius:14px}
+    .mstat .tx .nx2{display:none}
+    .mstat .ctl{margin-top:13px;grid-template-columns:1fr 1fr;gap:10px}
+    .mstat .ctl .btn{height:48px;font-size:15.5px;border-radius:14px}
 
-    .mchips{display:block;margin-top:16px}
+    .mchips{display:block;margin-top:14px}
     .mchips .qh{font-size:12px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.6px;padding:0 16px 8px}
     .mchips .chips{margin:0;padding:0 12px;gap:8px}
     .mchips .chip{height:42px;padding:0 14px;font-size:14px;background:var(--surface);border-color:var(--line2);color:var(--text)}
 
-    .mcmd{display:block;margin:16px 12px 0}
-    .mcmd .qh{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.6px;padding:0 4px 8px}
+    .mcmd{display:block;margin:14px 12px 0}
+    .mcmd .qh{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.6px;padding:0 4px 7px}
     .mcmd .adm{text-transform:none;letter-spacing:0;color:var(--dim);background:var(--surface);border-color:var(--line2);font-weight:600}
     .mcmd .adm .ic{width:13px;height:13px}
     .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-    .tiles button{display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 4px 9px;border-radius:16px;background:var(--surface);border:1px solid var(--line2);
-      font-size:12px;font-weight:600;line-height:1.2;color:var(--text);text-align:center}
-    .tiles .ci2{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+    .tiles button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 3px 8px;border-radius:15px;background:var(--surface);border:1px solid var(--line2);
+      font-size:11.5px;font-weight:600;line-height:1.2;color:var(--text);text-align:center}
+    .tiles .ci2{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
     .mdock{display:block;position:fixed;left:10px;right:10px;bottom:12px;z-index:5}
-    .mdock .composer{box-shadow:0 -12px 30px rgba(10,12,17,.95)}
+    .mdock .composer{box-shadow:0 -12px 30px rgba(10,12,17,.95);padding-top:10px}
+    .mdock .composer .ph{padding-bottom:6px}
     .mdock .tool{width:auto;padding:0 12px}
   }
 </style>
@@ -410,11 +409,10 @@
         <div class="mstat">
           <div class="r1">
             <span class="ti"><i class="ic i-castle s24"></i></span>
-            <div class="tx"><b>Строю замок у спавна</b><span>1 840 из 2 960 блоков · ≈ 14 мин</span></div>
+            <div class="tx"><b>Строю замок у спавна</b><span>1 840 из 2 960 блоков · ≈ 14 мин</span><span class="nx2">потом — 64 алмаза</span></div>
             <span class="pc grad-text">62 %</span>
           </div>
           <div class="bar"><b></b></div>
-          <div class="nx"><i class="ic i-clock s16"></i>Потом: <b>собрать 64 алмаза</b></div>
           <div class="ctl">
             <button class="btn"><i class="ic i-pause s18"></i>Пауза</button>
             <button class="btn btn-stop"><i class="ic i-stop s18"></i>Остановить</button>
@@ -433,10 +431,10 @@
         <div class="mcmd">
           <div class="qh"><span>Команды владельца</span><span class="adm"><i class="ic i-lock s16"></i>только ваш сервер</span></div>
           <div class="tiles">
-            <button style="--c:var(--gold)"><span class="ci2"><i class="ic i-sun s18"></i></span>Сделать день</button>
-            <button style="--c:var(--blue)"><span class="ci2"><i class="ic i-nocloud s18"></i></span>Отключить дождь</button>
-            <button style="--c:var(--violet)"><span class="ci2"><i class="ic i-cube s18"></i></span>Творческий режим</button>
-            <button style="--c:var(--green)"><span class="ci2"><i class="ic i-tp s18"></i></span>Телепорт ко мне</button>
+            <button style="--c:var(--gold)"><span class="ci2"><i class="ic i-sun s18"></i></span>Сделать<br>день</button>
+            <button style="--c:var(--blue)"><span class="ci2"><i class="ic i-nocloud s18"></i></span>Отключить<br>дождь</button>
+            <button style="--c:var(--violet)"><span class="ci2"><i class="ic i-cube s18"></i></span>Творческий<br>режим</button>
+            <button style="--c:var(--green)"><span class="ci2"><i class="ic i-tp s18"></i></span>Телепорт<br>ко мне</button>
           </div>
         </div>
 
@@ -462,10 +460,10 @@
               <span class="lv"><i></i>вживую</span>
             </div>
             <div class="log">
-              <div><span class="t">19:42:06</span><span class="g">+ блок</span><span class="x">камень → зубец стены, ряд 11</span></div>
-              <div><span class="t">19:41:52</span><span class="g">+ 12</span><span class="x">камень → башня «Восток», ряд 12</span></div>
-              <div><span class="t">19:41:30</span><span class="b">сундук</span><span class="x">взял камень ×64, факелы ×16</span></div>
-              <div><span class="t">19:40:58</span><span class="v">обход</span><span class="x">зомби у стены — ушёл без боя</span></div>
+              <div><span class="t">19:42:06</span><span class="g">+ блок</span><span class="x">камень → зубец стены</span></div>
+              <div><span class="t">19:41:52</span><span class="g">+ 12</span><span class="x">камень → башня «Восток»</span></div>
+              <div><span class="t">19:41:30</span><span class="b">сундук</span><span class="x">взял камень ×64</span></div>
+              <div><span class="t">19:40:58</span><span class="v">обход</span><span class="x">зомби у стены, без боя</span></div>
               <div><span class="t">19:40:12</span><span class="y">готово</span><span class="x">башня «Запад» и флаг</span></div>
               <div><span class="t">19:39:40</span><span class="b">шахта</span><span class="x">железо ×9 → в сундук</span></div>
               <div><span class="t">19:38:15</span><span class="y">свет</span><span class="x">закат — поставил факелы</span></div>

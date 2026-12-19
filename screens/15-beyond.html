@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qyran — За гранью ума</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  :root{--bx:linear-gradient(135deg,#FAD06A,#C58BFF);--vio:#C58BFF}
+  /* ---------- Торжественный фон ---------- */
+  .main{background:
+      radial-gradient(760px 420px at 18% -8%,rgba(250,208,106,.13),transparent 62%),
+      radial-gradient(820px 620px at 104% 18%,rgba(197,139,255,.16),transparent 60%),
+      radial-gradient(700px 500px at 50% 120%,rgba(197,139,255,.08),transparent 60%),
+      #06070B}
+  .main::before{inset:0;height:auto;opacity:.55;background:
+      radial-gradient(1.2px 1.2px at 12% 18%,#fff 50%,transparent 51%),
+      radial-gradient(1px 1px at 27% 62%,#fff 50%,transparent 51%),
+      radial-gradient(1.4px 1.4px at 44% 9%,#F6D58A 50%,transparent 51%),
+      radial-gradient(1px 1px at 63% 33%,#fff 50%,transparent 51%),
+      radial-gradient(1.3px 1.3px at 81% 12%,#D9B8FF 50%,transparent 51%),
+      radial-gradient(1px 1px at 92% 54%,#fff 50%,transparent 51%),
+      radial-gradient(1.2px 1.2px at 7% 78%,#D9B8FF 50%,transparent 51%),
+      radial-gradient(1px 1px at 72% 86%,#fff 50%,transparent 51%),
+      radial-gradient(1.3px 1.3px at 35% 92%,#F6D58A 50%,transparent 51%),
+      radial-gradient(1px 1px at 55% 70%,#fff 50%,transparent 51%)}
+  .aura{position:absolute;left:50%;top:34%;width:780px;height:300px;margin-left:-330px;border-radius:50%;pointer-events:none;
+    background:linear-gradient(135deg,#FAD06A,#C58BFF);opacity:.13;filter:blur(90px);z-index:0}
+  .aura.b{top:70%;width:520px;height:200px;margin-left:-60px;opacity:.08;background:linear-gradient(135deg,#C58BFF,#FAD06A)}
+  .scroll,.top,.mtop,.dock{position:relative;z-index:1}
+  .gb{border:1px solid transparent;background:linear-gradient(var(--fill,#0D0F16),var(--fill,#0D0F16)) padding-box,linear-gradient(135deg,rgba(250,208,106,.55),rgba(197,139,255,.55)) border-box}
+
+  /* ---------- Верх ---------- */
+  .bmodel{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;border-radius:14px;font-weight:700;font-size:16px}
+  .bmodel .bi{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--bx);color:#1A1205;box-shadow:0 4px 22px rgba(197,139,255,.35)}
+  .bmodel .bt em{font-style:normal;background:var(--bx);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .bmodel .bt span{color:var(--muted);font-weight:500}
+  .max{font:800 11px var(--font);letter-spacing:.6px;color:#1A1205;background:var(--bx);padding:3px 8px;border-radius:99px}
+  .bmodel .ic.d{color:var(--dim)}
+  .top .ttl{font-weight:600;color:var(--text);font-size:14px}
+  .power{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:99px;font-size:13px;color:#E6D4FF;background:rgba(197,139,255,.10);border:1px solid rgba(197,139,255,.28)}
+  .power i.pulse{width:7px;height:7px;border-radius:50%;background:var(--vio);box-shadow:0 0 0 4px rgba(197,139,255,.18)}
+
+  /* ---------- Лента ---------- */
+  .scroll.bottom{display:flex;flex-direction:column-reverse}
+  .wrap{max-width:880px}
+  .thread{gap:20px;padding:10px 0 18px}
+  .u .att{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  .u .att i.dot{width:22px;height:22px;border-radius:6px;background:rgba(85,217,140,.15);display:grid;place-items:center;color:var(--green)}
+  .a .am{background:var(--bx);box-shadow:0 4px 18px rgba(197,139,255,.3)}
+
+  /* ---------- Мышление ---------- */
+  .mind{--fill:#0C0E15;border-radius:20px;padding:12px 14px 12px;margin-bottom:14px;position:relative;overflow:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,.4),0 0 80px rgba(197,139,255,.06)}
+  .mind::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px 160px at 30% 0%,rgba(197,139,255,.10),transparent 70%)}
+  .mh{display:flex;align-items:center;gap:10px;position:relative;flex-wrap:wrap}
+  .mh .mi{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(197,139,255,.14);color:var(--vio)}
+  .mh b{font-size:15px}
+  .mh .sp{flex:1}
+  .pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;font-size:12.5px;font-weight:600;white-space:nowrap}
+  .pill.v{color:#DCC2FF;background:rgba(197,139,255,.12);border:1px solid rgba(197,139,255,.28)}
+  .pill.g{color:var(--green);background:rgba(85,217,140,.10);border:1px solid rgba(85,217,140,.25)}
+  .pill.y{color:var(--gold);background:var(--gold-soft);border:1px solid rgba(244,184,67,.28)}
+  .mh .more{display:flex;align-items:center;gap:4px;color:var(--dim);font-size:13px}
+  .mb{display:grid;grid-template-columns:1.12fr 1fr;gap:16px;margin-top:10px;position:relative}
+  .cv{position:relative;border-radius:14px;background:rgba(255,255,255,.02);border:1px solid var(--line);padding:4px 6px 20px;display:flex;flex-direction:column;justify-content:center}
+  .cv svg{display:block;width:100%;height:auto}
+  .cv .cl{position:absolute;bottom:6px;font-size:11px;color:var(--dim);transform:translateX(-50%);white-space:nowrap;font-weight:500}
+  .cv .cl b{color:var(--text);font-weight:600}
+  .cv .cl.f b{background:var(--bx);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .st{display:flex;flex-direction:column;gap:2px;justify-content:center}
+  .st .sx{display:flex;align-items:flex-start;gap:11px;padding:5px 8px;border-radius:11px}
+  .st .sx .si{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(85,217,140,.14);color:var(--green);margin-top:1px}
+  .st .sx .si .ic{width:13px;height:13px}
+  .st .sx b{display:block;font-size:14px;font-weight:600;line-height:1.3}
+  .st .sx span{display:block;font-size:12.5px;color:var(--dim);line-height:1.35}
+  .st .sx.fix{background:rgba(197,139,255,.08);border:1px solid rgba(197,139,255,.22)}
+  .st .sx.fix .si{background:rgba(197,139,255,.2);color:var(--vio)}
+  .st .sx.fix span{color:#BFA6E6}
+
+  /* ---------- Ответ ---------- */
+  .lead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 10px}
+  .lead h2{font-size:21px;line-height:1.3;font-weight:700;letter-spacing:-.2px}
+  .lead h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead p{color:var(--muted);font-size:14px;margin-top:3px}
+  .lead p b{color:var(--text);font-weight:600}
+  .x2{flex:none;text-align:right;line-height:1}
+  .x2 b{display:block;font-size:34px;font-weight:800;letter-spacing:-1px;background:var(--bx);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .x2 span{font-size:12px;color:var(--dim)}
+  .plan{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+  .stp{--fill:#11141C;border-radius:16px;padding:11px 14px 11px;position:relative}
+  .stp .n{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .stp .n i{font:800 13px var(--font);font-style:normal;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:var(--bx);color:#1A1205}
+  .stp .n span{font-size:12px;color:var(--dim);font-weight:500}
+  .stp b{display:block;font-size:14.5px;line-height:1.3}
+  .stp .sum{font-size:20px;font-weight:800;color:var(--green);letter-spacing:-.3px;margin:2px 0 3px;white-space:nowrap}
+  .stp .sum small{font-size:12.5px;font-weight:600;color:var(--dim)}
+  .stp p{margin:0;font-size:13px;line-height:1.4;color:var(--muted)}
+  .res{display:flex;align-items:center;gap:14px;padding:7px 10px 7px 8px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+  .ring{position:relative;width:52px;height:52px;flex:none}
+  .ring svg{width:52px;height:52px;transform:rotate(-90deg)}
+  .ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;letter-spacing:-.3px}
+  .ring b small{font-size:9.5px;font-weight:700;color:var(--muted);margin:3px 0 0 1px}
+  .res .rt{line-height:1.3;min-width:0}
+  .res .rt b{display:block;font-size:15px}
+  .res .rt span{font-size:12.5px;color:var(--dim)}
+  .res .sp{flex:1}
+  .res .btn{height:42px;border-radius:12px}
+  .res .btn-gold{background:var(--bx);box-shadow:0 6px 24px rgba(197,139,255,.25)}
+  .acts{display:none}
+  .acts .sp{flex:1}
+  .acts .time{font-size:12px;color:var(--dim)}
+
+  /* ---------- Поле ввода ---------- */
+  .dock{padding:2px 24px 14px;position:relative;z-index:3}
+  .dock .wrap{padding:0}
+  .bcomp{--fill:#11141C;border-radius:var(--r-lg);padding:12px 12px 10px 18px;box-shadow:0 10px 50px rgba(0,0,0,.5),0 0 60px rgba(197,139,255,.07)}
+  .bcomp .ph{color:var(--dim);font-size:16px;padding:0 0 8px}
+  .bcomp .row{display:flex;align-items:center;gap:6px}
+  .bcomp .row .sp{flex:1}
+  .tool.bx{color:#F0DDB5;border-color:rgba(197,139,255,.45);background:linear-gradient(135deg,rgba(250,208,106,.14),rgba(197,139,255,.16))}
+  .tool.bx .ic{color:var(--vio)}
+  .send.bx{background:var(--bx);box-shadow:0 4px 18px rgba(197,139,255,.35)}
+
+  .only-m{display:none !important}
+
+  /* ---------- Телефон ---------- */
+  @media (max-width:760px){
+    .only-m{display:revert !important}
+    .mtop .ttl-m{flex:1;display:flex;flex-direction:column;align-items:center;line-height:1.2;min-width:0}
+    .mtop .ttl-m .l1{display:flex;align-items:center;gap:7px;font-weight:700;font-size:15.5px}
+    .mtop .ttl-m .l1 em{font-style:normal;background:var(--bx);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .mtop .ttl-m .l1 .max{font-size:9.5px;padding:2px 6px}
+    .mtop .ttl-m .l2{font-size:12px;color:var(--dim);margin-top:2px}
+    .thread{gap:14px;padding:6px 0 12px}
+    .u{font-size:14.5px;padding:10px 14px}
+    .mind{padding:12px 12px;border-radius:18px;margin-bottom:12px}
+    .mh{gap:6px 8px}
+    .mh .mi{width:26px;height:26px}
+    .mh b{font-size:14.5px}
+    .mh .more{display:none}
+    .mh .pills{display:flex;gap:6px;width:100%}
+    .pill{height:24px;font-size:11.5px;padding:0 8px}
+    .mb{grid-template-columns:1fr;gap:8px;margin-top:10px}
+    .cv{padding:4px 4px 20px}
+    .cv .cl{font-size:10px}
+    .st{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    .st .sx{padding:7px 8px;gap:7px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+    .st .sx .si{width:18px;height:18px}
+    .st .sx .si .ic{width:11px;height:11px}
+    .st .sx b{font-size:12.5px;line-height:1.28}
+    .st .sx span{display:none}
+    .lead{margin-bottom:10px;align-items:center}
+    .lead h2{font-size:17px}
+    .lead p{font-size:13px}
+    .x2 b{font-size:28px}
+    .plan{grid-template-columns:1fr;gap:6px;margin-bottom:10px}
+    .stp{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:2px 10px;padding:9px 12px;border-radius:13px}
+    .stp .n{display:contents}
+    .stp .n span{display:none}
+    .stp b{font-size:14px}
+    .stp b small{display:block;font-size:11.5px;color:var(--dim);font-weight:500}
+    .stp .sum{font-size:16px;margin:0;grid-column:3;grid-row:1}
+    .stp .sum small{display:none}
+    .stp p{display:none}
+    .res{flex-wrap:wrap;gap:10px;padding:10px}
+    .res .sp{display:none}
+    .res .rt{flex:1}
+    .res .btn{flex:1;height:46px;font-size:13.5px;padding:0 10px}
+    .ring,.ring svg{width:44px;height:44px}
+    .ring b{font-size:13.5px}
+    .aura{width:420px;height:260px;margin-left:-210px;top:30%;filter:blur(70px)}
+    .acts{display:none}
+    .dock{padding:6px 10px 10px}
+    .bcomp{border-radius:24px;padding:11px 10px 8px 14px}
+    .bcomp .tool .tl{display:none}
+    .bcomp .tool{width:36px;padding:0;justify-content:center}
+    .bcomp .tool.bx{width:auto;padding:0 11px}
+    .bcomp .tool.bx .tl{display:inline}
+    .note{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="sb">
+    <div class="sb-top">
+      <div class="logo">
+        <span class="logo-mark"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></span>
+        Qyran
+      </div>
+      <button class="ibtn"><i class="ic i-left s18"></i></button>
+    </div>
+    <a class="sb-new" href="#"><i class="ic i-plus s18"></i>Новый чат<span class="kbd">⌘K</span></a>
+    <div class="sb-search"><i class="ic i-search s18"></i>Поиск по чатам</div>
+    <nav class="nav">
+      <a href="#" data-k="chat"><i class="ic i-chat s18"></i>Чат</a>
+      <a href="#" data-k="beyond" class="beyond on"><i class="ic i-infinity s18"></i>За гранью ума<span class="new">MAX</span></a>
+      <a href="#" data-k="images"><i class="ic i-image s18"></i>Картинки</a>
+      <a href="#" data-k="video"><i class="ic i-film s18"></i>Видео</a>
+      <a href="#" data-k="music"><i class="ic i-music s18"></i>Музыка</a>
+      <a href="#" data-k="games"><i class="ic i-game s18"></i>Игры</a>
+      <a href="#" data-k="voice"><i class="ic i-wave s18"></i>Голос</a>
+      <a href="#" data-k="calls"><i class="ic i-phone s18"></i>Звонки и сообщения</a>
+      <a href="#" data-k="docs"><i class="ic i-file s18"></i>Документы</a>
+      <a href="#" data-k="research"><i class="ic i-globe s18"></i>Исследование</a>
+      <a href="#" data-k="agents"><i class="ic i-agent s18"></i>Агенты</a>
+    </nav>
+    <div class="sb-h">Сегодня</div>
+    <div class="hist">
+      <a href="#" class="on">Удвоить прибыль за 6 месяцев</a>
+      <a href="#">Перевод договора на казахский</a>
+      <a href="#">Скрипт для учёта склада</a>
+      <div class="sb-h" style="padding-left:12px">Вчера</div>
+      <a href="#">Идеи для рилс про ковры</a>
+      <a href="#">Сравнить тарифы доставки</a>
+    </div>
+    <div class="sb-user">
+      <span class="ava">А</span>
+      <div class="meta"><b>Александр</b><span>Qyran Pro</span></div>
+      <i class="ic i-gear s18"></i>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="aura"></div><div class="aura b"></div>
+    <div class="top">
+      <button class="bmodel"><span class="bi"><i class="ic i-infinity s18"></i></span><span class="bt">Qyran · <em>За гранью ума</em></span><span class="max">MAX</span><i class="ic i-down s16 d"></i></button>
+      <span class="sp"></span>
+      <div class="ttl">Удвоить прибыль за 6 месяцев</div>
+      <span class="sp"></span>
+      <span class="power"><i class="pulse"></i>64 потока мысли</span>
+      <button class="btn"><i class="ic i-share s16"></i>Поделиться</button>
+      <button class="ibtn"><i class="ic i-dots"></i></button>
+    </div>
+    <div class="mtop">
+      <button class="ibtn"><i class="ic i-menu"></i></button>
+      <div class="ttl-m"><span class="l1">Qyran · <em>За гранью ума</em><span class="max">MAX</span></span><span class="l2">Удвоить прибыль за 6 месяцев</span></div>
+      <button class="ibtn"><i class="ic i-pen"></i></button>
+    </div>
+
+    <div class="scroll bottom">
+      <div class="wrap">
+        <div class="thread">
+          <div class="u">
+            <div class="att"><i class="dot"><i class="ic i-table s16"></i></i>продажи_2026.xlsx</div>
+            Придумай, как моему магазину в Алматы удвоить прибыль за 6 месяцев
+          </div>
+
+          <div class="a">
+            <div class="am"><i class="ic i-infinity s18" style="color:#1A1205"></i></div>
+            <div class="body">
+
+              <!-- Панель мышления -->
+              <div class="mind gb">
+                <div class="mh">
+                  <span class="mi"><i class="ic i-brain s18"></i></span>
+                  <b>Думал 3 мин 12 с</b>
+                  <span class="pills" style="display:contents">
+                    <span class="pill v"><i class="ic i-sparkles s16"></i>64 мысли параллельно</span>
+                    <span class="pill g"><i class="ic i-shield s16"></i>9 проверок</span>
+                  </span>
+                  <span class="sp"></span>
+                  <span class="more">Весь ход мыслей<i class="ic i-down s16"></i></span>
+                </div>
+                <div class="mb">
+                  <div class="cv">
+                    <svg class="constel" viewBox="0 0 440 176" preserveAspectRatio="xMidYMid meet"><defs>
+<linearGradient id="cl" x1="0" y1="0" x2="440" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C58BFF"/><stop offset=".6" stop-color="#E9A9D0"/><stop offset="1" stop-color="#FAD06A"/></linearGradient>
+<radialGradient id="cg"><stop offset="0" stop-color="#FFF3C8"/><stop offset=".35" stop-color="#FAD06A" stop-opacity=".65"/><stop offset="1" stop-color="#FAD06A" stop-opacity="0"/></radialGradient>
+<filter id="cb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+</defs><g fill="none" stroke="url(#cl)" stroke-width=".7"><path d="M13.5 13.8 C134.2 13.8 134.2 16.0 254.8 16.0" stroke-opacity="0.22"/><path d="M18.1 31.4 C134.1 31.4 134.1 35.2 250.0 35.2" stroke-opacity="0.1"/><path d="M16.5 53.4 C138.4 53.4 138.4 54.4 260.3 54.4" stroke-opacity="0.22"/><path d="M9.8 73.6 C132.5 73.6 132.5 73.6 255.3 73.6" stroke-opacity="0.22"/><path d="M9.5 91.2 C133.4 91.2 133.4 92.8 257.3 92.8" stroke-opacity="0.22"/><path d="M10.0 105.6 C132.4 105.6 132.4 112.0 254.9 112.0" stroke-opacity="0.22"/><path d="M14.9 132.9 C131.7 132.9 131.7 131.2 248.5 131.2" stroke-opacity="0.22"/><path d="M10.7 144.2 C134.6 144.2 134.6 140.8 258.6 140.8" stroke-opacity="0.1"/><path d="M42.3 23.4 C148.5 23.4 148.5 16.0 254.8 16.0" stroke-opacity="0.22"/><path d="M41.6 35.3 C145.8 35.3 145.8 35.2 250.0 35.2" stroke-opacity="0.1"/><path d="M47.2 49.6 C147.8 49.6 147.8 44.8 248.5 44.8" stroke-opacity="0.22"/><path d="M45.5 71.0 C150.4 71.0 150.4 73.6 255.3 73.6" stroke-opacity="0.22"/><path d="M35.5 87.4 C146.4 87.4 146.4 92.8 257.3 92.8" stroke-opacity="0.22"/><path d="M37.8 114.3 C143.8 114.3 143.8 102.4 249.7 102.4" stroke-opacity="0.1"/><path d="M36.0 130.0 C142.2 130.0 142.2 131.2 248.5 131.2" stroke-opacity="0.22"/><path d="M42.4 146.0 C150.7 146.0 150.7 150.4 258.9 150.4" stroke-opacity="0.22"/><path d="M65.7 12.8 C160.2 12.8 160.2 16.0 254.8 16.0" stroke-opacity="0.22"/><path d="M58.8 33.0 C154.4 33.0 154.4 35.2 250.0 35.2" stroke-opacity="0.1"/><path d="M67.5 54.1 C163.9 54.1 163.9 54.4 260.3 54.4" stroke-opacity="0.22"/><path d="M62.4 74.5 C158.8 74.5 158.8 73.6 255.3 73.6" stroke-opacity="0.22"/><path d="M64.3 89.6 C164.7 89.6 164.7 83.2 265.0 83.2" stroke-opacity="0.22"/><path d="M69.1 112.9 C162.0 112.9 162.0 112.0 254.9 112.0" stroke-opacity="0.22"/><path d="M61.4 129.9 C154.9 129.9 154.9 131.2 248.5 131.2" stroke-opacity="0.22"/><path d="M65.4 152.0 C162.1 152.0 162.1 150.4 258.9 150.4" stroke-opacity="0.22"/><path d="M92.7 15.5 C173.8 15.5 173.8 16.0 254.8 16.0" stroke-opacity="0.22"/><path d="M96.2 31.9 C173.1 31.9 173.1 35.2 250.0 35.2" stroke-opacity="0.1"/><path d="M88.4 58.1 C170.7 58.1 170.7 64.0 253.0 64.0" stroke-opacity="0.1"/><path d="M84.6 73.4 C170.0 73.4 170.0 73.6 255.3 73.6" stroke-opacity="0.22"/><path d="M83.0 94.0 C170.2 94.0 170.2 92.8 257.3 92.8" stroke-opacity="0.22"/><path d="M93.2 111.4 C174.0 111.4 174.0 112.0 254.9 112.0" stroke-opacity="0.22"/><path d="M94.8 126.8 C171.6 126.8 171.6 131.2 248.5 131.2" stroke-opacity="0.22"/><path d="M92.2 148.6 C175.5 148.6 175.5 150.4 258.9 150.4" stroke-opacity="0.22"/><path d="M115.1 17.5 C185.0 17.5 185.0 16.0 254.8 16.0" stroke-opacity="0.22"/><path d="M118.8 41.8 C183.6 41.8 183.6 44.8 248.5 44.8" stroke-opacity="0.22"/><path d="M113.6 57.0 C183.3 57.0 183.3 64.0 253.0 64.0" stroke-opacity="0.1"/><path d="M107.8 75.9 C181.6 75.9 181.6 73.6 255.3 73.6" stroke-opacity="0.22"/><path d="M116.1 97.9 C182.9 97.9 182.9 102.4 249.7 102.4" stroke-opacity="0.1"/><path d="M118.5 107.9 C184.1 107.9 184.1 102.4 249.7 102.4" stroke-opacity="0.1"/><path d="M112.4 131.0 C180.4 131.0 180.4 131.2 248.5 131.2" stroke-opacity="0.22"/><path d="M107.3 147.0 C182.9 147.0 182.9 140.8 258.6 140.8" stroke-opacity="0.1"/><path d="M133.9 13.4 C194.3 13.4 194.3 16.0 254.8 16.0" stroke-opacity="0.22"/><path d="M132.3 39.7 C190.4 39.7 190.4 44.8 248.5 44.8" stroke-opacity="0.22"/><path d="M133.3 52.0 C190.9 52.0 190.9 44.8 248.5 44.8" stroke-opacity="0.22"/><path d="M137.0 78.0 C197.1 78.0 197.1 92.8 257.3 92.8" stroke-opacity="0.22"/><path d="M132.6 91.4 C195.0 91.4 195.0 92.8 257.3 92.8" stroke-opacity="0.22"/><path d="M139.2 115.1 C197.0 115.1 197.0 112.0 254.9 112.0" stroke-opacity="0.22"/><path d="M143.0 133.4 C200.8 133.4 200.8 140.8 258.6 140.8" stroke-opacity="0.1"/><path d="M135.4 146.5 C197.1 146.5 197.1 150.4 258.9 150.4" stroke-opacity="0.22"/><path d="M161.0 22.6 C207.9 22.6 207.9 16.0 254.8 16.0" stroke-opacity="0.22"/><path d="M169.4 32.3 C208.7 32.3 208.7 25.6 248.0 25.6" stroke-opacity="0.22"/><path d="M158.5 51.8 C203.5 51.8 203.5 44.8 248.5 44.8" stroke-opacity="0.22"/><path d="M159.3 73.3 C207.3 73.3 207.3 73.6 255.3 73.6" stroke-opacity="0.22"/><path d="M164.2 89.2 C214.6 89.2 214.6 83.2 265.0 83.2" stroke-opacity="0.22"/><path d="M156.1 109.5 C202.9 109.5 202.9 102.4 249.7 102.4" stroke-opacity="0.1"/><path d="M161.2 129.8 C204.8 129.8 204.8 131.2 248.5 131.2" stroke-opacity="0.22"/><path d="M169.3 149.8 C214.1 149.8 214.1 150.4 258.9 150.4" stroke-opacity="0.22"/><path d="M187.7 19.4 C217.9 19.4 217.9 25.6 248.0 25.6" stroke-opacity="0.22"/><path d="M190.0 31.1 C219.0 31.1 219.0 25.6 248.0 25.6" stroke-opacity="0.22"/><path d="M193.1 58.4 C226.7 58.4 226.7 54.4 260.3 54.4" stroke-opacity="0.22"/><path d="M192.7 77.1 C224.0 77.1 224.0 73.6 255.3 73.6" stroke-opacity="0.22"/><path d="M186.0 90.8 C221.7 90.8 221.7 92.8 257.3 92.8" stroke-opacity="0.22"/><path d="M181.9 112.1 C218.4 112.1 218.4 112.0 254.9 112.0" stroke-opacity="0.22"/><path d="M181.4 123.8 C223.0 123.8 223.0 121.6 264.6 121.6" stroke-opacity="0.22"/><path d="M183.4 143.4 C221.0 143.4 221.0 140.8 258.6 140.8" stroke-opacity="0.1"/></g><g fill="none" stroke="url(#cl)" stroke-width="1.1" stroke-opacity=".5"><path d="M254.8 16.0 C296.4 16.0 296.4 44.0 338 44"/><path d="M248.0 25.6 C293.0 25.6 293.0 44.0 338 44"/><path d="M248.5 44.8 C293.3 44.8 293.3 44.0 338 44"/><path d="M260.3 54.4 C299.1 54.4 299.1 44.0 338 44"/><path d="M255.3 73.6 C296.6 73.6 296.6 88.0 338 88"/><path d="M265.0 83.2 C301.5 83.2 301.5 88.0 338 88"/><path d="M257.3 92.8 C297.7 92.8 297.7 88.0 338 88"/><path d="M254.9 112.0 C296.4 112.0 296.4 132.0 338 132"/><path d="M264.6 121.6 C301.3 121.6 301.3 132.0 338 132"/><path d="M248.5 131.2 C293.2 131.2 293.2 132.0 338 132"/><path d="M258.9 150.4 C298.4 150.4 298.4 132.0 338 132"/></g><g fill="none" stroke="url(#cl)" stroke-width="2" stroke-opacity=".85"><path d="M338 44 C375.0 44 375.0 88 412 88"/><path d="M338 88 C375.0 88 375.0 88 412 88"/><path d="M338 132 C375.0 132 375.0 88 412 88"/></g><g><circle cx="13.5" cy="13.8" r="2.2" fill="#c58cfc" opacity="0.7"/><circle cx="18.1" cy="31.4" r="1.6" fill="#c68cfb" opacity="0.55"/><circle cx="16.5" cy="53.4" r="1.6" fill="#c58cfc" opacity="0.7"/><circle cx="9.8" cy="73.6" r="1.6" fill="#c58bfd" opacity="0.55"/><circle cx="9.5" cy="91.2" r="1.6" fill="#c58bfd" opacity="0.55"/><circle cx="10.0" cy="105.6" r="2.2" fill="#c58bfd" opacity="0.7"/><circle cx="14.9" cy="132.9" r="1.6" fill="#c58cfc" opacity="1"/><circle cx="10.7" cy="144.2" r="1.6" fill="#c58bfd" opacity="0.7"/><circle cx="42.3" cy="23.4" r="1.9" fill="#c78ef7" opacity="0.7"/><circle cx="41.6" cy="35.3" r="1.6" fill="#c78ef7" opacity="0.55"/><circle cx="47.2" cy="49.6" r="1.6" fill="#c78ef7" opacity="0.55"/><circle cx="45.5" cy="71.0" r="2.2" fill="#c78ef7" opacity="1"/><circle cx="35.5" cy="87.4" r="1.6" fill="#c78df8" opacity="0.7"/><circle cx="37.8" cy="114.3" r="1.6" fill="#c78df8" opacity="0.7"/><circle cx="36.0" cy="130.0" r="2.2" fill="#c78df8" opacity="0.85"/><circle cx="42.4" cy="146.0" r="2.2" fill="#c78ef7" opacity="1"/><circle cx="65.7" cy="12.8" r="2.2" fill="#c890f3" opacity="0.55"/><circle cx="58.8" cy="33.0" r="2.2" fill="#c88ff5" opacity="0.85"/><circle cx="67.5" cy="54.1" r="2.2" fill="#c990f3" opacity="0.55"/><circle cx="62.4" cy="74.5" r="2.2" fill="#c88ff4" opacity="0.85"/><circle cx="64.3" cy="89.6" r="2.6" fill="#c890f4" opacity="0.85"/><circle cx="69.1" cy="112.9" r="1.6" fill="#c990f3" opacity="1"/><circle cx="61.4" cy="129.9" r="1.6" fill="#c88ff4" opacity="1"/><circle cx="65.4" cy="152.0" r="1.6" fill="#c890f3" opacity="0.85"/><circle cx="92.7" cy="15.5" r="2.6" fill="#ca92ef" opacity="0.55"/><circle cx="96.2" cy="31.9" r="1.9" fill="#ca92ee" opacity="0.55"/><circle cx="88.4" cy="58.1" r="2.2" fill="#ca91f0" opacity="0.7"/><circle cx="84.6" cy="73.4" r="2.6" fill="#ca91f0" opacity="0.55"/><circle cx="83.0" cy="94.0" r="1.9" fill="#ca91f0" opacity="0.85"/><circle cx="93.2" cy="111.4" r="1.6" fill="#ca92ef" opacity="0.55"/><circle cx="94.8" cy="126.8" r="2.2" fill="#ca92ee" opacity="1"/><circle cx="92.2" cy="148.6" r="1.6" fill="#ca92ef" opacity="1"/><circle cx="115.1" cy="17.5" r="1.9" fill="#cb94eb" opacity="1"/><circle cx="118.8" cy="41.8" r="2.2" fill="#cc94ea" opacity="0.85"/><circle cx="113.6" cy="57.0" r="1.9" fill="#cb93eb" opacity="0.85"/><circle cx="107.8" cy="75.9" r="1.9" fill="#cb93ec" opacity="0.7"/><circle cx="116.1" cy="97.9" r="2.6" fill="#cb94eb" opacity="0.7"/><circle cx="118.5" cy="107.9" r="1.6" fill="#cc94ea" opacity="0.55"/><circle cx="112.4" cy="131.0" r="2.6" fill="#cb93eb" opacity="0.55"/><circle cx="107.3" cy="147.0" r="2.2" fill="#cb93ec" opacity="0.85"/><circle cx="133.9" cy="13.4" r="1.6" fill="#cd95e8" opacity="1"/><circle cx="132.3" cy="39.7" r="2.6" fill="#cc95e8" opacity="0.55"/><circle cx="133.3" cy="52.0" r="2.6" fill="#cd95e8" opacity="0.55"/><circle cx="137.0" cy="78.0" r="2.2" fill="#cd95e7" opacity="0.7"/><circle cx="132.6" cy="91.4" r="2.2" fill="#cc95e8" opacity="0.85"/><circle cx="139.2" cy="115.1" r="2.6" fill="#cd95e7" opacity="0.7"/><circle cx="143.0" cy="133.4" r="2.6" fill="#cd96e6" opacity="0.7"/><circle cx="135.4" cy="146.5" r="2.6" fill="#cd95e8" opacity="0.7"/><circle cx="161.0" cy="22.6" r="1.6" fill="#ce97e3" opacity="0.85"/><circle cx="169.4" cy="32.3" r="2.2" fill="#cf98e2" opacity="0.7"/><circle cx="158.5" cy="51.8" r="2.6" fill="#ce97e4" opacity="0.85"/><circle cx="159.3" cy="73.3" r="1.9" fill="#ce97e4" opacity="1"/><circle cx="164.2" cy="89.2" r="2.6" fill="#ce97e3" opacity="0.85"/><circle cx="156.1" cy="109.5" r="1.9" fill="#ce97e4" opacity="0.7"/><circle cx="161.2" cy="129.8" r="2.2" fill="#ce97e3" opacity="1"/><circle cx="169.3" cy="149.8" r="1.9" fill="#cf98e2" opacity="0.7"/><circle cx="187.7" cy="19.4" r="2.2" fill="#d099df" opacity="0.85"/><circle cx="190.0" cy="31.1" r="1.9" fill="#d099de" opacity="0.7"/><circle cx="193.1" cy="58.4" r="1.9" fill="#d09ade" opacity="0.85"/><circle cx="192.7" cy="77.1" r="2.2" fill="#d09ade" opacity="0.7"/><circle cx="186.0" cy="90.8" r="1.9" fill="#d099df" opacity="0.85"/><circle cx="181.9" cy="112.1" r="1.9" fill="#cf99e0" opacity="0.85"/><circle cx="181.4" cy="123.8" r="1.6" fill="#cf99e0" opacity="0.7"/><circle cx="183.4" cy="143.4" r="1.6" fill="#d099df" opacity="0.7"/></g><g><circle cx="254.8" cy="16.0" r="3.6" fill="#e5b5a2"/><circle cx="254.8" cy="16.0" r="7" fill="#e5b5a2" opacity=".18"/><circle cx="248.0" cy="25.6" r="3.6" fill="#e5b5a2"/><circle cx="248.0" cy="25.6" r="7" fill="#e5b5a2" opacity=".18"/><g stroke="#6E7689" stroke-width="1.2"><circle cx="250.0" cy="35.2" r="3.2" fill="#0D0F16"/><path d="M248.4 33.6 l3.2 3.2 m0 -3.2 l-3.2 3.2"/></g><circle cx="248.5" cy="44.8" r="3.6" fill="#e5b5a2"/><circle cx="248.5" cy="44.8" r="7" fill="#e5b5a2" opacity=".18"/><circle cx="260.3" cy="54.4" r="3.6" fill="#e5b5a2"/><circle cx="260.3" cy="54.4" r="7" fill="#e5b5a2" opacity=".18"/><g stroke="#6E7689" stroke-width="1.2"><circle cx="253.0" cy="64.0" r="3.2" fill="#0D0F16"/><path d="M251.4 62.4 l3.2 3.2 m0 -3.2 l-3.2 3.2"/></g><circle cx="255.3" cy="73.6" r="3.6" fill="#e5b5a2"/><circle cx="255.3" cy="73.6" r="7" fill="#e5b5a2" opacity=".18"/><circle cx="265.0" cy="83.2" r="3.6" fill="#e5b5a2"/><circle cx="265.0" cy="83.2" r="7" fill="#e5b5a2" opacity=".18"/><circle cx="257.3" cy="92.8" r="3.6" fill="#e5b5a2"/><circle cx="257.3" cy="92.8" r="7" fill="#e5b5a2" opacity=".18"/><g stroke="#6E7689" stroke-width="1.2"><circle cx="249.7" cy="102.4" r="3.2" fill="#0D0F16"/><path d="M248.1 100.8 l3.2 3.2 m0 -3.2 l-3.2 3.2"/></g><circle cx="254.9" cy="112.0" r="3.6" fill="#e5b5a2"/><circle cx="254.9" cy="112.0" r="7" fill="#e5b5a2" opacity=".18"/><circle cx="264.6" cy="121.6" r="3.6" fill="#e5b5a2"/><circle cx="264.6" cy="121.6" r="7" fill="#e5b5a2" opacity=".18"/><circle cx="248.5" cy="131.2" r="3.6" fill="#e5b5a2"/><circle cx="248.5" cy="131.2" r="7" fill="#e5b5a2" opacity=".18"/><g stroke="#6E7689" stroke-width="1.2"><circle cx="258.6" cy="140.8" r="3.2" fill="#0D0F16"/><path d="M257.0 139.2 l3.2 3.2 m0 -3.2 l-3.2 3.2"/></g><circle cx="258.9" cy="150.4" r="3.6" fill="#e5b5a2"/><circle cx="258.9" cy="150.4" r="7" fill="#e5b5a2" opacity=".18"/><g stroke="#6E7689" stroke-width="1.2"><circle cx="258.6" cy="160.0" r="3.2" fill="#0D0F16"/><path d="M257.0 158.4 l3.2 3.2 m0 -3.2 l-3.2 3.2"/></g></g><circle cx="338" cy="44" r="11" fill="#f0c384" opacity=".18"/><circle cx="338" cy="44" r="5.4" fill="#f0c384"/><circle cx="338" cy="88" r="11" fill="#f0c384" opacity=".18"/><circle cx="338" cy="88" r="5.4" fill="#f0c384"/><circle cx="338" cy="132" r="11" fill="#f0c384" opacity=".18"/><circle cx="338" cy="132" r="5.4" fill="#f0c384"/><circle cx="412" cy="88" r="30" fill="url(#cg)"/><circle cx="412" cy="88" r="9" fill="#FFF1C4" filter="url(#cb)"/><circle cx="412" cy="88" r="7" fill="#FFF6DA"/></svg>
+                    <span class="cl" style="left:24%"><b>64</b> мысли</span>
+                    <span class="cl" style="left:59%"><b>16</b> идей</span>
+                    <span class="cl" style="left:77%"><b>3</b> стратегии</span>
+                    <span class="cl f" style="left:93%"><b>1</b> ответ</span>
+                  </div>
+                  <div class="st">
+                    <div class="sx"><span class="si"><i class="ic i-check"></i></span><div><b>Изучил ваши продажи за год</b><span>48 300 чеков · 2 140 товаров</span></div></div>
+                    <div class="sx"><span class="si"><i class="ic i-check"></i></span><div><b>Сравнил 1 200 магазинов</b><span>Алматы, Астана, Шымкент</span></div></div>
+                    <div class="sx"><span class="si"><i class="ic i-check"></i></span><div><b>Проверил 3 стратегии на модели</b><span>10 000 симуляций каждой</span></div></div>
+                    <div class="sx fix"><span class="si"><i class="ic i-refresh"></i></span><div><b>Нашёл слабые места в плане и исправил</b><span>Забыл про сезонность и рост аренды — учёл</span></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ответ -->
+              <div class="lead">
+                <div>
+                  <h2>Удвоить реально — <em>к июню 2027</em></h2>
+                  <p>Прибыль <b>3,4 млн ₸</b> в месяц → <b>7,0 млн ₸</b>. Три шага, по порядку:</p>
+                </div>
+                <div class="x2"><b>×2,06</b><span>прибыль за 6 мес.</span></div>
+              </div>
+
+              <div class="plan">
+                <div class="stp gb">
+                  <div class="n"><i>1</i><span>Месяц 1–2</span></div>
+                  <b>Наценка на ходовые товары<small class="only-m">Месяц 1–2 · цены +8 % на 140 товаров</small></b>
+                  <div class="sum">+1,2 млн ₸<small> / мес</small></div>
+                  <p>Цены +8 % на 140 товаров, где вы дешевле всех в районе.</p>
+                </div>
+                <div class="stp gb">
+                  <div class="n"><i>2</i><span>Месяц 2–4</span></div>
+                  <b>Онлайн-витрина и доставка<small class="only-m">Месяц 2–4 · доставка за 2 часа</small></b>
+                  <div class="sum">+1,5 млн ₸<small> / мес</small></div>
+                  <p>Маркетплейсы и свой сайт, доставка по Алматы за 2 часа.</p>
+                </div>
+                <div class="stp gb">
+                  <div class="n"><i>3</i><span>Месяц 3–6</span></div>
+                  <b>Закупка напрямую в Китае<small class="only-m">Месяц 3–6 · себестоимость −18 %</small></b>
+                  <div class="sum">+0,9 млн ₸<small> / мес</small></div>
+                  <p>Без посредников: себестоимость −18 % на 300 товаров.</p>
+                </div>
+              </div>
+
+              <div class="res">
+                <div class="ring">
+                  <svg viewBox="0 0 52 52"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAD06A"/><stop offset="1" stop-color="#C58BFF"/></linearGradient></defs>
+                    <circle cx="26" cy="26" r="21" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="5"/>
+                    <circle cx="26" cy="26" r="21" fill="none" stroke="url(#rg)" stroke-width="5" stroke-linecap="round" stroke-dasharray="121.4 132"/></svg>
+                  <b>92<small>%</small></b>
+                </div>
+                <div class="rt"><b>Уверенность 92 %</b><span>Даже в плохом сценарии прибыль ×1,6</span></div>
+                <span class="sp"></span>
+                <button class="btn btn-gold"><i class="ic i-check s16"></i>Сделать пошаговый план</button>
+                <button class="btn"><i class="ic i-table s16"></i>Посчитать в Excel</button>
+              </div>
+
+              <div class="acts">
+                <button class="ibtn"><i class="ic i-copy s18"></i></button>
+                <button class="ibtn"><i class="ic i-speaker s18"></i></button>
+                <button class="ibtn"><i class="ic i-like s18"></i></button>
+                <button class="ibtn"><i class="ic i-dislike s18"></i></button>
+                <button class="ibtn"><i class="ic i-refresh s18"></i></button>
+                <span class="sp"></span><span class="time">Qyran · За гранью ума · 20:14</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dock">
+      <div class="wrap">
+        <div class="bcomp gb">
+          <div class="ph">Задайте самый сложный вопрос…</div>
+          <div class="row">
+            <button class="tool"><i class="ic i-plus s18"></i></button>
+            <button class="tool"><i class="ic i-globe s16"></i><span class="tl">Поиск</span></button>
+            <button class="tool bx"><i class="ic i-infinity s16"></i><span class="tl">За гранью ума</span></button>
+            <span class="sp"></span>
+            <button class="ibtn"><i class="ic i-mic"></i></button>
+            <button class="send bx"><i class="ic i-send s18"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
