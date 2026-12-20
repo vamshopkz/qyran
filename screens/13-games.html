@@ -72,7 +72,9 @@
   .fbar .fr{display:flex;gap:2px;color:var(--dim)}
   .fbar .fr .ibtn{width:28px;height:28px;border-radius:8px;color:var(--dim)}
   .game{position:relative;flex:1;min-height:0;overflow:hidden}
-  .game svg.sc{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .game{background:#0B1030}
+  .game img.sc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 30%;display:block}
+  .game .gshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(5,7,22,.35),rgba(5,7,22,0) 22%)}
 
   .hud{position:absolute;left:16px;right:16px;top:14px;display:flex;align-items:center;gap:10px;z-index:2}
   .hud .sp{flex:1}
@@ -328,55 +330,8 @@
             <div class="fr"><button class="ibtn"><i class="ic i-link s16"></i></button></div>
           </div>
           <div class="game">
-            <svg class="sc" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid slice">
-              <rect width="1000" height="620" fill="url(#g-sky)"/>
-              <g id="bgstars"></g>
-              <path d="M-50 200 C 200 120, 420 250, 640 150 S 960 110, 1080 170 L1080 230 C 900 190, 760 260, 600 230 S 220 200, -50 270Z" fill="url(#g-aur)" filter="url(#blur18)" opacity=".9"/>
-              <circle cx="830" cy="118" r="130" fill="url(#g-mglow)"/>
-              <circle cx="830" cy="118" r="44" fill="url(#g-moon)"/>
-              <circle cx="816" cy="108" r="8" fill="#E9CF96" opacity=".6"/><circle cx="842" cy="132" r="5" fill="#E9CF96" opacity=".5"/><circle cx="846" cy="100" r="3.5" fill="#E9CF96" opacity=".5"/>
-              <!-- дальние горы -->
-              <path d="M0 400 L70 330 L120 360 L210 250 L280 320 L330 290 L420 200 L500 300 L560 270 L640 330 L720 240 L800 300 L870 270 L1000 350 V620 H0Z" fill="url(#g-m1)"/>
-              <path d="M210 250 L188 278 L202 274 L212 284 L224 270 L236 280 L246 268Z M420 200 L392 236 L410 230 L420 242 L434 228 L448 238 L456 226Z M720 240 L698 268 L712 264 L722 274 L734 262 L748 270Z M560 270 L548 284 L560 282 L570 288 L578 280Z" fill="#C9D3FF" opacity=".55"/>
-              <!-- средние горы -->
-              <path d="M0 470 L90 400 L160 440 L250 360 L330 430 L400 400 L470 450 L560 370 L650 440 L740 390 L830 450 L920 400 L1000 440 V620 H0Z" fill="url(#g-m2)"/>
-              <path d="M250 360 L232 382 L246 378 L254 388 L264 376 L274 384Z M560 370 L540 394 L556 390 L564 400 L576 386 L588 394Z M740 390 L726 406 L738 404 L746 410 L756 400Z" fill="#AFBBEF" opacity=".45"/>
-              <!-- ближний склон с елями -->
-              <path d="M0 540 C 150 500, 300 520, 430 505 S 700 480, 820 500 S 950 520, 1000 510 V620 H0Z" fill="#080B24"/>
-              <g fill="#080B24" id="pines"></g>
-              <!-- след звёзд -->
-              <path d="M470 250 C 540 240, 590 250, 640 262 S 760 210, 880 262" fill="none" stroke="#FFE7A3" stroke-width="2" stroke-dasharray="2 12" stroke-linecap="round" opacity=".45"/>
-              <use href="#cstar" transform="translate(640 262) scale(1.05)"/>
-              <use href="#cstar" transform="translate(735 226) scale(.9) rotate(12)"/>
-              <use href="#cstar" transform="translate(880 262) scale(.8) rotate(-8)"/>
-              <use href="#cstar" transform="translate(520 150) scale(.75) rotate(20)"/>
-              <use href="#cstar" transform="translate(680 360) scale(.7) rotate(-14)"/>
-              <use href="#cstar" transform="translate(150 150) scale(.6) rotate(10)" opacity=".85"/>
-              <!-- взятая звезда -->
-              <g transform="translate(560 228)" opacity=".95">
-                <circle r="26" fill="none" stroke="#FFE7A3" stroke-width="2" opacity=".5"/>
-                <g stroke="#FFE7A3" stroke-width="3" stroke-linecap="round"><path d="M0 -38V-46M27 -27L33 -33M38 0H46M27 27L33 33M0 38V46M-27 27L-33 33M-38 0H-46M-27 -27L-33 -33"/></g>
-                <text x="0" y="-56" text-anchor="middle" font-family="Inter,-apple-system,sans-serif" font-weight="800" font-size="26" fill="#FFE7A3">+1</text>
-              </g>
-              <!-- беркут -->
-              <g opacity=".9">
-                <path d="M120 420 C 190 400, 250 380, 318 352" fill="none" stroke="#F4B843" stroke-width="10" stroke-linecap="round" opacity=".25" filter="url(#blur6)"/>
-                <g fill="#FFE7A3"><circle cx="300" cy="362" r="3.2"/><circle cx="270" cy="374" r="2.6" opacity=".8"/><circle cx="240" cy="386" r="2.2" opacity=".65"/><circle cx="210" cy="396" r="1.8" opacity=".5"/><circle cx="182" cy="404" r="1.5" opacity=".38"/><circle cx="156" cy="411" r="1.2" opacity=".25"/><circle cx="286" cy="352" r="1.6" opacity=".7"/><circle cx="252" cy="366" r="1.4" opacity=".5"/><circle cx="226" cy="402" r="1.3" opacity=".45"/></g>
-              </g>
-              <g transform="translate(250 228) rotate(-10 150 90)">
-                <use href="#eagle" fill="#F4B843" filter="url(#blur18)" opacity=".5"/>
-                <use href="#eagle" fill="url(#g-eagle)" stroke="#6B3009" stroke-width="2" stroke-linejoin="round"/>
-                <g stroke="#9A4A14" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6">
-                  <path d="M178 66C206 62 236 52 262 42M182 78C210 74 236 68 256 62M122 66C94 62 64 52 38 42M118 78C90 74 64 68 44 62"/>
-                  <path d="M262 42L281 38M266 54L279 50M262 64L273 60M38 42L19 38M34 54L21 50M38 64L27 60" opacity=".8"/>
-                  <path d="M150 112V138M140 110L134 134M160 110L166 134" opacity=".7"/>
-                </g>
-                <path d="M138 50C138 42 143 38 150 38C157 38 162 42 162 50C158 54 154 56 150 56C146 56 142 54 138 50Z" fill="#FFF0C4"/>
-                <circle cx="145" cy="48" r="2.1" fill="#2A1204"/><circle cx="155" cy="48" r="2.1" fill="#2A1204"/>
-                <path d="M141 44.5L147 46M159 44.5L153 46" stroke="#5A2A08" stroke-width="1.6" stroke-linecap="round"/>
-                <path d="M146 53C147 60 150 64 153 62C154 59 154 55 154 53Z" fill="#3A1A06"/>
-              </g>
-            </svg>
+            <img class="sc" src="img/game-berkut-stars.jpg" alt="Беркут летит над ночными горами за светящимися звёздами">
+            <div class="gshade"></div>
 
             <div class="hud">
               <span class="hp"><svg class="st" viewBox="-24 -24 48 48"><use href="#star5" fill="#FFD45E" stroke="#FFE7A3" stroke-width="3" stroke-linejoin="round"/></svg><em>Звёзды</em><b>24</b></span>
@@ -425,19 +380,5 @@
   </main>
 </div>
 
-<script>
-(function(){
-  var seed=7; function r(){seed=(seed*9301+49297)%233280;return seed/233280}
-  var g=document.getElementById('bgstars'), h='';
-  for(var i=0;i<140;i++){var x=r()*1000,y=r()*380,s=r();h+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(s<.85?(.6+s*.9):(1.6+s)).toFixed(2)+'" fill="#fff" opacity="'+(.25+r()*.7).toFixed(2)+'"/>';}
-  g.innerHTML=h;
-  var p=document.getElementById('pines'), t='';
-  for(var x=-10;x<1010;x+=18+r()*26){
-    var base=540-28*Math.sin(x/160)-10*Math.cos(x/70)-6, hh=26+r()*34, w=hh*.42;
-    t+='<path d="M'+x.toFixed(1)+' '+(base-hh).toFixed(1)+' L'+(x+w).toFixed(1)+' '+(base+4).toFixed(1)+' L'+(x-w).toFixed(1)+' '+(base+4).toFixed(1)+'Z"/>';
-  }
-  p.innerHTML=t;
-})();
-</script>
 </body>
 </html>

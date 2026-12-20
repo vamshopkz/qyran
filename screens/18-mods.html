@@ -84,7 +84,9 @@
   .btn.sm .ic{color:var(--gold)}
   .stage{position:relative;height:392px}
   .wq{display:none}
-  .stage svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .stage{overflow:hidden;background:#9CC3EC}
+  .stage img.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block}
+  .stage .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(12,24,48,.38),rgba(12,24,48,0) 30%),linear-gradient(0deg,rgba(12,24,48,.22),rgba(12,24,48,0) 22%)}
   .hud{position:absolute;inset:0;padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
   .hud-p{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:12px;background:rgba(16,30,56,.55);border:1px solid rgba(255,255,255,.28);
     color:#fff;font-weight:700;font-size:14px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-shadow:0 1px 0 rgba(0,0,0,.25)}
@@ -324,160 +326,8 @@
             <button class="btn sm"><i class="ic i-play s16"></i>Пробная игра</button>
           </div>
           <div class="stage">
-            <svg class="scene" viewBox="0 0 720 340" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#5E97DD"/><stop offset=".55" stop-color="#A8CCF2"/><stop offset="1" stop-color="#E4F0FB"/>
-                </linearGradient>
-                <radialGradient id="sun" cx=".82" cy=".12" r=".45">
-                  <stop offset="0" stop-color="#FFF8E6" stop-opacity=".95"/><stop offset=".25" stop-color="#FFF3D1" stop-opacity=".45"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/>
-                </radialGradient>
-                <linearGradient id="snowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE9F7"/></linearGradient>
-                <linearGradient id="iceG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9F9FF"/><stop offset=".3" stop-color="#B7E3F6"/><stop offset="1" stop-color="#7CBEE0"/></linearGradient>
-                <radialGradient id="ball" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#EEF5FC"/><stop offset="1" stop-color="#B9CFE6"/></radialGradient>
-                <radialGradient id="coin" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFE9A6"/><stop offset=".55" stop-color="#F4B843"/><stop offset="1" stop-color="#D9822B"/></radialGradient>
-                <radialGradient id="fur" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#B07448"/><stop offset="1" stop-color="#7E4B2C"/></radialGradient>
-                <radialGradient id="head" cx=".42" cy=".35" r=".75"><stop offset="0" stop-color="#B9804F"/><stop offset="1" stop-color="#85502F"/></radialGradient>
-                <linearGradient id="hat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6F82AC"/><stop offset="1" stop-color="#46577D"/></linearGradient>
-                <linearGradient id="flap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF6EC"/><stop offset="1" stop-color="#D9CDB8"/></linearGradient>
-                <g id="pine">
-                  <path d="M0-120 L26-78 H14 L40-40 H22 L52 0 H-52 L-22-40 H-40 L-14-78 H-26 Z" fill="#2F6B5E"/>
-                  <path d="M0-120 L26-78 H14 L40-40 H22 L52 0 H0 Z" fill="#245548"/>
-                  <path d="M0-120 L16-94 L8-92 L2-98 L-6-90 L-16-94 Z M-24-76 L-14-78 L-8-72 L0-80 L10-72 L16-78 L26-76 L20-70 L-20-70 Z M-38-40 L-22-40 L-14-34 L-4-42 L8-34 L22-40 L40-40 L32-34 L-32-34 Z M-50 0 L-30-6 L-18 0 L-4-8 L10 0 L26-6 L50 0 Z" fill="#F4F9FF"/>
-                  <rect x="-6" y="-2" width="12" height="12" fill="#5A3D2A"/>
-                  <ellipse cx="0" cy="10" rx="34" ry="7" fill="#FFFFFF"/><ellipse cx="6" cy="11" rx="22" ry="4" fill="#E1ECF8"/>
-                </g>
-                <g id="pineFar">
-                  <path d="M0-90 L22-52 H12 L34-18 H16 L42 8 H-42 L-16-18 H-34 L-12-52 H-22 Z" fill="#7FA6C2"/>
-                  <path d="M0-90 L13-68 L-13-68 Z M-20-50 L20-50 L14-44 L-14-44 Z M-32-18 L32-18 L26-12 L-26-12 Z" fill="#EEF5FD"/>
-                </g>
-                <g id="flake"><circle r="2.2" fill="#fff"/></g>
-              </defs>
-
-              <!-- небо -->
-              <rect width="720" height="340" fill="url(#sky)"/>
-              <rect width="720" height="340" fill="url(#sun)"/>
-              <!-- дальние горы -->
-              <path d="M0 170 L70 110 L120 140 L190 80 L260 135 L330 95 L410 150 L480 92 L560 140 L630 100 L720 150 V260 H0Z" fill="#CFE1F3"/>
-              <path d="M190 80 L215 98 L200 104 L222 122 L190 108 L170 118 L180 98Z M480 92 L505 110 L490 112 L515 132 L480 118 L462 124 L470 108Z M630 100 L650 116 L638 118 L660 134 L630 122 L612 128 Z M70 110 L88 124 L74 126 L92 140 L66 128 L50 132Z" fill="#FFFFFF" opacity=".9"/>
-              <path d="M190 80 L260 135 L330 95 L410 150 L480 92 L560 140 L630 100 L720 150 V260 H0 V170 L70 110 L120 140Z" fill="#B7CFE8" opacity=".55"/>
-              <!-- дальний лес -->
-              <g opacity=".95">
-                <use href="#pineFar" x="40" y="214"/><use href="#pineFar" x="92" y="222" transform="translate(0 0)"/>
-                <use href="#pineFar" x="150" y="210"/><use href="#pineFar" x="520" y="212"/><use href="#pineFar" x="575" y="220"/><use href="#pineFar" x="690" y="212"/>
-              </g>
-              <!-- холмы -->
-              <path d="M0 236 C 90 206 170 214 250 228 C 340 244 420 214 520 216 C 600 218 660 232 720 226 V340 H0Z" fill="#EAF2FB"/>
-              <path d="M0 262 C 120 240 230 248 330 262 C 430 276 540 250 720 258 V340 H0Z" fill="url(#snowG)"/>
-              <path d="M0 262 C 120 240 230 248 330 262 C 430 276 540 250 720 258" fill="none" stroke="#C7DBF0" stroke-width="3"/>
-              <!-- передние ёлки -->
-              <use href="#pine" transform="translate(64 268) scale(1.15)"/>
-              <use href="#pine" transform="translate(150 274) scale(.8)"/>
-              <use href="#pine" transform="translate(676 276) scale(1.05)"/>
-
-              <!-- ледяные платформы и монеты -->
-              <g>
-                <rect x="430" y="168" width="96" height="22" rx="8" fill="url(#iceG)"/>
-                <rect x="430" y="168" width="96" height="6" rx="3" fill="#FFFFFF" opacity=".85"/>
-                <path d="M444 190 l4 10 4-10 M480 190 l3 8 3-8 M506 190 l4 12 4-12" fill="#BFE6F5"/>
-                <rect x="548" y="118" width="78" height="20" rx="8" fill="url(#iceG)"/>
-                <rect x="548" y="118" width="78" height="6" rx="3" fill="#FFFFFF" opacity=".85"/>
-                <path d="M560 138 l3 9 3-9 M598 138 l4 11 4-11" fill="#BFE6F5"/>
-              </g>
-              <g>
-                <circle cx="456" cy="148" r="10" fill="url(#coin)"/><circle cx="456" cy="148" r="5.5" fill="none" stroke="#FFF3C4" stroke-width="2"/>
-                <circle cx="482" cy="140" r="10" fill="url(#coin)"/><circle cx="482" cy="140" r="5.5" fill="none" stroke="#FFF3C4" stroke-width="2"/>
-                <circle cx="508" cy="148" r="10" fill="url(#coin)"/><circle cx="508" cy="148" r="5.5" fill="none" stroke="#FFF3C4" stroke-width="2"/>
-                <circle cx="587" cy="96" r="10" fill="url(#coin)"/><circle cx="587" cy="96" r="5.5" fill="none" stroke="#FFF3C4" stroke-width="2"/>
-              </g>
-
-              <!-- снеговик-мишень -->
-              <g transform="translate(600 296)">
-                <ellipse cx="0" cy="4" rx="44" ry="8" fill="#9FBCD8" opacity=".55"/>
-                <circle cx="0" cy="-26" r="32" fill="url(#ball)"/>
-                <circle cx="0" cy="-74" r="24" fill="url(#ball)"/>
-                <circle cx="0" cy="-112" r="18" fill="url(#ball)"/>
-                <path d="M-14 -126 h28 l-3 -20 h-22z" fill="#3D5A8A"/><rect x="-18" y="-128" width="36" height="5" rx="2" fill="#2E4670"/>
-                <circle cx="-6" cy="-114" r="2.4" fill="#2B2B33"/><circle cx="6" cy="-114" r="2.4" fill="#2B2B33"/>
-                <path d="M0 -109 l18 4 -18 3z" fill="#F08A3C"/>
-                <circle cx="0" cy="-80" r="2.6" fill="#2B2B33"/><circle cx="0" cy="-68" r="2.6" fill="#2B2B33"/>
-                <path d="M-22 -78 L-48 -96 M-40 -91 l-4 -10 M22 -78 L46 -98 M38 -92 l6 -8" stroke="#6B4A2B" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-                <!-- попадание -->
-                <g transform="translate(-20 -112)">
-                  <circle r="11" fill="#fff"/>
-                  <path d="M-18 -4 l-10 -4 M-16 8 l-11 5 M-4 -16 l-3 -10 M10 -14 l5 -9 M-20 2 h-10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
-                  <circle cx="-24" cy="-14" r="3" fill="#fff"/><circle cx="-28" cy="12" r="2.5" fill="#fff"/><circle cx="6" cy="-24" r="2.5" fill="#fff"/>
-                </g>
-              </g>
-
-              <!-- полёт снежка -->
-              <path d="M352 168 C 420 96 500 92 566 150" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" opacity=".9"/>
-              <circle cx="540" cy="128" r="9" fill="url(#ball)"/>
-              <path d="M528 122 l-14 -4 M528 130 l-12 2" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
-
-              <!-- медведь в ушанке (свой персонаж) -->
-              <g transform="translate(300 300)">
-                <ellipse cx="0" cy="2" rx="56" ry="9" fill="#9FBCD8" opacity=".6"/>
-                <!-- ноги -->
-                <ellipse cx="-24" cy="-8" rx="18" ry="12" fill="#7A4A2D"/>
-                <ellipse cx="24" cy="-8" rx="18" ry="12" fill="#7A4A2D"/>
-                <ellipse cx="-24" cy="-6" rx="9" ry="6" fill="#E1B98C"/>
-                <ellipse cx="24" cy="-6" rx="9" ry="6" fill="#E1B98C"/>
-                <!-- тело -->
-                <ellipse cx="0" cy="-52" rx="44" ry="46" fill="url(#fur)"/>
-                <ellipse cx="0" cy="-44" rx="27" ry="31" fill="#E2B888"/>
-                <!-- левая лапа вниз -->
-                <path d="M-36 -70 Q -58 -54 -52 -32" stroke="#83502F" stroke-width="22" stroke-linecap="round" fill="none"/>
-                <!-- шарф -->
-                <path d="M-40 -92 Q 0 -78 40 -92 L 42 -78 Q 0 -64 -42 -78 Z" fill="#E84D4D"/>
-                <path d="M-30 -86 l6 14 M-10 -80 l4 14 M10 -80 l-2 14 M30 -86 l-6 14" stroke="#F4B843" stroke-width="4" stroke-linecap="round"/>
-                <path d="M22 -78 Q 30 -60 24 -44 L 38 -46 Q 42 -62 36 -80 Z" fill="#D63F45"/>
-                <path d="M26 -50 l10 -1" stroke="#F4B843" stroke-width="3"/>
-                <!-- правая лапа вверх со снежком -->
-                <path d="M32 -80 Q 56 -94 64 -124" stroke="#83502F" stroke-width="22" stroke-linecap="round" fill="none"/>
-                <circle cx="68" cy="-136" r="15" fill="url(#ball)"/>
-                <ellipse cx="64" cy="-124" rx="11" ry="8" fill="#8A5634"/>
-                <!-- голова -->
-                <circle cx="0" cy="-124" r="46" fill="url(#head)"/>
-                <!-- клапаны ушанки -->
-                <path d="M-50 -140 Q -60 -112 -52 -88 Q -44 -78 -34 -86 Q -36 -112 -32 -134 Z" fill="url(#flap)"/>
-                <path d="M50 -140 Q 60 -112 52 -88 Q 44 -78 34 -86 Q 36 -112 32 -134 Z" fill="url(#flap)"/>
-                <path d="M-44 -84 q -4 12 2 20 M44 -84 q 4 12 -2 20" stroke="#C9BBA2" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                <circle cx="-42" cy="-62" r="5" fill="#F4ECDD"/><circle cx="42" cy="-62" r="5" fill="#F4ECDD"/>
-                <!-- шапка -->
-                <path d="M-46 -140 C -46 -192 46 -192 46 -140 Z" fill="url(#hat)"/>
-                <path d="M-20 -178 C -8 -186 12 -186 22 -178" stroke="#8597C0" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
-                <rect x="-52" y="-156" width="104" height="26" rx="13" fill="url(#flap)"/>
-                <path d="M-40 -150 l4 6 M-26 -152 l3 7 M-12 -150 l4 6 M14 -151 l3 7 M28 -150 l4 6 M40 -152 l3 7" stroke="#D6C8AE" stroke-width="2" stroke-linecap="round"/>
-                <g transform="translate(0 -143)">
-                  <circle r="9" fill="url(#coin)"/>
-                  <path d="M-6 -2.2c2 0 3.8 1 6 3.8 2.2-2.8 4-3.8 6-3.8-1.5.8-3.4 2.8-6 6.3-2.6-3.5-4.5-5.5-6-6.3z" fill="#5A3608"/>
-                </g>
-                <!-- лицо -->
-                <ellipse cx="0" cy="-106" rx="23" ry="17" fill="#EED2AC"/>
-                <ellipse cx="0" cy="-114" rx="9" ry="6.5" fill="#2B1A12"/>
-                <ellipse cx="-3" cy="-116" rx="3" ry="1.8" fill="#fff" opacity=".7"/>
-                <path d="M0 -108 v6 M-8 -98 q 8 7 16 0" stroke="#2B1A12" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-                <ellipse cx="-17" cy="-128" rx="5.5" ry="7" fill="#1E130D"/>
-                <ellipse cx="17" cy="-128" rx="5.5" ry="7" fill="#1E130D"/>
-                <circle cx="-15" cy="-131" r="2.2" fill="#fff"/><circle cx="19" cy="-131" r="2.2" fill="#fff"/>
-                <ellipse cx="-30" cy="-108" rx="7" ry="4.5" fill="#FF7E7E" opacity=".55"/>
-                <ellipse cx="30" cy="-108" rx="7" ry="4.5" fill="#FF7E7E" opacity=".55"/>
-              </g>
-
-              <!-- снег -->
-              <g opacity=".95">
-                <use href="#flake" x="40" y="40"/><use href="#flake" x="120" y="70"/><use href="#flake" x="210" y="28"/><use href="#flake" x="260" y="96"/>
-                <use href="#flake" x="330" y="50"/><use href="#flake" x="398" y="24"/><use href="#flake" x="420" y="110"/><use href="#flake" x="470" y="60"/>
-                <use href="#flake" x="640" y="40"/><use href="#flake" x="690" y="88"/><use href="#flake" x="600" y="190"/><use href="#flake" x="170" y="150"/>
-                <use href="#flake" x="80" y="120"/><use href="#flake" x="230" y="190"/><use href="#flake" x="380" y="200"/><use href="#flake" x="700" y="180"/>
-                <use href="#flake" x="20" y="180"/><use href="#flake" x="660" y="140"/><use href="#flake" x="300" y="140"/><use href="#flake" x="510" y="230"/>
-              </g>
-              <g opacity=".6">
-                <circle cx="90" cy="30" r="3.5" fill="#fff"/><circle cx="280" cy="64" r="3" fill="#fff"/><circle cx="450" cy="40" r="3.5" fill="#fff"/>
-                <circle cx="610" cy="70" r="3" fill="#fff"/><circle cx="190" cy="110" r="3.5" fill="#fff"/><circle cx="560" cy="250" r="3" fill="#fff"/>
-              </g>
-            </svg>
+            <img class="scene" src="img/mod-bear.jpg" alt="Медведь в шапке-ушанке кидает снежок в снеговика">
+            <div class="shade"></div>
             <div class="hud">
               <span class="hud-p">
                 <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3.1A4.6 4.6 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#FF5A6E"/></svg>
