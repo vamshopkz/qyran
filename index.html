@@ -1,288 +1,144 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Qyran — макеты интерфейса</title>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#0A0C11">
 <meta name="robots" content="noindex">
-<style>
-:root{--bg:#0A0C11;--s:#151922;--l:rgba(255,255,255,.08);--t:#ECEEF3;--m:#A3ABBA;--d:#6E7689;--g:linear-gradient(135deg,#FAD06A,#F4B843 40%,#E7832C)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(900px 420px at 50% -120px,rgba(244,184,67,.16),transparent 70%),var(--bg);color:var(--t);font:15px/1.5 "Inter",-apple-system,system-ui,sans-serif}
-.wrap{max-width:1240px;margin:0 auto;padding:40px 24px 60px}
-header{display:flex;align-items:center;gap:18px;margin-bottom:10px}
-.mk{width:64px;height:64px;border-radius:20px;background:var(--g);display:grid;place-items:center;box-shadow:0 12px 40px rgba(244,184,67,.4);flex:none}
-.mk svg{width:40px;height:40px}
-h1{font-size:40px;letter-spacing:-.8px;line-height:1.05}
-h1 span{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--m);font-size:16px;margin:4px 0 0}
-.note{display:inline-block;margin:18px 0 30px;padding:8px 14px;border-radius:12px;background:rgba(244,184,67,.1);border:1px solid rgba(244,184,67,.3);color:#F6D58A;font-size:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.card{background:var(--s);border:1px solid var(--l);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
-.pics{display:grid;grid-template-columns:1fr 26%;gap:10px;padding:12px 12px 0;align-items:start}
-.pics img{width:100%;display:block;border-radius:12px;border:1px solid var(--l)}
-.meta{display:flex;align-items:center;gap:14px;padding:14px 16px 16px}
-.num{font:700 13px ui-monospace,monospace;color:#1A1205;background:var(--g);border-radius:9px;padding:4px 8px;flex:none}
-.meta div{flex:1;min-width:0}
-h2{font-size:18px;line-height:1.2}
-.meta p{color:var(--d);font-size:13.5px}
-.open{flex:none;color:#1A1205;background:var(--g);font-weight:700;font-size:14px;padding:10px 14px;border-radius:12px;text-decoration:none}
-footer{color:var(--d);font-size:13px;margin-top:30px;text-align:center}
-@media (max-width:860px){.grid{grid-template-columns:1fr} h1{font-size:30px} .wrap{padding:24px 14px 40px} .mk{width:52px;height:52px;border-radius:16px} .meta{flex-wrap:wrap} .open{width:100%;text-align:center;padding:13px}}
-</style></head><body><div class="wrap">
-<header><div class="mk"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></div><div><h1>Qyran — <span>видит дальше</span></h1><p class="sub">Макеты интерфейса будущего ИИ: компьютер и телефон · 23 экранов</p></div></header>
-<div class="note">Это картинки интерфейса. Сам ИИ ещё не работает: кнопки на экранах пока не нажимаются. Обновлено 20.12.2026.</div>
-<div class="grid">
-  <article class="card" id="00-names">
-    <div class="pics">
-      <a class="pc" href="shots/00-names-pc.png"><img loading="lazy" src="thumbs/00-names-pc.jpg" alt="Название — компьютер"></a>
-      <a class="ph" href="shots/00-names-phone.png"><img loading="lazy" src="thumbs/00-names-phone.jpg" alt="Название — телефон"></a>
+<title>Qyran</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="icons.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div class="splash" id="splash"><span class="logo-mark"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></span></div>
+
+<!-- ============ Вход ============ -->
+<div class="login" id="login" hidden>
+  <section class="promo">
+    <img class="photo" src="img/alatau-sunset.jpg" alt="">
+    <div class="shade"></div>
+    <div class="logo p-logo">
+      <span class="logo-mark"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></span>
+      Qyran
     </div>
-    <div class="meta">
-      <span class="num">01</span>
-      <div><h2>Название</h2><p>Варианты имени и почему Qyran — беркут, который видит дальше всех.</p></div>
-      <a class="open" href="screens/00-names.html">Открыть экран</a>
+  </section>
+  <section class="auth">
+    <div class="lang"><div class="seg" id="loginLang"><a data-ui="ru">RU</a><a data-ui="kk">ҚАЗ</a><a data-ui="en">EN</a></div></div>
+    <div class="form">
+      <div class="fmark"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></div>
+      <h2 data-t="login_title">Войти в Qyran</h2>
+      <div class="socw" id="gWrap">
+        <button class="soc" id="bGoogle" type="button">
+          <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+          <span data-t="login_google">Продолжить с Google</span>
+        </button>
+        <div class="gsi" id="gsi" hidden></div>
+      </div>
+      <button class="soc" id="bApple" type="button">
+        <svg viewBox="0 0 24 24"><path fill="#fff" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.6 1.2-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-4.2zM13.9 5c.7-.8 1.1-1.9 1-3-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.6 2.9-1.4z"/></svg>
+        <span data-t="login_apple">Продолжить с Apple</span>
+      </button>
+      <button class="soc dev" id="bDev" type="button" hidden><i class="ic i-code s18"></i><span data-t="login_dev">Войти локально (проверка)</span></button>
+      <p class="lerr" id="lerr"></p>
     </div>
-  </article>
-  <article class="card" id="01-main">
-    <div class="pics">
-      <a class="pc" href="shots/01-main-pc.png"><img loading="lazy" src="thumbs/01-main-pc.jpg" alt="Главная — компьютер"></a>
-      <a class="ph" href="shots/01-main-phone.png"><img loading="lazy" src="thumbs/01-main-phone.jpg" alt="Главная — телефон"></a>
-    </div>
-    <div class="meta">
-      <span class="num">02</span>
-      <div><h2>Главная</h2><p>Скажите словами — и Qyran сделает: ответ, фильм, трек, игру, сервер, мод.</p></div>
-      <a class="open" href="screens/01-main.html">Открыть экран</a>
-    </div>
-  </article>
-  <article class="card" id="02-chat">
-    <div class="pics">
-      <a class="pc" href="shots/02-chat-pc.png"><img loading="lazy" src="thumbs/02-chat-pc.jpg" alt="Чат с ответом — компьютер"></a>
-      <a class="ph" href="shots/02-chat-phone.png"><img loading="lazy" src="thumbs/02-chat-phone.jpg" alt="Чат с ответом — телефон"></a>
-    </div>
-    <div class="meta">
-      <span class="num">03</span>
-      <div><h2>Чат с ответом</h2><p>Думает перед ответом, проверяет расчёт дважды, таблица и совет.</p></div>
-      <a class="open" href="screens/02-chat.html">Открыть экран</a>
-    </div>
-  </article>
-  <article class="card" id="07-models">
-    <div class="pics">
-      <a class="pc" href="shots/07-models-pc.png"><img loading="lazy" src="thumbs/07-models-pc.jpg" alt="Выбор модели — компьютер"></a>
-      <a class="ph" href="shots/07-models-phone.png"><img loading="lazy" src="thumbs/07-models-phone.jpg" alt="Выбор модели — телефон"></a>
-    </div>
-    <div class="meta">
-      <span class="num">04</span>
-      <div><h2>Выбор модели</h2><p>Быстрый, Умный, Глубокий, Ultra и режим «За гранью ума».</p></div>
-      <a class="open" href="screens/07-models.html">Открыть экран</a>
-    </div>
-  </article>
-  <article class="card" id="15-beyond">
-    <div class="pics">
-      <a class="pc" href="shots/15-beyond-pc.png"><img loading="lazy" src="thumbs/15-beyond-pc.jpg" alt="За гранью ума — компьютер"></a>
-      <a class="ph" href="shots/15-beyond-phone.png"><img loading="lazy" src="thumbs/15-beyond-phone.jpg" alt="За гранью ума — телефон"></a>
-    </div>
-    <div class="meta">
-      <span class="num">05</span>
-      <div><h2>За гранью ума</h2><p>Самый сильный режим: десятки мыслей параллельно и самопроверка.</p></div>
-      <a class="open" href="screens/15-beyond.html">Открыть экран</a>
-    </div>
-  </article>
-  <article class="card" id="16-language">
-    <div class="pics">
-      <a class="pc" href="shots/16-language-pc.png"><img loading="lazy" src="thumbs/16-language-pc.jpg" alt="Языки мира — компьютер"></a>
-      <a class="ph" href="shots/16-language-phone.png"><img loading="lazy" src="thumbs/16-language-phone.jpg" alt="Языки мира — телефон"></a>
-    </div>
-    <div class="meta">
-      <span class="num">06</span>
-      <div><h2>Языки мира</h2><p>Кнопка-планета: все языки и поиск сверху.</p></div>
-      <a class="open" href="screens/16-language.html">Открыть экран</a>
-    </div>
-  </article>
-  <article class="card" id="03-voice">
-    <div class="pics">
-      <a class="pc" href="shots/03-voice-pc.png"><img loading="lazy" src="thumbs/03-voice-pc.jpg" alt="Голос — компьютер"></a>
-      <a class="ph" href="shots/03-voice-phone.png"><img loading="lazy" src="thumbs/03-voice-phone.jpg" alt="Голос — телефон"></a>
-    </div>
-    <div class="meta">
-      <span class="num">07</span>
-      <div><h2>Голос</h2><p>Живой разговор голосом, можно показать камерой.</p></div>
-      <a class="open" href="screens/03-voice.html">Открыть экран</a>
-    </div>
-  </article>
-  <article class="card" id="19-calls">
-    <div class="pics">
-      <a class="pc" href="shots/19-calls-pc.png"><img loading="lazy" src="thumbs/19-calls-pc.jpg" alt="Звонки и сообщения — компьютер"></a>
-      <a class="ph" href="shots/19-calls-phone.png"><img loading="lazy" src="thumbs/19-calls-phone.jpg" alt="Звонки и сообщения — телефон"></a>
-    </div>
-    <div class="meta">
-      <span class="num">08</span>
-      <div><h2>Звонки и сообщения</h2><p>«Позвони Ивану в WhatsApp», «Отправь Гульмире…» — с подтверждением.</p></div>
-      <a class="open" href="screens/19-calls.html">Открыть экран</a>
-    </div>
-  </article>
-  <article class="card" id="04-images">
-    <div class="pics">
-      <a class="pc" href="shots/04-images-pc.png"><img loading="lazy" src="thumbs/04-images-pc.jpg" alt="Картинки — компьютер"></a>
-      <a class="ph" href="shots/04-images-phone.png"><img loading="lazy" src="thumbs/04-images-phone.jpg" alt="Картинки — телефон"></a>
-    </div>
-    <div class="meta">
-      <span class="num">09</span>
-      <div><h2>Картинки</h2><p>Реалистичные картинки по описанию.</p></div>
-      <a class="open" href="screens/04-images.html">Открыть экран</a>
-    </div>
-  </article>
-  <article class="card" id="14-video">
-    <div class="pics">
-      <a class="pc" href="shots/14-video-pc.png"><img loading="lazy" src="thumbs/14-video-pc.jpg" alt="Видео любой длины — компьютер"></a>
-      <a class="ph" href="shots/14-video-phone.png"><img loading="lazy" src="thumbs/14-video-phone.jpg" alt="Видео любой длины — телефон"></a>
-    </div>
-    <div class="meta">
-      <span class="num">10</span>
-      <div><h2>Видео любой длины</h2><p>От 15 секунд до нескольких часов, кино 4K, голос диктора.</p></div>
-      <a class="open" href="screens/14-video.html">Открыть экран</a>
-    </div>
-  </article>
-  <article class="card" id="12-music">
-    <div class="pics">
-      <a class="pc" href="shots/12-music-pc.png"><img loading="lazy" src="thumbs/12-music-pc.jpg" alt="Музыка — компьютер"></a>
-      <a class="ph" href="shots/12-music-phone.png"><img loading="lazy" src="thumbs/12-music-phone.jpg" alt="Музыка — телефон"></a>
-    </div>
-    <div class="meta">
-      <span class="num">11</span>
-      <div><h2>Музыка</h2><p>Треки с вокалом на казахском, русском, английском.</p></div>
-      <a class="open" href="screens/12-music.html">Открыть экран</a>
-    </div>
-  </article>
-  <article class="card" id="13-games">
-    <div class="pics">
-      <a class="pc" href="shots/13-games-pc.png"><img loading="lazy" src="thumbs/13-games-pc.jpg" alt="Игры — компьютер"></a>
-      <a class="ph" href="shots/13-games-phone.png"><img loading="lazy" src="thumbs/13-games-phone.jpg" alt="Игры — телефон"></a>
-    </div>
-    <div class="meta">
-      <span class="num">12</span>
-      <div><h2>Игры</h2><p>Делает игру по описанию и выкладывает на GitHub одной кнопкой.</p></div>
-      <a class="open" href="screens/13-games.html">Открыть экран</a>
-    </div>
-  </article>
-  <article class="card" id="17-minecraft">
-    <div class="pics">
-      <a class="pc" href="shots/17-minecraft-pc.png"><img loading="lazy" src="thumbs/17-minecraft-pc.jpg" alt="Сервер Minecraft — компьютер"></a>
-      <a class="ph" href="shots/17-minecraft-phone.png"><img loading="lazy" src="thumbs/17-minecraft-phone.jpg" alt="Сервер Minecraft — телефон"></a>
-    </div>
-    <div class="meta">
-      <span class="num">13</span>
-      <div><h2>Сервер Minecraft</h2><p>Сам поднимает сервер: плагины, вход с телефона, игроки онлайн.</p></div>
-      <a class="open" href="screens/17-minecraft.html">Открыть экран</a>
-    </div>
-  </article>
-  <article class="card" id="20-mc-bot">
-    <div class="pics">
-      <a class="pc" href="shots/20-mc-bot-pc.png"><img loading="lazy" src="thumbs/20-mc-bot-pc.jpg" alt="Бот в Minecraft — компьютер"></a>
-      <a class="ph" href="shots/20-mc-bot-phone.png"><img loading="lazy" src="thumbs/20-mc-bot-phone.jpg" alt="Бот в Minecraft — телефон"></a>
-    </div>
-    <div class="meta">
-      <span class="num">14</span>
-      <div><h2>Бот в Minecraft</h2><p>Заходит в игру и строит, а вы смотрите вживую.</p></div>
-      <a class="open" href="screens/20-mc-bot.html">Открыть экран</a>
-    </div>
-  </article>
-  <article class="card" id="18-mods">
-    <div class="pics">
-      <a class="pc" href="shots/18-mods-pc.png"><img loading="lazy" src="thumbs/18-mods-pc.jpg" alt="Моды для игр — компьютер"></a>
-      <a class="ph" href="shots/18-mods-phone.png"><img loading="lazy" src="thumbs/18-mods-phone.jpg" alt="Моды для игр — телефон"></a>
-    </div>
-    <div class="meta">
-      <span class="num">15</span>
-      <div><h2>Моды для игр</h2><p>Мод по описанию, например для Super Bear Adventure.</p></div>
-      <a class="open" href="screens/18-mods.html">Открыть экран</a>
-    </div>
-  </article>
-  <article class="card" id="05-documents">
-    <div class="pics">
-      <a class="pc" href="shots/05-documents-pc.png"><img loading="lazy" src="thumbs/05-documents-pc.jpg" alt="Документы — компьютер"></a>
-      <a class="ph" href="shots/05-documents-phone.png"><img loading="lazy" src="thumbs/05-documents-phone.jpg" alt="Документы — телефон"></a>
-    </div>
-    <div class="meta">
-      <span class="num">16</span>
-      <div><h2>Документы</h2><p>Находит риски в договоре и предлагает правки.</p></div>
-      <a class="open" href="screens/05-documents.html">Открыть экран</a>
-    </div>
-  </article>
-  <article class="card" id="06-research">
-    <div class="pics">
-      <a class="pc" href="shots/06-research-pc.png"><img loading="lazy" src="thumbs/06-research-pc.jpg" alt="Исследование — компьютер"></a>
-      <a class="ph" href="shots/06-research-phone.png"><img loading="lazy" src="thumbs/06-research-phone.jpg" alt="Исследование — телефон"></a>
-    </div>
-    <div class="meta">
-      <span class="num">17</span>
-      <div><h2>Исследование</h2><p>Читает сотни источников и пишет отчёт.</p></div>
-      <a class="open" href="screens/06-research.html">Открыть экран</a>
-    </div>
-  </article>
-  <article class="card" id="08-agents">
-    <div class="pics">
-      <a class="pc" href="shots/08-agents-pc.png"><img loading="lazy" src="thumbs/08-agents-pc.jpg" alt="Агенты — компьютер"></a>
-      <a class="ph" href="shots/08-agents-phone.png"><img loading="lazy" src="thumbs/08-agents-phone.jpg" alt="Агенты — телефон"></a>
-    </div>
-    <div class="meta">
-      <span class="num">18</span>
-      <div><h2>Агенты</h2><p>Готовые помощники: бухгалтер, закупщик, юрист, SMM.</p></div>
-      <a class="open" href="screens/08-agents.html">Открыть экран</a>
-    </div>
-  </article>
-  <article class="card" id="22-games-3d">
-    <div class="pics">
-      <a class="pc" href="shots/22-games-3d-pc.png"><img loading="lazy" src="thumbs/22-games-3d-pc.jpg" alt="Реалистичные 3D-игры — компьютер"></a>
-      <a class="ph" href="shots/22-games-3d-phone.png"><img loading="lazy" src="thumbs/22-games-3d-phone.jpg" alt="Реалистичные 3D-игры — телефон"></a>
-    </div>
-    <div class="meta">
-      <span class="num">19</span>
-      <div><h2>Реалистичные 3D-игры</h2><p>Гонки ночью по Алматы: свет, дождь, отражения, игра с друзьями.</p></div>
-      <a class="open" href="screens/22-games-3d.html">Открыть экран</a>
-    </div>
-  </article>
-  <article class="card" id="21-app-agent">
-    <div class="pics">
-      <a class="pc" href="shots/21-app-agent-pc.png"><img loading="lazy" src="thumbs/21-app-agent-pc.jpg" alt="Агент в приложениях — компьютер"></a>
-      <a class="ph" href="shots/21-app-agent-phone.png"><img loading="lazy" src="thumbs/21-app-agent-phone.jpg" alt="Агент в приложениях — телефон"></a>
-    </div>
-    <div class="meta">
-      <span class="num">20</span>
-      <div><h2>Агент в приложениях</h2><p>Сам ищет в Pinduoduo, Kaspi, OLX — говорит план и время.</p></div>
-      <a class="open" href="screens/21-app-agent.html">Открыть экран</a>
-    </div>
-  </article>
-  <article class="card" id="09-pricing">
-    <div class="pics">
-      <a class="pc" href="shots/09-pricing-pc.png"><img loading="lazy" src="thumbs/09-pricing-pc.jpg" alt="Тарифы — компьютер"></a>
-      <a class="ph" href="shots/09-pricing-phone.png"><img loading="lazy" src="thumbs/09-pricing-phone.jpg" alt="Тарифы — телефон"></a>
-    </div>
-    <div class="meta">
-      <span class="num">21</span>
-      <div><h2>Тарифы</h2><p>Бесплатно, Pro, Ultra, Бизнес — в тенге.</p></div>
-      <a class="open" href="screens/09-pricing.html">Открыть экран</a>
-    </div>
-  </article>
-  <article class="card" id="10-settings">
-    <div class="pics">
-      <a class="pc" href="shots/10-settings-pc.png"><img loading="lazy" src="thumbs/10-settings-pc.jpg" alt="Настройки — компьютер"></a>
-      <a class="ph" href="shots/10-settings-phone.png"><img loading="lazy" src="thumbs/10-settings-phone.jpg" alt="Настройки — телефон"></a>
-    </div>
-    <div class="meta">
-      <span class="num">22</span>
-      <div><h2>Настройки</h2><p>Память: что Qyran помнит о вас.</p></div>
-      <a class="open" href="screens/10-settings.html">Открыть экран</a>
-    </div>
-  </article>
-  <article class="card" id="11-login">
-    <div class="pics">
-      <a class="pc" href="shots/11-login-pc.png"><img loading="lazy" src="thumbs/11-login-pc.jpg" alt="Вход — компьютер"></a>
-      <a class="ph" href="shots/11-login-phone.png"><img loading="lazy" src="thumbs/11-login-phone.jpg" alt="Вход — телефон"></a>
-    </div>
-    <div class="meta">
-      <span class="num">23</span>
-      <div><h2>Вход</h2><p>Google, Apple или номер телефона.</p></div>
-      <a class="open" href="screens/11-login.html">Открыть экран</a>
-    </div>
-  </article>
+  </section>
 </div>
-<footer>Qyran (Қыран — беркут) · макеты для обсуждения</footer>
-</div></body></html>
+
+<!-- ============ Приложение ============ -->
+<div class="app" id="app" hidden>
+  <aside class="sb" id="sb">
+    <div class="sb-top">
+      <div class="logo">
+        <span class="logo-mark"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></span>
+        Qyran
+      </div>
+      <button class="ibtn collapse" id="bCollapse" data-tt="collapse"><i class="ic i-left s18"></i></button>
+    </div>
+    <a class="sb-new" id="bNew" href="#/"><i class="ic i-plus s18"></i><span data-t="new_chat">Новый чат</span><span class="kbd" id="kNew">⌘K</span></a>
+    <label class="sb-search"><i class="ic i-search s18"></i><input id="qChats" type="search" autocomplete="off" data-ph="search_chats" placeholder="Поиск по чатам"></label>
+    <nav class="nav" id="nav"></nav>
+    <div class="hist" id="hist"></div>
+    <div class="sb-user" id="bUser">
+      <span class="ava" id="uAva">A</span>
+      <div class="meta"><b id="uName"></b><span id="uPlan"></span></div>
+      <i class="ic i-gear s18"></i>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main" id="main">
+    <div class="top">
+      <button class="ibtn open-sb" id="bOpenSb"><i class="ic i-panel"></i></button>
+      <button class="model" id="bModel"></button>
+      <span class="sp"></span>
+      <div class="ttl" id="ttl"></div>
+      <button class="ibtn b globe" id="bGlobe" data-tt="language"><i class="ic i-globe"></i></button>
+      <button class="btn" id="bPlans"><i class="ic i-star s16 gold"></i><span data-t="plans">Тарифы</span></button>
+      <button class="ibtn" id="bDots" hidden><i class="ic i-dots"></i></button>
+    </div>
+    <div class="mtop">
+      <button class="ibtn" id="bMenu"><i class="ic i-menu"></i></button>
+      <div class="ttl-m" id="ttlM"></div>
+      <button class="ibtn globe-m" id="bGlobeM"><i class="ic i-globe"></i></button>
+      <button class="ibtn" id="bNewM"><i class="ic i-pen"></i></button>
+    </div>
+
+    <div class="mbody" id="bodyEl">
+      <section class="chatcol">
+        <div class="scroll" id="scroll">
+          <div class="wrap">
+            <div id="hero"></div>
+            <div class="thread" id="thread"></div>
+          </div>
+        </div>
+        <div class="dock" id="dock">
+          <div class="wrap" id="dockWrap">
+            <div class="composer" id="composer">
+              <div class="attach" id="attach"></div>
+              <div class="listen" id="listen" hidden><span class="wv"><i></i><i></i><i></i><i></i></span><span data-t="listening">Слушаю…</span></div>
+              <textarea id="input" rows="1" data-ph="ask"></textarea>
+              <div class="row">
+                <button class="tool" id="bFile" data-tt="attach"><i class="ic i-plus s18"></i></button>
+                <button class="tool" id="bSec" hidden></button>
+                <button class="tool" id="bDeep"><i class="ic i-brain s16"></i><span class="tl" data-t="deep">Думать глубже</span></button>
+                <button class="tool" id="bSearch" hidden><i class="ic i-globe s16"></i><span class="tl" data-t="search">Поиск</span></button>
+                <span class="sp"></span>
+                <button class="ibtn" id="bMic" data-tt="dictate"><i class="ic i-mic"></i></button>
+                <button class="voice" id="bSend"><i class="ic i-wave s18"></i></button>
+              </div>
+            </div>
+            <div class="note" data-t="note">Qyran может ошибаться. Важные данные проверяйте.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ws" id="ws">
+        <div class="wbar">
+          <button class="ibtn ws-x" id="bWsClose"><i class="ic i-left"></i></button>
+          <div class="seg" id="wsTabs"><a data-tab="play" class="on"><i class="ic i-play s16"></i><span data-t="ws_game">Игра</span></a><a data-tab="code"><i class="ic i-code s16"></i><span data-t="ws_code">Код</span><small id="wsLines"></small></a></div>
+          <span class="sp"></span>
+          <button class="ibtn" id="bReload" data-tt="restart"><i class="ic i-refresh s18"></i></button>
+          <button class="ibtn hide-ph" id="bDl" data-tt="download"><i class="ic i-download s18"></i></button>
+          <button class="btn" id="bFull"><i class="ic i-full s16"></i><span class="hide-ph" data-t="fullscreen">Играть на весь экран</span></button>
+        </div>
+        <div class="frame" id="frame">
+          <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><i class="ic i-lock s16"></i><b id="wsTitle">game.html</b></span><button class="btn hide-m" id="bDl2" style="height:28px;padding:0 10px;font-size:12.5px"><i class="ic i-download s16"></i><span data-t="download_html">Скачать .html</span></button></div>
+          <iframe id="gameFrame" title="game" sandbox="allow-scripts allow-pointer-lock" allow="fullscreen; autoplay; gamepad" referrerpolicy="no-referrer"></iframe>
+          <pre class="codev" id="codeView" hidden></pre>
+          <button class="thx" id="bThx"><i class="ic i-x s18"></i></button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<input type="file" id="fileIn" multiple hidden>
+<div id="layer"></div>
+<script src="demo.js"></script>
+<script src="langs.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
