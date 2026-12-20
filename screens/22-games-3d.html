@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qyran — реалистичные 3D-игры</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* свои иконки (как в 13-games) */
+  .i-full{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'/%3E%3C/svg%3E")}
+  .i-android{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M7.2 4.2 5.9 2.3a.4.4 0 0 1 .7-.4l1.4 2a8 8 0 0 1 8 0l1.4-2a.4.4 0 0 1 .7.4l-1.3 1.9A6.9 6.9 0 0 1 19.6 9H4.4a6.9 6.9 0 0 1 2.8-4.8zM9 6.4a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8zm6 0a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8zM4.4 10h15.2v7.6a1.6 1.6 0 0 1-1.6 1.6h-1v2.4a1.4 1.4 0 0 1-2.8 0v-2.4h-4.4v2.4a1.4 1.4 0 0 1-2.8 0v-2.4H6a1.6 1.6 0 0 1-1.6-1.6z'/%3E%3C/svg%3E")}
+  .i-pc{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='12' rx='2'/%3E%3Cpath d='M8 20h8M12 16v4'/%3E%3C/svg%3E")}
+  .i-store{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8h14l-1.2 12H6.2z'/%3E%3Cpath d='M9 8V6.5a3 3 0 0 1 6 0V8'/%3E%3C/svg%3E")}
+  .i-cube{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.5 20.5 7v10L12 21.5 3.5 17V7z'/%3E%3Cpath d='M3.5 7 12 11.5 20.5 7M12 11.5v10'/%3E%3C/svg%3E")}
+  .i-car{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11'/%3E%3Crect x='3' y='11' width='18' height='6' rx='2'/%3E%3Cpath d='M6 17v2M18 17v2M7 14h.01M17 14h.01'/%3E%3C/svg%3E")}
+  .i-map{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z'/%3E%3Cpath d='M9 4v14M15 6v14'/%3E%3C/svg%3E")}
+  .i-sun{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 19c-2.5 0-4-1.7-4-3.8 0-2 1.5-3.6 3.5-3.8C7 8.9 9.2 7 12 7c3 0 5.3 2.1 5.6 5 1.9.2 3.4 1.7 3.4 3.6 0 2-1.6 3.4-3.6 3.4z'/%3E%3Cpath d='M9 21.5l1-2M13 21.5l1-2'/%3E%3C/svg%3E")}
+
+  .gm{background:var(--bg)}
+  .gm::before{display:none}
+  .gm .top{padding:12px 20px 12px 24px;border-bottom:1px solid var(--line)}
+  .ttl{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;white-space:nowrap}
+  .ttl .tic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold)}
+  .ttl .slash{color:var(--dim);font-weight:400}
+  .ttl .proj{font-weight:600}
+  .tag3d{font:700 11.5px var(--font);letter-spacing:.3px;color:var(--gold);background:var(--gold-soft);border:1px solid rgba(244,184,67,.3);padding:2px 9px;border-radius:99px;display:inline-flex;align-items:center;gap:6px}
+  .saved{font-size:12.5px;color:var(--dim);display:inline-flex;align-items:center;gap:6px;margin-right:4px}
+  .btn-gh{height:40px;padding:0 18px;font-size:14.5px;border-radius:12px}
+  .btn-gh .ic{color:#1A1205}
+  .btn .ic{color:var(--muted)}
+  .btn.btn-gold .ic{color:#1A1205}
+
+  .gm-body{flex:1;min-height:0;display:grid;grid-template-columns:348px minmax(0,1fr)}
+
+  /* ---------- чат ---------- */
+  .chat{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:linear-gradient(180deg,#0D1016,#0B0E13)}
+  .chat .scroll{padding:16px 18px 0}
+  .chat .thread{padding:0 0 10px;gap:14px}
+  .chat .u{max-width:100%;font-size:14px;line-height:1.48;padding:11px 14px}
+  .chat .a{gap:10px}
+  .chat .a .am{width:26px;height:26px;border-radius:8px}
+  .chat .a .am svg{width:16px;height:16px}
+  .chat .body{font-size:14px;line-height:1.5}
+  .chat .think{margin-bottom:10px;font-size:13px;padding:5px 11px 5px 9px}
+  .think em{font-style:normal;color:var(--dim)}
+  .how{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 12px 6px;margin-bottom:10px}
+  .how-h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);padding:8px 0 6px}
+  .how-h .ic{color:var(--gold)}
+  .how-h span{margin-left:auto;font:600 11px var(--mono);letter-spacing:0;text-transform:none;color:var(--green)}
+  .hw{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13.2px;line-height:1.38;color:var(--muted)}
+  .hw .ck{width:20px;height:20px;border-radius:50%;flex:none;display:grid;place-items:center;background:rgba(85,217,140,.14);color:var(--green);margin-top:0}
+  .hw .ck .ic{width:13px;height:13px}
+  .hw b{color:var(--text);font-weight:600}
+  .chat .lead{margin:0 0 4px}
+  .chat .follow{margin-top:8px;gap:6px}
+  .chat .follow a{font-size:13px;padding:7px 11px}
+  .chat .dockc{padding:8px 14px 14px}
+  .chat .composer{padding:11px 12px 8px 14px;border-radius:18px;box-shadow:none}
+  .chat .composer .ph{font-size:14px;padding-bottom:8px;min-height:0}
+  .chat .send{width:36px;height:36px}
+  .chat .tool{white-space:nowrap}
+
+  /* ---------- рабочая область ---------- */
+  .ws{display:flex;flex-direction:column;min-height:0;padding:12px 20px 14px;gap:10px;position:relative;
+    background:radial-gradient(700px 360px at 60% 0%,rgba(122,176,255,.06),transparent 70%)}
+  .wbar{display:flex;align-items:center;gap:8px}
+  .wbar .sp{flex:1}
+  .seg a{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+  .wbar .seg a .ic{color:var(--dim)}
+  .wbar .seg a.on .ic{color:var(--gold)}
+  .wbar .seg a small{font:600 11px var(--mono);color:var(--dim);background:var(--surface2);padding:0 6px;border-radius:99px}
+  .qlab{font-size:12.5px;color:var(--dim);margin-right:2px}
+  .seg.q a{padding:6px 11px;font-size:13.5px;gap:6px}
+  .seg.q a.on{background:var(--gold-soft);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(244,184,67,.35)}
+  .seg.q a.on .ic{color:var(--gold)}
+
+  /* окно игры */
+  .game{position:relative;flex:none;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line2);
+    background:#05060a url("img/22-race.jpg") center/cover no-repeat;
+    box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 0 6px rgba(255,255,255,.02)}
+  .game::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+  .hpan{background:linear-gradient(180deg,rgba(10,12,22,.62),rgba(10,12,22,.42));border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:12px;color:#fff}
+  .h-pos{position:absolute;left:14px;top:12px;padding:6px 12px 7px 10px;display:flex;align-items:center;gap:10px}
+  .h-pos .p{display:flex;align-items:baseline;font-style:italic;font-weight:900;line-height:1;letter-spacing:-.5px}
+  .h-pos .p b{font-size:34px;background:linear-gradient(#FFE9A8,#F4B843 70%,#E7832C);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:2px}
+  .h-pos .p span{font-size:17px;color:rgba(255,255,255,.75)}
+  .h-pos .pl{font-size:10px;font-weight:800;letter-spacing:1.2px;color:rgba(255,255,255,.55);line-height:1.35;text-transform:uppercase}
+  .h-pos .pl i{font-style:normal;display:block;color:#fff;font-size:12.5px;letter-spacing:.2px;text-transform:none;font-weight:700}
+  .h-time{position:absolute;left:50%;top:12px;transform:translateX(-50%);padding:5px 14px 6px;text-align:center;line-height:1.15}
+  .h-time small{display:block;font-size:9.5px;font-weight:800;letter-spacing:1.3px;color:rgba(255,255,255,.55)}
+  .h-time b{display:block;font:800 20px var(--mono);letter-spacing:.5px;font-variant-numeric:tabular-nums}
+  .h-time em{display:block;font-style:normal;font-size:10.5px;color:var(--green);font-weight:700}
+  .h-chase{position:absolute;right:58px;top:12px;height:40px;padding:0 12px 0 10px;display:flex;align-items:center;gap:9px;line-height:1.15}
+  .siren{display:flex;gap:3px}
+  .siren i{width:9px;height:9px;border-radius:50%;background:#FF3B4E;box-shadow:0 0 10px 3px rgba(255,59,78,.7)}
+  .siren i+i{background:#3B7BFF;box-shadow:0 0 10px 3px rgba(59,123,255,.8)}
+  .h-chase b{display:block;font-size:12.5px;font-weight:800}
+  .h-chase small{display:block;font-size:10.5px;color:rgba(255,255,255,.62)}
+  .h-pause{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+  .h-map{position:absolute;left:14px;bottom:12px;width:132px;height:112px;padding:0;overflow:hidden}
+  .h-map svg{display:block;width:100%;height:100%}
+  .h-speed{position:absolute;right:14px;bottom:12px;width:150px;height:112px;padding:0}
+  .h-speed svg{position:absolute;inset:0;width:100%;height:100%}
+  .h-speed .v{position:absolute;left:0;right:0;top:34px;text-align:center;line-height:1}
+  .h-speed .v b{font-size:36px;font-weight:900;font-style:italic;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+  .h-speed .v span{display:block;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.6);letter-spacing:.5px;margin-top:2px}
+  .h-speed .gear{position:absolute;left:50%;transform:translateX(-50%);bottom:9px;font:800 12px var(--mono);color:#1A1205;background:var(--grad);border-radius:6px;padding:1px 7px}
+  .nitro{position:absolute;right:172px;bottom:12px;height:36px;padding:0 10px;display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:1px;color:rgba(255,255,255,.7)}
+  .nitro .bar{width:70px;height:6px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+  .nitro .bar i{display:block;width:72%;height:100%;background:linear-gradient(90deg,#3B7BFF,#7AE0FF);box-shadow:0 0 8px #3BA0FF}
+  .dmg{position:absolute;right:172px;bottom:56px;height:46px;width:70px;display:flex;align-items:center;justify-content:center;gap:6px}
+  .dmg svg{width:20px;height:36px}
+  .dmg span{font-size:9.5px;font-weight:800;letter-spacing:.6px;color:rgba(255,255,255,.62);line-height:1.2}
+  .dmg span b{display:block;color:#FFB15C;font-size:12px;letter-spacing:0}
+  .ftag{position:absolute;transform:translate(-50%,-100%);display:flex;align-items:center;gap:5px;height:22px;padding:0 8px 0 3px;border-radius:99px;font-size:11px;font-weight:700;color:#fff;white-space:nowrap;
+    background:rgba(10,12,22,.6);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+  .ftag::after{content:"";position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);border:5px solid transparent;border-top-color:rgba(255,255,255,.35);border-bottom:0}
+  .ftag .n{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:9.5px;font-weight:900;color:#1A1205;background:#DDE3F0}
+  .ftag .on{width:6px;height:6px;border-radius:50%;background:var(--green)}
+  .g-full{position:absolute;right:12px;top:60px;width:40px;height:40px;border-radius:12px;display:none;place-items:center}
+
+  /* карточки под игрой */
+  .row2{flex:none;display:grid;grid-template-columns:minmax(0,1fr) 244px;gap:10px}
+  .card2{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+  .c-h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650;margin-bottom:8px;white-space:nowrap}
+  .c-h .ic{color:var(--gold)}
+  .c-h small{font-size:12px;font-weight:500;color:var(--dim);margin-left:auto}
+  .int{display:grid;grid-template-columns:minmax(0,1fr) 206px;gap:12px;align-items:stretch}
+  .score{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .score .big{font-size:32px;font-weight:800;letter-spacing:-1px;line-height:1}
+  .score .big em{font-style:normal;font-size:15px;color:var(--dim);font-weight:600;letter-spacing:0;margin-left:3px}
+  .score .sl{flex:1;min-width:0}
+  .score .sl span{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);margin-bottom:5px}
+  .score .sl span b{color:var(--gold);font-weight:700}
+  .meter{height:8px;border-radius:99px;background:var(--surface3);overflow:hidden;position:relative}
+  .meter i{position:absolute;left:0;top:0;bottom:0;width:91%;border-radius:99px;background:var(--grad);box-shadow:0 0 12px rgba(244,184,67,.5)}
+  .facts{display:grid;gap:7px;margin-top:2px}
+  .fact{display:flex;align-items:center;gap:8px;font-size:12.8px;color:var(--muted);line-height:1.3}
+  .fact .fi{width:22px;height:22px;border-radius:7px;flex:none;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+  .fact .fi .ic{width:13px;height:13px}
+  .fact b{color:var(--text);font-weight:600}
+  .chart{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:8px 10px 6px;display:flex;flex-direction:column}
+  .chart .ct{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:2px;white-space:nowrap}
+  .chart .ct{flex-wrap:wrap;row-gap:1px}
+  .chart .lg{display:flex;gap:10px;font-size:10.5px;color:var(--dim);font-weight:500;width:100%}
+  .chart .lg i{display:inline-block;width:10px;height:2px;border-radius:2px;vertical-align:middle;margin-right:4px}
+  .chart svg{flex:1;width:100%;min-height:0}
+  .chart .xax{display:flex;justify-content:space-between;font-size:10px;color:var(--dim);margin-top:2px}
+  .eng .opt{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:10px;margin:0 -4px}
+  .eng .opt+.opt{margin-top:1px}
+  .eng .opt .rd{width:16px;height:16px;border-radius:50%;border:2px solid var(--line2);flex:none}
+  .eng .opt.on{background:var(--gold-soft);box-shadow:inset 0 0 0 1px rgba(244,184,67,.3)}
+  .eng .opt.on .rd{border-color:var(--gold);box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 8px var(--gold)}
+  .eng .opt b{display:block;font-size:13.2px;font-weight:600;line-height:1.25}
+  .eng .opt span{display:block;font-size:11.5px;color:var(--dim);line-height:1.25}
+  .eng .opt.on span{color:#C9A869}
+
+  .acts2{flex:none;display:flex;align-items:center;gap:8px}
+  .btn-play{height:44px;padding:0 22px;border-radius:12px;background:#ECEEF3;color:#0A0C11;border:0;font-size:15px;font-weight:700;box-shadow:0 6px 22px rgba(236,238,243,.12)}
+  .btn-play .ic{color:#0A0C11}
+  .acts2 .btn{height:44px;border-radius:12px;padding:0 14px;font-size:14px}
+  .honest{margin-left:auto;max-width:330px;font-size:11.5px;line-height:1.4;color:var(--dim);display:flex;gap:8px;align-items:flex-start}
+  .honest .ic{color:var(--dim);margin-top:1px}
+
+  .only-ph{display:none !important}
+
+  /* ---------- телефон ---------- */
+  @media (max-width:760px){
+    .only-ph{display:revert !important}
+    .mtop{padding:8px 10px 6px}
+    .mtop .mt-t{flex:1;text-align:center;font-weight:650;font-size:16px;line-height:1.2}
+    .mtop .mt-t span{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--gold);font-weight:600}
+    .gm-body{display:block;overflow:hidden}
+    .chat{display:none}
+    .ws{padding:2px 12px 0;gap:10px;background:none}
+    .wbar,.row2,.acts2,.h-chase small,.nitro,.dmg,.h-time small,.h-time em,.ftag{display:none}
+    .game{aspect-ratio:3/2;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+    .hpan{border-radius:9px}
+    .h-pos{left:8px;top:8px;padding:3px 8px 4px 7px;gap:6px}
+    .h-pos .p b{font-size:22px}
+    .h-pos .p span{font-size:12px}
+    .h-pos .pl{display:none}
+    .h-time{top:8px;padding:3px 9px}
+    .h-time b{font-size:13px}
+    .h-chase{right:44px;top:8px;height:30px;padding:0 9px 0 8px;gap:6px}
+    .h-chase b{font-size:11px}
+    .siren i{width:7px;height:7px}
+    .h-pause{right:8px;top:8px;width:30px;height:30px;border-radius:9px}
+    .h-pause .ic{width:14px;height:14px}
+    .h-map{left:8px;bottom:8px;width:72px;height:60px;border-radius:9px}
+    .h-map .lbl{display:none}
+    .h-speed{right:8px;bottom:8px;width:84px;height:62px;border-radius:9px}
+    .h-speed svg{top:4px;bottom:-4px;height:auto}
+    .h-speed .v{top:19px}
+    .h-speed .v b{font-size:21px}
+    .h-speed .v span{font-size:8.5px;margin-top:1px}
+    .h-speed .gear{display:none}
+    .g-full{display:grid;right:8px;top:auto;bottom:78px;width:30px;height:30px;border-radius:9px}
+
+    .m-req{display:flex !important;align-items:center;gap:8px;font-size:13px;color:var(--muted);padding:0 2px;margin-top:-2px;white-space:nowrap;overflow:hidden}
+    .m-req .ic{color:var(--gold);flex:none}
+    .m-req span{overflow:hidden;text-overflow:ellipsis}
+    .m-int{display:block !important;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+    .m-int .top1{display:flex;align-items:center;gap:12px}
+    .m-int .big{font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1}
+    .m-int .big em{font-style:normal;font-size:14px;color:var(--dim);font-weight:600;letter-spacing:0;margin-left:2px}
+    .m-int .sl{flex:1;min-width:0}
+    .m-int .sl span{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600}
+    .m-int .sl span small{color:var(--dim);font-weight:500;font-size:11.5px}
+    .m-int .sub{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.35}
+    .m-int .sub svg{width:84px;height:30px;flex:none}
+    .m-int .sub b{color:var(--text);font-weight:600}
+    .m-how{display:grid !important;grid-template-columns:1fr 1fr;gap:6px}
+    .m-how div{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:12.3px;line-height:1.25;color:var(--text);font-weight:500}
+    .m-how .ck{width:20px;height:20px;border-radius:50%;flex:none;display:grid;place-items:center;background:rgba(85,217,140,.14);color:var(--green)}
+    .m-how .ck .ic{width:12px;height:12px}
+    .m-q{display:flex !important;align-items:center;gap:8px}
+    .m-q .seg{flex:1;display:flex;padding:3px}
+    .m-q .seg a{flex:1;justify-content:center;padding:6px 4px;font-size:12.5px}
+    .m-q .seg a.on{background:var(--gold-soft);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(244,184,67,.35)}
+    .m-note{display:block !important;font-size:11.5px;color:var(--dim);text-align:center;line-height:1.35;padding:0 8px}
+    .mdock{display:block !important;position:fixed;left:0;right:0;bottom:0;z-index:5;padding:22px 12px 12px;background:linear-gradient(transparent,var(--bg) 24%)}
+    .mdock .bb{display:flex;gap:8px}
+    .mdock .btn{height:54px;font-size:16px;border-radius:16px;gap:9px}
+    .mdock .btn-play{flex:none;width:122px;padding:0}
+    .mdock .btn-gold{flex:1}
+    .mdock .btn-gold .ic{color:#1A1205}
+    .mdock .mrow{display:flex;align-items:center;gap:8px;margin-top:8px;height:50px;padding:0 6px 0 16px;border-radius:99px;background:var(--surface);border:1px solid var(--line2);color:var(--dim);font-size:15px}
+    .mdock .mrow .sp{flex:1}
+    .mdock .mrow .ibtn{width:38px;height:38px}
+  }
+  .m-req,.m-int,.m-how,.m-q,.m-note,.mdock{display:none}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sb">
+    <div class="sb-top">
+      <div class="logo">
+        <span class="logo-mark"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></span>
+        Qyran
+      </div>
+      <button class="ibtn"><i class="ic i-left s18"></i></button>
+    </div>
+    <a class="sb-new" href="#"><i class="ic i-plus s18"></i>Новый чат<span class="kbd">⌘K</span></a>
+    <div class="sb-search"><i class="ic i-search s18"></i>Поиск по чатам</div>
+    <nav class="nav">
+      <a href="#" data-k="chat"><i class="ic i-chat s18"></i>Чат</a>
+      <a href="#" data-k="beyond" class="beyond"><i class="ic i-infinity s18"></i>За гранью ума<span class="new">MAX</span></a>
+      <a href="#" data-k="images"><i class="ic i-image s18"></i>Картинки</a>
+      <a href="#" data-k="video"><i class="ic i-film s18"></i>Видео</a>
+      <a href="#" data-k="music"><i class="ic i-music s18"></i>Музыка</a>
+      <a href="#" data-k="games" class="on"><i class="ic i-game s18"></i>Игры</a>
+      <a href="#" data-k="voice"><i class="ic i-wave s18"></i>Голос</a>
+      <a href="#" data-k="calls"><i class="ic i-phone s18"></i>Звонки и сообщения</a>
+      <a href="#" data-k="docs"><i class="ic i-file s18"></i>Документы</a>
+      <a href="#" data-k="research"><i class="ic i-globe s18"></i>Исследование</a>
+      <a href="#" data-k="agents"><i class="ic i-agent s18"></i>Агенты</a>
+    </nav>
+    <div class="sb-h">Мои игры</div>
+    <div class="hist">
+      <a href="#" class="on">Ночная погоня: Алматы</a>
+      <a href="#">Беркут и звёзды</a>
+      <a href="#">Кубокрафт: остров</a>
+      <a href="#">Змейка для сына</a>
+    </div>
+    <div class="sb-user">
+      <span class="ava">А</span>
+      <div class="meta"><b>Александр</b><span>Qyran Pro</span></div>
+      <i class="ic i-gear s18"></i>
+    </div>
+  </aside>
+
+  <main class="main gm">
+    <div class="top">
+      <div class="ttl"><span class="tic"><i class="ic i-game s18"></i></span>Игры <span class="slash">/</span> <span class="proj">Ночная погоня: Алматы</span></div>
+      <span class="tag3d"><i class="ic i-cube s16"></i>3D · реализм</span>
+      <span class="sp"></span>
+      <span class="saved"><i class="ic i-check s16"></i>Сохранено</span>
+      <button class="btn"><i class="ic i-store s16"></i>Опубликовать в Google Play</button>
+      <button class="btn btn-gold btn-gh"><i class="ic i-github s18"></i>Выложить на GitHub</button>
+      <button class="ibtn"><i class="ic i-dots"></i></button>
+    </div>
+    <div class="mtop">
+      <button class="ibtn"><i class="ic i-menu"></i></button>
+      <div class="mt-t">Ночная погоня: Алматы<span><i class="ic i-cube s16"></i>3D · реализм · v1.0</span></div>
+      <button class="ibtn"><i class="ic i-dots"></i></button>
+    </div>
+
+    <div class="gm-body">
+      <!-- Чат -->
+      <section class="chat">
+        <div class="scroll">
+          <div class="thread">
+            <div class="u">Сделай реалистичную 3D-игру: гонки ночью по Алматы, от Кок-Тобе до Медеу, погоня, дождь, можно играть с друзьями</div>
+            <div class="a">
+              <div class="am"><svg viewBox="0 0 24 24"><path fill="#1A1205" d="M1.5 7.5c3.4 0 6.6 1.8 10.5 6.6 3.9-4.8 7.1-6.6 10.5-6.6-2.7 1.4-6 5-10.5 11.2C7.5 12.5 4.2 8.9 1.5 7.5z"/></svg></div>
+              <div class="body">
+                <span class="think"><i class="ic i-clock s16"></i>Работал 24 мин <em>· обещал ≈ 25</em><i class="ic i-down s16"></i></span>
+                <div class="how">
+                  <div class="how-h"><i class="ic i-wand s16"></i>Как сделано<span>6 из 6</span></div>
+                  <div class="hw"><span class="ck"><i class="ic i-check"></i></span><span><b>Движок: 3D</b>, графика уровня консоли</span></div>
+                  <div class="hw"><span class="ck"><i class="ic i-check"></i></span><span><b>Свет и тени</b> в реальном времени, дождь, отражения</span></div>
+                  <div class="hw"><span class="ck"><i class="ic i-check"></i></span><span><b>38 машин</b> и <b>12 км улиц</b> Алматы</span></div>
+                  <div class="hw"><span class="ck"><i class="ic i-check"></i></span><span><b>Физика машины</b> и повреждения</span></div>
+                  <div class="hw"><span class="ck"><i class="ic i-check"></i></span><span><b>Музыка</b> и звук мотора</span></div>
+                  <div class="hw"><span class="ck"><i class="ic i-check"></i></span><span>Игра на <b>телефоне, компьютере</b> и с друзьями онлайн</span></div>
+                </div>
+                <p class="lead">Готово! Игра уже работает справа — нажмите «Играть». Друзьям отправлю ссылку после «Выложить на GitHub».</p>
+                <div class="follow">
+                  <a href="#"><i class="ic i-right s16"></i>Добавь зимнюю трассу на Медеу</a>
+                  <a href="#"><i class="ic i-right s16"></i>Режим: играть за полицию</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dockc">
+          <div class="composer">
+            <div class="ph">Что изменить в игре?</div>
+            <div class="row">
+              <button class="tool"><i class="ic i-plus s18"></i></button>
+              <button class="tool on"><i class="ic i-brain s16"></i><span class="tl">Думать глубже</span></button>
+              <span class="sp"></span>
+              <button class="ibtn"><i class="ic i-mic"></i></button>
+              <button class="send off"><i class="ic i-send s18"></i></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Игра -->
+      <section class="ws">
+        <div class="wbar">
+          <div class="seg">
+            <a class="on"><i class="ic i-play s16"></i>Игра</a>
+            <a><i class="ic i-code s16"></i>Код <small>48 200</small></a>
+          </div>
+          <span class="sp"></span>
+          <span class="qlab">Графика</span>
+          <div class="seg q">
+            <a><i class="ic i-phone s16"></i>Телефон</a>
+            <a><i class="ic i-pc s16"></i>Компьютер</a>
+            <a class="on"><i class="ic i-sparkles s16"></i>Ультра (реализм)</a>
+          </div>
+          <button class="ibtn b"><i class="ic i-full s18"></i></button>
+        </div>
+
+        <div class="game">
+          <!-- соперники-друзья (точки из img/22-race.json) -->
+          <span class="ftag" style="left:59.1%;top:43.6%"><span class="n">2</span>Даулет<span class="on"></span></span>
+          <span class="ftag" style="left:45.7%;top:43.4%"><span class="n">3</span>Артём<span class="on"></span></span>
+
+          <div class="hpan h-pos"><span class="p"><b>1</b><span>/8</span></span><span class="pl">Место<i>Круг 2 / 3</i></span></div>
+          <div class="hpan h-time"><small>КРУГ</small><b>01:42.36</b><em>−0,84 к лучшему</em></div>
+          <div class="hpan h-chase"><span class="siren"><i></i><i></i></span><span><b>Погоня</b><small>полиция в 120 м</small></span></div>
+          <div class="hpan h-pause"><i class="ic i-pause s16"></i></div>
+          <div class="hpan g-full"><i class="ic i-full s16"></i></div>
+
+          <div class="hpan h-map">
+            <svg viewBox="0 0 132 112">
+              <defs><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter></defs>
+              <g stroke="rgba(255,255,255,.14)" stroke-width="1.6" fill="none" stroke-linecap="round">
+                <path d="M0 30 H132M0 62 H132M0 92 H132M28 0 V112M62 0 V112M98 0 V112"/>
+                <path d="M10 112 L50 70 M70 0 L118 50" stroke-width="1"/>
+              </g>
+              <path d="M104 18 C 116 22, 120 30, 112 38" stroke="rgba(122,176,255,.35)" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M18 98 C 30 92, 36 80, 44 74 S 60 66, 64 56 S 76 40, 88 36 S 106 30, 112 20" stroke="#F4B843" stroke-width="5" fill="none" stroke-linecap="round" opacity=".45" filter="url(#gl)"/>
+              <path d="M18 98 C 30 92, 36 80, 44 74 S 60 66, 64 56 S 76 40, 88 36 S 106 30, 112 20" stroke="#F4B843" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+              <path d="M18 98 C 30 92, 36 80, 44 74 S 60 66, 64 56" stroke="#FFE7A3" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-dasharray="1 5" opacity=".9"/>
+              <circle cx="18" cy="98" r="3.4" fill="#fff"/>
+              <g transform="translate(112 20)"><path d="M0 -9 V2" stroke="#fff" stroke-width="1.6"/><path d="M0 -9 H8 L6 -6.5 L8 -4 H0Z" fill="#fff"/></g>
+              <circle cx="72" cy="48" r="3" fill="#FF5A5A"/><circle cx="76" cy="44" r="3" fill="#DDE3F0"/><circle cx="81" cy="40" r="3" fill="#FF5A5A"/>
+              <circle cx="56" cy="64" r="3.2" fill="#3B7BFF"/><circle cx="56" cy="64" r="6" fill="#3B7BFF" opacity=".25"/>
+              <g transform="translate(66 53) rotate(40)"><path d="M0 -6 L4.5 5 L0 2.6 L-4.5 5Z" fill="#F4B843" stroke="#1A1205" stroke-width="1"/></g>
+              <g class="lbl" font-family="Inter,-apple-system,sans-serif" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.78)">
+                <text x="24" y="108">Кок-Тобе</text>
+                <text x="78" y="13">Медеу</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="hpan dmg">
+            <svg viewBox="0 0 20 36"><rect x="2.5" y="2" width="15" height="32" rx="6" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6"/><path d="M4 6 Q4 3 7 2.6 L10 2.4 L10 10 L4 10Z" fill="#FF9F43" opacity=".9"/><rect x="5" y="12" width="10" height="9" rx="2" fill="rgba(255,255,255,.18)"/></svg>
+            <span>КУЗОВ<b>86 %</b></span>
+          </div>
+          <div class="hpan nitro">НИТРО<span class="bar"><i></i></span></div>
+          <div class="hpan h-speed">
+            <svg viewBox="0 0 150 112">
+              <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FAD06A"/><stop offset="1" stop-color="#E7832C"/></linearGradient></defs>
+              <path d="M38 92 A46 46 0 1 1 112 92" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="7" stroke-linecap="round"/>
+              <path d="M38 92 A46 46 0 1 1 118 40" fill="none" stroke="url(#sg)" stroke-width="7" stroke-linecap="round" style="filter:drop-shadow(0 0 5px rgba(244,184,67,.7))"/>
+            </svg>
+            <div class="v"><b>186</b><span>км/ч</span></div>
+            <span class="gear">5</span>
+          </div>
+        </div>
+
+        <!-- телефон: запрос, интерес, главное -->
+        <div class="m-req only-ph"><i class="ic i-chat s16"></i><span>«Реалистичная 3D-игра: гонки ночью по Алматы»</span></div>
+        <div class="m-int only-ph">
+          <div class="top1">
+            <div class="big grad-text">9,1<em>/ 10</em></div>
+            <div class="sl"><span>Интерес<small>сыграл 200 раз ботами</small></span><div class="meter"><i></i></div></div>
+          </div>
+          <div class="sub">
+            <svg viewBox="0 0 84 30"><path d="M2 4 C 20 7, 34 10, 50 13 S 72 17, 82 18" fill="none" stroke="#F4B843" stroke-width="2.2" stroke-linecap="round"/><path d="M2 4 C 14 8, 20 15, 30 18 S 46 22, 56 25 S 74 28, 82 28" fill="none" stroke="#6E7689" stroke-width="1.6" stroke-dasharray="3 3"/></svg>
+            <span>Нашёл <b>3 скучных места</b> и исправил — играют дольше в 2 раза</span>
+          </div>
+        </div>
+        <div class="m-how only-ph">
+          <div><span class="ck"><i class="ic i-check"></i></span>Графика уровня консоли</div>
+          <div><span class="ck"><i class="ic i-check"></i></span>Свет, тени, дождь, отражения</div>
+          <div><span class="ck"><i class="ic i-check"></i></span>38 машин, 12 км Алматы</div>
+          <div><span class="ck"><i class="ic i-check"></i></span>Физика и повреждения</div>
+          <div><span class="ck"><i class="ic i-check"></i></span>Музыка и звук мотора</div>
+          <div><span class="ck"><i class="ic i-check"></i></span>Телефон, ПК, друзья онлайн</div>
+        </div>
+        <div class="m-q only-ph">
+          <div class="seg"><a>Телефон</a><a>Компьютер</a><a class="on"><i class="ic i-sparkles s16"></i>Ультра</a></div>
+        </div>
+        <div class="m-note only-ph">Реализм зависит от мощности устройства. Самая реалистичная графика — на компьютере.</div>
+
+        <div class="row2">
+          <div class="card2">
+            <div class="c-h"><i class="ic i-sparkles s18"></i>Почему интересно<small>Qyran сам проверил игру</small></div>
+            <div class="int">
+              <div>
+                <div class="score">
+                  <div class="big grad-text">9,1<em>/ 10</em></div>
+                  <div class="sl"><span>Интерес<b>отлично</b></span><div class="meter"><i></i></div></div>
+                </div>
+                <div class="facts">
+                  <div class="fact" style="--c:#7AB0FF"><span class="fi"><i class="ic i-agent"></i></span><span><b>Сыграл 200 раз</b> ботами-игроками</span></div>
+                  <div class="fact" style="--c:#55D98C"><span class="fi"><i class="ic i-check"></i></span><span>Нашёл <b>3 скучных места</b> и исправил</span></div>
+                  <div class="fact" style="--c:#F4B843"><span class="fi"><i class="ic i-star"></i></span><span>Сюжет, погоня, <b>24 трассы</b>, гараж, рейтинг друзей</span></div>
+                  <div class="fact" style="--c:#A98BFF"><span class="fi"><i class="ic i-sliders"></i></span><span>Сложность <b>подстраивается</b> под игрока</span></div>
+                </div>
+              </div>
+              <div class="chart">
+                <div class="ct">Удержание<span class="lg"><span><i style="background:#F4B843"></i>после <b style="color:#F4B843">64 %</b></span><span><i style="background:#6E7689"></i>до 31 %</span></span></div>
+                <svg viewBox="0 0 200 76" preserveAspectRatio="none">
+                  <defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4B843" stop-opacity=".32"/><stop offset="1" stop-color="#F4B843" stop-opacity="0"/></linearGradient></defs>
+                  <g stroke="rgba(255,255,255,.06)" stroke-width="1"><path d="M0 18H200M0 42H200M0 66H200"/></g>
+                  <path d="M2 8 C 30 12, 60 18, 100 25 S 160 32, 198 35 V 74 H 2Z" fill="url(#ar)"/>
+                  <path d="M2 8 C 22 12, 34 26, 48 30 S 66 34, 76 46 S 96 52, 112 54 S 128 62, 140 66 S 176 71, 198 72" fill="none" stroke="#6E7689" stroke-width="1.6" stroke-dasharray="4 3"/>
+                  <path d="M2 8 C 30 12, 60 18, 100 25 S 160 32, 198 35" fill="none" stroke="#F4B843" stroke-width="2.4" stroke-linecap="round"/>
+                  <g fill="#FF6B6B"><circle cx="40" cy="27" r="3"/><circle cx="76" cy="46" r="3"/><circle cx="136" cy="64" r="3"/></g>
+                  <circle cx="198" cy="35" r="3.2" fill="#F4B843"/>
+                </svg>
+                <div class="xax"><span>1 мин</span><span>15</span><span>30 мин</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="card2 eng">
+            <div class="c-h"><i class="ic i-cube s18"></i>Движок</div>
+            <div class="opt on"><span class="rd"></span><div><b>Веб (сразу в браузере)</b><span>без установки, по ссылке</span></div></div>
+            <div class="opt"><span class="rd"></span><div><b>Unity</b><span>телефоны и консоли</span></div></div>
+            <div class="opt"><span class="rd"></span><div><b>Unreal</b><span>максимум реализма на ПК</span></div></div>
+            <div class="opt"><span class="rd"></span><div><b>Godot</b><span>лёгкий и бесплатный</span></div></div>
+          </div>
+        </div>
+
+        <div class="acts2">
+          <button class="btn btn-play"><i class="ic i-play s18"></i>Играть</button>
+          <button class="btn"><i class="ic i-android s16" style="color:var(--green)"></i>Скачать APK</button>
+          <button class="btn"><i class="ic i-pc s16"></i>Скачать для ПК</button>
+          <div class="honest"><i class="ic i-bulb s16"></i><span>Реализм зависит от мощности устройства. Самая реалистичная графика — на компьютере.</span></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Низ на телефоне -->
+    <div class="mdock">
+      <div class="bb">
+        <button class="btn btn-play"><i class="ic i-play s18"></i>Играть</button>
+        <button class="btn btn-gold"><i class="ic i-github s24"></i>Выложить на GitHub</button>
+      </div>
+      <div class="mrow"><i class="ic i-plus s18" style="color:var(--muted)"></i>&nbsp;Что изменить в игре?<span class="sp"></span><button class="ibtn"><i class="ic i-mic"></i></button></div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
