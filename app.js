@@ -732,6 +732,7 @@ function onEvent(st, ev, d) {
     const n = d.n || 0;
     const txt = d.step === 'drafts' ? t('drafts_stage', { n, variants: plural(n, t('variants')) }) : d.step === 'judge' ? t('judge_stage') : '';
     if (txt) $('.sl', stage).textContent = txt;
+    if (d.step === 'text') $('.sl', stage).textContent = d.text || t('thinking');
   } else if (ev === 'delta') {
     if (!st.gotDelta) { st.gotDelta = true; $('.stage', st.el).hidden = true; }
     st.msg.content += d.t || '';
