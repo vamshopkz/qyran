@@ -2,9 +2,9 @@
    Порядок держит программа, а не модель: маленькая модель на каждом шаге решает одну простую задачу. */
 (function () {
   const TX = {
-    ru: { again: 'пересчитываю ещё раз для проверки', twice: 'два расчёта совпали', shaky: 'расчёты не совпали', warn: 'Повторные расчёты дали разный результат, поэтому проверьте числа сами или уточните условие.', calc: 'Посчитал программой:', plan: 'Составляю план', find: 'Ищу в Википедии: {q}', none: 'ничего не нашлось', run: 'Пишу и запускаю расчёт', fix: 'Исправляю ошибку в коде', res: 'получилось: {r}', draft: 'Пишу ответ', check: 'Проверяю себя', ok: 'ошибок не нашёл', bad: 'нашёл неточности, исправляю', page: 'Запускаю и проверяю страницу', pok: 'работает без ошибок', eta: 'займёт около {n} мин', q: 'Подбираю запрос' },
-    kk: { again: 'тексеру үшін қайта есептеймін', twice: 'екі есеп бірдей шықты', shaky: 'есептер сәйкес келмеді', warn: 'Қайталап есептегенде нәтиже әртүрлі шықты, сондықтан сандарды өзіңіз тексеріңіз немесе шартты нақтылаңыз.', calc: 'Бағдарламамен есептедім:', plan: 'Жоспар құрып жатырмын', find: 'Уикипедиядан іздеймін: {q}', none: 'ештеңе табылмады', run: 'Есептеу кодын жазып, іске қосамын', fix: 'Кодтағы қатені түзетемін', res: 'нәтиже: {r}', draft: 'Жауап жазып жатырмын', check: 'Өзімді тексеремін', ok: 'қате таппадым', bad: 'дәлсіздік таптым, түзетемін', page: 'Бетті іске қосып, тексеремін', pok: 'қатесіз жұмыс істейді', eta: 'шамамен {n} мин', q: 'Сұраныс таңдаймын' },
-    en: { again: 'calculating again to check', twice: 'two calculations agree', shaky: 'calculations differ', warn: 'Repeated calculations gave different results, so please check the numbers or clarify the task.', calc: 'Calculated with a program:', plan: 'Making a plan', find: 'Searching Wikipedia: {q}', none: 'nothing found', run: 'Writing and running a calculation', fix: 'Fixing an error in the code', res: 'result: {r}', draft: 'Writing the answer', check: 'Checking myself', ok: 'no mistakes found', bad: 'found inaccuracies, fixing them', page: 'Running and testing the page', pok: 'runs without errors', eta: 'about {n} min', q: 'Choosing a query' },
+    ru: { given: 'Из условия взял:', again: 'пересчитываю ещё раз для проверки', twice: 'два расчёта совпали', shaky: 'расчёты не совпали', warn: 'Повторные расчёты дали разный результат, поэтому проверьте числа сами или уточните условие.', calc: 'Посчитал программой:', plan: 'Составляю план', find: 'Ищу в Википедии: {q}', none: 'ничего не нашлось', run: 'Пишу и запускаю расчёт', fix: 'Исправляю ошибку в коде', res: 'получилось: {r}', draft: 'Пишу ответ', check: 'Проверяю себя', ok: 'ошибок не нашёл', bad: 'нашёл неточности, исправляю', page: 'Запускаю и проверяю страницу', pok: 'работает без ошибок', eta: 'займёт около {n} мин', q: 'Подбираю запрос' },
+    kk: { given: 'Шарттан алғаным:', again: 'тексеру үшін қайта есептеймін', twice: 'екі есеп бірдей шықты', shaky: 'есептер сәйкес келмеді', warn: 'Қайталап есептегенде нәтиже әртүрлі шықты, сондықтан сандарды өзіңіз тексеріңіз немесе шартты нақтылаңыз.', calc: 'Бағдарламамен есептедім:', plan: 'Жоспар құрып жатырмын', find: 'Уикипедиядан іздеймін: {q}', none: 'ештеңе табылмады', run: 'Есептеу кодын жазып, іске қосамын', fix: 'Кодтағы қатені түзетемін', res: 'нәтиже: {r}', draft: 'Жауап жазып жатырмын', check: 'Өзімді тексеремін', ok: 'қате таппадым', bad: 'дәлсіздік таптым, түзетемін', page: 'Бетті іске қосып, тексеремін', pok: 'қатесіз жұмыс істейді', eta: 'шамамен {n} мин', q: 'Сұраныс таңдаймын' },
+    en: { given: 'Taken from the task:', again: 'calculating again to check', twice: 'two calculations agree', shaky: 'calculations differ', warn: 'Repeated calculations gave different results, so please check the numbers or clarify the task.', calc: 'Calculated with a program:', plan: 'Making a plan', find: 'Searching Wikipedia: {q}', none: 'nothing found', run: 'Writing and running a calculation', fix: 'Fixing an error in the code', res: 'result: {r}', draft: 'Writing the answer', check: 'Checking myself', ok: 'no mistakes found', bad: 'found inaccuracies, fixing them', page: 'Running and testing the page', pok: 'runs without errors', eta: 'about {n} min', q: 'Choosing a query' },
   };
   const wikiLang = (s) => (/[әғқңөұүһі]/i.test(s) && !/[їєґ]/i.test(s) ? 'kk' : /[а-яё]/i.test(s) ? 'ru' : 'en');
 
@@ -86,18 +86,83 @@
     return odd.length ? 'Этих чисел нет в данных: ' + odd.slice(0, 6).join(', ') + '. Убери их или замени числами из данных.' : '';
   }
   /* правила, на которых маленькая модель спотыкается */
-  const rule = (q) => (/скид|жеңілд|discount/i.test(q) ? ' Цена со скидкой = sellPrice * (1 - скидка / 100), не от закупки.' : '') + (/нацен|үстеме|markup/i.test(q) ? ' Цена с наценкой = buyPrice * (1 + наценка / 100).' : '') + (/\d\s*(мин|minute|min\b)/i.test(q) && /час|км\/ч|hour|сағат/i.test(q) ? ' Всё время считай в часах: минуты сразу дели на 60, например const stopHours = 40 / 60.' : '');
+  const rule = (q) => (/скид|жеңілд|discount/i.test(q) ? ' Цена со скидкой = sellPrice * (1 - скидка / 100), не от закупки.' : '') + (/нацен|үстеме|markup/i.test(q) ? ' Цена с наценкой = buyPrice * (1 + наценка / 100).' : '') + (/\d\s*(мин|minute|min\b)/i.test(q) && /час|км\/ч|hour|сағат/i.test(q) ? ' Всё время считай в часах: минуты дели на 60.' : '');
   /* результаты расчёта списком: «прибыль: 158000» → «- Прибыль: **158 000**» */
   const table = (out) => out.trim().split('\n').slice(0, 8).map((l) => { const m = /^(.*?):\s*(.+)$/.exec(l.trim()); if (!m) return '- ' + l.trim(); const v = m[2].replace(/-?\d+(\.\d+)?/g, (n) => (+(+n).toFixed(2)).toLocaleString('ru-RU')); return '- ' + m[1].charAt(0).toUpperCase() + m[1].slice(1) + ': **' + v + '**'; }).join('\n');
   /* расчёт кодом: два независимых решения должны совпасть, иначе третье */
-  const SAMPLE = 'Пример. Задача: «Купил 10 чашек по 500, доставка 1000. Две разбились. Продал 6 по 900, остальные со скидкой 50 %. Прибыль?»\n```js\nconst count = 10; // куплено штук\nconst buyPrice = 500; // цена закупки\nconst delivery = 1000; // доставка\nconst broken = 2; // разбилось\nconst soldCount = 6; // продано по полной цене\nconst sellPrice = 900; // цена продажи\nconst discount = 50; // скидка, %\nconst cost = count * buyPrice + delivery;\nconst restCount = count - broken - soldCount;\nconst discountPrice = sellPrice * (1 - discount / 100);\nconst revenue = soldCount * sellPrice + restCount * discountPrice;\nconsole.log("расходы: " + cost);\nconsole.log("выручка: " + revenue);\nconsole.log("прибыль: " + (revenue - cost));\n```';
+  /* образец подбираем по теме: маленькая модель хорошо повторяет похожее решение */
+  const SAMPLES = [
+    [/км|скорост|остановк|выезд|доед|приед|speed|km|жылдамдық/i, 'Проехать 300 км со скоростью 60 км/ч, одна остановка 30 минут. Выезд в 8:00. Сколько часов в пути и во сколько приеду?', `const distance = 300; // путь, км
+const speed = 60; // скорость, км/ч
+const stops = 1; // остановок
+const stopMinutes = 30; // одна остановка, мин
+const startHour = 8; // выезд, час
+const startMin = 0; // выезд, минуты
+const driveHours = distance / speed;
+const stopHours = stops * stopMinutes / 60;
+const totalHours = driveHours + stopHours;
+const arriveMin = Math.round(startHour * 60 + startMin + totalHours * 60) % 1440;
+console.log("езда без остановок, ч: " + driveHours);
+console.log("остановки, ч: " + stopHours);
+console.log("приезд: " + Math.floor(arriveMin / 60) + ":" + String(arriveMin % 60).padStart(2, "0"));
+console.log("всего в пути, ч: " + totalHours);`],
+    [/кредит|вклад|депозит|годовых|ипотек|рассрочк|loan|deposit|несие|салым/i, 'Кредит 1 000 000 ₸ на 12 месяцев под 24 % годовых. Какой платёж и переплата?', `const amount = 1000000; // сумма кредита
+const months = 12; // срок, месяцев
+const yearRate = 24; // ставка, % годовых
+const monthRate = yearRate / 100 / 12;
+const payment = amount * monthRate / (1 - Math.pow(1 + monthRate, -months));
+const total = payment * months;
+console.log("всего отдам, ₸: " + total);
+console.log("переплата, ₸: " + (total - amount));
+console.log("платёж в месяц, ₸: " + payment);
+// для вклада с ежемесячными процентами: итог = amount * Math.pow(1 + monthRate, months)`],
+    [/зарплат|оклад|смен[аыу]?|получает|в день|salary|жалақы/i, 'Продавец получает 4 000 ₸ в день и 2 % от продаж. Отработал 20 дней, продал на 3 000 000 ₸. Сколько получит?', `const dayPay = 4000; // оплата за день
+const days = 20; // отработано дней
+const percent = 2; // процент от продаж
+const sales = 3000000; // продажи
+const fixed = dayPay * days;
+const bonus = sales * percent / 100;
+console.log("за дни, ₸: " + fixed);
+console.log("процент с продаж, ₸: " + bonus);
+console.log("всего, ₸: " + (fixed + bonus));`],
+    [/./, 'Купил 10 чашек по 500, доставка 1000. Две разбились. Продал 6 по 900, остальные со скидкой 50 %. Прибыль?', `const count = 10; // куплено штук
+const buyPrice = 500; // цена закупки
+const delivery = 1000; // доставка
+const broken = 2; // разбилось
+const soldCount = 6; // продано по полной цене
+const sellPrice = 900; // цена продажи
+const discount = 50; // скидка, %
+const cost = count * buyPrice + delivery;
+const restCount = count - broken - soldCount;
+const discountPrice = sellPrice * (1 - discount / 100);
+const revenue = soldCount * sellPrice + restCount * discountPrice;
+console.log("расходы, ₸: " + cost);
+console.log("выручка, ₸: " + revenue);
+console.log("прибыль, ₸: " + (revenue - cost));`]];
+  const TRADE2 = [0, 'Закупил 50 книг по 800, доставка 5000. 4 книги испортились. Остальные продаю по 1500. Какая прибыль?', `const count = 50; // куплено штук
+const buyPrice = 800; // цена закупки
+const delivery = 5000; // доставка
+const lost = 4; // испортились, их не продать
+const sellPrice = 1500; // цена продажи
+const cost = count * buyPrice + delivery;
+const goodCount = count - lost;
+const revenue = goodCount * sellPrice;
+console.log("расходы, ₸: " + cost);
+console.log("выручка, ₸: " + revenue);
+console.log("прибыль, ₸: " + (revenue - cost));`];
+  /* каждой попытке — свой образец: иначе второй расчёт просто повторит ошибку первого */
+  const sample = (q, k) => {
+    const trade = /закуп|купил|прибыл|наценк|скидк/i.test(q), disc = /скид|жеңілд|discount/i.test(q);
+    const x = trade ? ((k % 2 === 0) === disc ? SAMPLES[3] : TRADE2) : SAMPLES.find((y) => y[0].test(q));
+    return 'Пример. Задача: «' + x[1] + '»\n```js\n' + x[2] + '\n```';
+  };
   const main = (out) => nums(out.trim().split('\n').pop()).pop();
   const same = (a, b) => a !== undefined && b !== undefined && Math.abs(a - b) <= Math.max(0.02, Math.abs(a) * 0.001);
   async function solve(ask, notes, ask1, h) {
-    const q = 'Напиши короткий JavaScript, который решает задачу. Сначала каждое число из задачи запиши в свою const с пояснением, потом считай только через эти const. Минуты переводи в часы, проценты дели на 100. Результаты печатай через console.log, как в примере, со своими названиями; главный ответ печатай последним.\n\n' + SAMPLE + '\n\nТеперь такая задача:\n"""\n' + ask.slice(0, 1500) + '\n"""' + (notes ? notes.slice(0, 1200) : '') + '\n' + rule(ask) + ' Ответь одним блоком ```js.';
-    const tries = [];
+    const ques = (k) => 'Напиши короткий JavaScript, который решает задачу. Сначала каждое число из задачи запиши в свою const с пояснением, потом считай только через эти const. Минуты переводи в часы, проценты дели на 100. Результаты печатай через console.log, как в примере, со своими названиями; главный ответ печатай последним, с единицей измерения в названии. Названия и пояснения пиши на языке задачи.\n\n' + sample(ask, k) + '\n\nТеперь такая задача:\n"""\n' + ask.slice(0, 1500) + '\n"""' + (notes ? notes.slice(0, 1200) : '') + '\n' + rule(ask) + ' Ответь одним блоком ```js.';
+    const tries = []; let tryNo = 0;
     const once = async (temp) => {
-      let code = block(await ask1(q, 700, temp), 'js|javascript');
+      let code = block(await ask1(ques(tryNo++), 700, temp), 'js|javascript');
       let r = code ? await runJs(code) : { ok: false, error: 'нет кода' };
       for (let k = 0; k < 2 && !h.dead(); k++) {
         /* число из условия не попало в код — модель что-то пропустила */
@@ -122,7 +187,17 @@
     if (tries.length) return { ...tries[0], shaky: true };
     return { r: lastR || { ok: false, error: '—' }, code: '', shaky: false };
   }
-  window.QY_AGENT = { bare, wiki, wikiLang, runJs, runHtml, audit, solve };
+  /* ответ на чистый расчёт собирает программа: результат, промежуточные числа, что взято из условия */
+  const nice = (v) => String(v).trim().replace(/-?\d+(\.\d+)?/g, (n) => (+(+n).toFixed(2)).toLocaleString('ru-RU')).replace(/\.$/, '');
+  const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+  function report(out, code, given) {
+    const rows = out.trim().split('\n').map((l) => /^(.*?):\s*(.*\d.*)$/.exec(l.trim())).filter(Boolean).slice(-8);
+    if (!rows.length) return table(out);
+    const top = rows.pop(), used = [];
+    (code || '').split('\n').forEach((l) => { const m = /^\s*(?:const|let)\s+\w+\s*=\s*(-?[\d_.]+)\s*;?\s*\/\/\s*(.{2,60})$/.exec(l); if (m) used.push(m[2].trim().replace(/[.;]$/, '') + ' — ' + nice(m[1].replace(/_/g, ''))); });
+    return '**' + cap(top[1].trim()) + ': ' + nice(top[2]) + '**' + (rows.length ? '\n\n' + rows.map((m) => '- ' + cap(m[1].trim()) + ': ' + nice(m[2])).join('\n') : '') + (used.length ? '\n\n' + given + ' ' + used.join('; ') + '.' : '');
+  }
+  window.QY_AGENT = { bare, report, wiki, wikiLang, runJs, runHtml, audit, solve };
   /* o: {ask, sys, msgs, ask1(prompt, max, temp) → текст, write(msgs, {max,temp}, onText) → {finish}, max, room, steps(list), dead(), ui, tps, search, mode} */
   window.QY_AGENT.run = async function (o) {
     const T = TX[o.ui] || TX.ru, tx = (k, v) => { let s = T[k]; for (const x in v || {}) s = s.replace('{' + x + '}', v[x]); return s; };
@@ -165,10 +240,17 @@
     }
     if (o.dead()) return null;
 
+    /* чистый расчёт: слова модели только портят точные числа */
+    if (calc && !/напиши|составь|придумай|объясни|почему|расскажи|сравни|план|стоит ли|совет|посовет|write|explain|why|plan|жаз|түсіндір|неге/i.test(o.ask)) {
+      const text = report(calc, code, tx('given'));
+      o.live(text);
+      return { text: text + tail(), list, sources };
+    }
+
     /* 4. черновик */
     const d = step(tx('draft'));
     const msgs = o.msgs.slice(), last = msgs[msgs.length - 1];
-    const lead = calc ? '\n\nПрограмма уже всё посчитала, числа точные:\n' + calc.trim() + '\n\nКод расчёта:\n' + code + '\n\nСначала одной строкой ответь на вопрос, потом коротко объясни по шагам, откуда взялось каждое число. Бери числа только отсюда, сам ничего не пересчитывай.' : (steps.length ? '\n\nПлан: ' + steps.join('; ') + '.' : '') + (notes ? '\n\nСобранные данные:' + notes.slice(0, o.room) + '\n\nОтвечай по этим данным, лишнего не добавляй и сам ничего не досчитывай. Если в данных несколько дат или чисел, объясни, что каждое значит. Ответ обычным текстом для человека.' : '');
+    const lead = calc ? '\n\nПрограмма уже всё посчитала, числа точные:\n' + calc.trim() + '\n\nБери числа только отсюда, сам ничего не пересчитывай. Ответь обычными словами, без формул.' : (steps.length ? '\n\nПлан: ' + steps.join('; ') + '.' : '') + (notes ? '\n\nСобранные данные:' + notes.slice(0, o.room) + '\n\nОтвечай по этим данным, лишнего не добавляй и сам ничего не досчитывай. Если в данных несколько дат или чисел, объясни, что каждое значит. Ответ обычным текстом для человека.' : '');
     msgs[msgs.length - 1] = { role: 'user', content: last.content + lead + (web ? '\n\nДай один блок ```html: полная страница в одном файле (HTML, CSS и JavaScript внутри), красивая, удобная на телефоне, без внешних файлов и ссылок. Цены в тенге (₸), если не сказано иначе. Весь код должен работать. До блока одно предложение, после блока ничего.' : '') + o.remind };
     let text = '', r = await o.write(msgs, { max: o.max, temp: web ? 0.3 : 0.4 }, (x) => { text += x; o.live(x); });
     if (web) for (let k = 0; k < 2 && r.finish === 'length' && !/<\/html>/i.test(text) && !o.dead(); k++) r = await o.write([...msgs, { role: 'assistant', content: text.slice(-1500) }, { role: 'user', content: 'Продолжи код ровно с места, где остановился, без повторов и пояснений, до самого конца.' }], { max: o.max, temp: 0.2 }, (x) => { x = x.replace(/^```html\s*/i, ''); text += x; o.live(x); });

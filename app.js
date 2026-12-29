@@ -810,9 +810,16 @@ function safeUrl(u) {
   u = String(u || '').trim();
   return /^(https?:\/\/|mailto:)/i.test(u) ? u : '';
 }
+/* формулы LaTeX от модели — обычным текстом: «$1220 \times 2$» → «1220 × 2» */
+function plainMath(x) {
+  const f = (m) => m.replace(/\\(?:text|mathrm|mathbf|operatorname)\{([^{}]*)\}/g, '$1').replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1 / $2').replace(/\\sqrt\{([^{}]*)\}/g, '√($1)')
+    .replace(/\\(times|cdot|approx|leq?|geq?|neq?|pm|div|to|rightarrow|Rightarrow|quad|,|;|%|\$)/g, (a, k) => ({ times: '×', cdot: '·', approx: '≈', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', pm: '±', div: '÷', to: '→', rightarrow: '→', Rightarrow: '⇒', quad: ' ', '%': '%', $: '$' }[k] || ' ')).replace(/\\left|\\right/g, '').replace(/\^2\b/g, '²').replace(/\^3\b/g, '³');
+  return x.replace(/\$\$\s*(.+?)\s*\$\$/g, (a, m) => f(m)).replace(/\\[([]\s*(.+?)\s*\\[)\]]/g, (a, m) => f(m)).replace(/\$([^\s$][^$\n]{0,240}?)\$/g, (a, m) => (/[\\=^×]/.test(m) ? f(m) : a));
+}
 function inline(src) {
   const codes = [];
   let s = String(src).replace(/`([^`\n]+)`/g, (m, c) => { codes.push(c); return '\u0000' + (codes.length - 1) + '\u0000'; });
+  s = plainMath(s);
   s = esc(s);
   s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g, (m, alt, u) => { const url = safeUrl(u.replace(/&amp;/g, '&')); return url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer nofollow">${alt || url}</a>` : alt; });
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g, (m, txt, u) => { const url = safeUrl(u.replace(/&amp;/g, '&')); return url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer nofollow">${txt}</a>` : txt; });
