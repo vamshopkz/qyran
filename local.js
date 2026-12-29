@@ -34,16 +34,16 @@
 
   /* ================= тексты ================= */
   const TX = {
-    ru: { dl: 'Скачиваю Qyran на это устройство', once: 'только в первый раз', left: 'ещё ≈ {n} мин', warm: 'Запускаю Qyran…', ready: 'Qyran готов', start: 'Включить', startt: 'Включить Qyran на этом телефоне', startd: 'Скачается {mb} один раз. Лучше по Wi-Fi.', nogpu: 'Этот браузер не может запустить Qyran. Откройте сайт в свежем Chrome или Edge на компьютере, в Chrome на Android или в Safari на iPhone с iOS 26 и новее.', fail: 'Не получилось запустить Qyran: устройству не хватило памяти. Закройте лишние вкладки и попробуйте ещё раз.', net: 'Не получилось скачать Qyran. Проверьте интернет и попробуйте ещё раз: скачивание продолжится с того же места.', retry: 'Ещё раз', draft: 'Пишу вариант {i} из {n}…', judge: 'Сравниваю варианты и ищу ошибки…', think: 'Думаю…', game: 'Делаю игру…', gb: 'ГБ', mb: 'МБ', of: 'из', chat: 'Чат', cut: 'Файл длинный, ниже самые подходящие части', guest: 'Гость' },
-    kk: { dl: 'Qyran осы құрылғыға жүктелуде', once: 'тек бірінші рет', left: 'тағы ≈ {n} мин', warm: 'Qyran іске қосылуда…', ready: 'Qyran дайын', start: 'Қосу', startt: 'Qyran-ды осы телефонда қосу', startd: '{mb} бір рет жүктеледі. Wi-Fi арқылы жақсырақ.', nogpu: 'Бұл браузер Qyran-ды іске қоса алмайды. Сайтты компьютердегі жаңа Chrome не Edge, Android-тағы Chrome немесе iOS 26 және одан жаңа iPhone-дағы Safari арқылы ашыңыз.', fail: 'Qyran іске қосылмады: құрылғының жады жетпеді. Артық беттерді жауып, қайталап көріңіз.', net: 'Qyran жүктелмеді. Интернетті тексеріп, қайталап көріңіз.', retry: 'Қайталау', draft: '{n} нұсқаның {i}-ін жазып жатырмын…', judge: 'Нұсқаларды салыстырып, қателерін іздеп жатырмын…', think: 'Ойланып жатырмын…', game: 'Ойын жасап жатырмын…', gb: 'ГБ', mb: 'МБ', of: '/', chat: 'Чат', cut: 'Файл ұзын, төменде ең сәйкес бөліктері', guest: 'Қонақ' },
-    en: { dl: 'Downloading Qyran to this device', once: 'only the first time', left: '≈ {n} min left', warm: 'Starting Qyran…', ready: 'Qyran is ready', start: 'Turn on', startt: 'Turn Qyran on for this phone', startd: '{mb}, downloaded once. Wi-Fi is better.', nogpu: 'This browser cannot run Qyran. Open the site in a recent Chrome or Edge on a computer, Chrome on Android, or Safari on an iPhone with iOS 26 or later.', fail: 'Qyran could not start: the device ran out of memory. Close other tabs and try again.', net: 'Qyran could not be downloaded. Check the internet and try again; it continues from the same place.', retry: 'Try again', draft: 'Writing draft {i} of {n}…', judge: 'Comparing drafts and looking for mistakes…', think: 'Thinking…', game: 'Making the game…', gb: 'GB', mb: 'MB', of: 'of', chat: 'Chat', cut: 'The file is long, the most relevant parts are below', guest: 'Guest' },
+    ru: { dl: 'Скачиваю Qyran на это устройство', once: 'только в первый раз', left: 'ещё ≈ {n} мин', warm: 'Запускаю Qyran…', ready: 'Qyran готов', start: 'Включить', startt: 'Включить Qyran на этом телефоне', startd: 'Скачается {mb} один раз. Лучше по Wi-Fi.', nogpu: 'Этот браузер не может запустить Qyran. Откройте сайт в свежем Chrome или Edge на компьютере, в Chrome на Android или в Safari на iPhone с iOS 26 и новее.', fail: 'Не получилось запустить Qyran: устройству не хватило памяти. Закройте лишние вкладки и попробуйте ещё раз.', net: 'Не получилось скачать Qyran. Проверьте интернет и попробуйте ещё раз: скачивание продолжится с того же места.', retry: 'Ещё раз', slow: 'Устройству тяжело', slowd: 'Закройте лишние программы или включите лёгкий Qyran: {mb}, один раз.', light: 'Включить лёгкий', again: 'Включаю лёгкий Qyran. Когда он запустится, отправьте вопрос ещё раз.', draft: 'Пишу вариант {i} из {n}…', judge: 'Сравниваю варианты и ищу ошибки…', think: 'Думаю…', game: 'Делаю игру…', find: 'Ищу в Википедии…', gb: 'ГБ', mb: 'МБ', of: 'из', chat: 'Чат', cut: 'Файл длинный, ниже самые подходящие части', guest: 'Гость' },
+    kk: { dl: 'Qyran осы құрылғыға жүктелуде', once: 'тек бірінші рет', left: 'тағы ≈ {n} мин', warm: 'Qyran іске қосылуда…', ready: 'Qyran дайын', start: 'Қосу', startt: 'Qyran-ды осы телефонда қосу', startd: '{mb} бір рет жүктеледі. Wi-Fi арқылы жақсырақ.', nogpu: 'Бұл браузер Qyran-ды іске қоса алмайды. Сайтты компьютердегі жаңа Chrome не Edge, Android-тағы Chrome немесе iOS 26 және одан жаңа iPhone-дағы Safari арқылы ашыңыз.', fail: 'Qyran іске қосылмады: құрылғының жады жетпеді. Артық беттерді жауып, қайталап көріңіз.', net: 'Qyran жүктелмеді. Интернетті тексеріп, қайталап көріңіз.', retry: 'Қайталау', slow: 'Құрылғыға ауыр', slowd: 'Артық бағдарламаларды жабыңыз немесе жеңіл Qyran-ды қосыңыз: {mb}, бір рет.', light: 'Жеңілін қосу', again: 'Жеңіл Qyran қосылуда. Іске қосылғанда сұрақты қайта жіберіңіз.', draft: '{n} нұсқаның {i}-ін жазып жатырмын…', judge: 'Нұсқаларды салыстырып, қателерін іздеп жатырмын…', think: 'Ойланып жатырмын…', game: 'Ойын жасап жатырмын…', find: 'Уикипедиядан іздеп жатырмын…', gb: 'ГБ', mb: 'МБ', of: '/', chat: 'Чат', cut: 'Файл ұзын, төменде ең сәйкес бөліктері', guest: 'Қонақ' },
+    en: { dl: 'Downloading Qyran to this device', once: 'only the first time', left: '≈ {n} min left', warm: 'Starting Qyran…', ready: 'Qyran is ready', start: 'Turn on', startt: 'Turn Qyran on for this phone', startd: '{mb}, downloaded once. Wi-Fi is better.', nogpu: 'This browser cannot run Qyran. Open the site in a recent Chrome or Edge on a computer, Chrome on Android, or Safari on an iPhone with iOS 26 or later.', fail: 'Qyran could not start: the device ran out of memory. Close other tabs and try again.', net: 'Qyran could not be downloaded. Check the internet and try again; it continues from the same place.', retry: 'Try again', slow: 'This is heavy for your device', slowd: 'Close other apps or switch to the light Qyran: {mb}, once.', light: 'Use the light one', again: 'Switching to the light Qyran. Send your question again when it starts.', draft: 'Writing draft {i} of {n}…', judge: 'Comparing drafts and looking for mistakes…', think: 'Thinking…', game: 'Making the game…', find: 'Searching Wikipedia…', gb: 'GB', mb: 'MB', of: 'of', chat: 'Chat', cut: 'The file is long, the most relevant parts are below', guest: 'Guest' },
   };
   const ui = () => { let l = 'ru'; try { l = JSON.parse(localStorage.getItem('qy_ui')) || (navigator.language || 'ru').slice(0, 2); } catch (e) { /* */ } return TX[l] ? l : 'ru'; };
   const tx = (k, v) => { let s = TX[ui()][k]; for (const x in v || {}) s = s.replace('{' + x + '}', v[x]); return s; };
   const size = (mb) => (mb >= 1000 ? (mb / 1000).toFixed(1).replace('.', ui() === 'en' ? '.' : ',') + ' ' + tx('gb') : Math.round(mb) + ' ' + tx('mb'));
 
   /* ================= «мозг» на устройстве ================= */
-  const MODELS = {"small": {"id": "gemma3-1b-it-q4f16_1-MLC", "ctx": 4096, "mb": 602, "max": 800}, "mid": {"id": "Qwen3.5-2B-q4f16_1-MLC", "ctx": 6144, "mb": 1083, "max": 1200, "think": true}, "big": {"id": "gemma-4-E2B-it-q4f16_1-MLC", "ctx": 8192, "mb": 2831, "max": 1600}};
+  const MODELS = {"small": {"id": "gemma3-1b-it-q4f16_1-MLC", "ctx": 4096, "mb": 602, "max": 800}, "mid": {"id": "Qwen3.5-2B-q4f16_1-MLC", "ctx": 6144, "mb": 1083, "max": 1200, "think": true}, "big": {"id": "gemma-4-E2B-it-q4f16_1-MLC", "ctx": 6144, "mb": 2831, "max": 1600}};
   const brain = { w: null, st: 'off', p: 0, dl: false, err: '', model: null, waiters: [], jobs: {}, n: 0 };
   const phone = () => /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 2 && /Mac/.test(navigator.platform || ''));
   async function choose() {
@@ -61,7 +61,7 @@
   }
   function worker() {
     if (brain.w) return brain.w;
-    const w = new Worker('worker.js?v=1229130010', { type: 'module' });
+    const w = new Worker('worker.js?v=1229132757', { type: 'module' });
     w.onmessage = (e) => {
       const m = e.data;
       if (m.t === 'progress') { if (m.dl && !brain.dl) { brain.t0 = Date.now(); brain.p0 = m.p; }
@@ -71,7 +71,7 @@
         paint(); }
       else if (m.t === 'loaded') { brain.st = 'ready'; brain.waiters.splice(0).forEach((x) => x.res()); paint(); }
       else if (m.t === 'probe') { brain.probe && brain.probe(m.r); }
-      else if (m.id && brain.jobs[m.id]) { const j = brain.jobs[m.id]; if (m.t === 'delta') j.on(m.d); else { delete brain.jobs[m.id]; m.t === 'end' ? j.res(m) : j.rej(new Error(m.error)); } }
+      else if (m.id && brain.jobs[m.id]) { const j = brain.jobs[m.id]; if (m.t === 'delta') j.on(m.d); else { delete brain.jobs[m.id]; if (m.tps) brain.tps = m.tps; m.t === 'end' ? j.res(m) : j.rej(new Error(m.error)); } }
       else if (m.t === 'fail') broke(m.error);
     };
     w.onerror = (e) => broke(e.message || 'worker');
@@ -99,7 +99,18 @@
   }
   function gen(messages, opt, on) {
     const id = 'g' + (++brain.n);
-    return new Promise((res, rej) => { brain.jobs[id] = { on, res, rej }; worker().postMessage({ t: 'gen', id, messages, opt }); });
+    let n = 0;
+    /* за 20 секунд меньше 25 кусочков — устройству не хватает памяти, предлагаем модель полегче */
+    const tm = setTimeout(() => { if (n < 25 && LIGHTER[brain.model.key]) { brain.slow = true; paint(); } }, 20000);
+    return new Promise((res, rej) => { brain.jobs[id] = { on: (d) => { n++; on(d); }, res, rej }; worker().postMessage({ t: 'gen', id, messages, opt }); }).finally(() => clearTimeout(tm));
+  }
+  const LIGHTER = { big: 'mid', mid: 'small' };
+  function lighter() {
+    try { localStorage.setItem('qy_brain', LIGHTER[brain.model.key]); } catch (e) { /* */ }
+    if (brain.w) { brain.w.terminate(); brain.w = null; }
+    for (const k in brain.jobs) { brain.jobs[k].rej(new Error('lighter')); delete brain.jobs[k]; }
+    Object.assign(brain, { st: 'off', slow: false, model: null, err: tx('again') });
+    choose().then((m) => { brain.model = m; wake().catch(() => {}); });
   }
   const halt = () => { if (brain.w) brain.w.postMessage({ t: 'stop' }); };
 
@@ -107,9 +118,14 @@
   function paint() {
     const wrap = document.getElementById('dockWrap');
     let el = document.getElementById('qyLoad');
-    if (!wrap || !D.user || brain.st === 'ready' || brain.st === 'off') { if (el) el.remove(); return; }
+    if (!wrap || !D.user || (brain.st === 'ready' && !brain.slow) || brain.st === 'off') { if (el) el.remove(); return; }
     if (!el) { el = document.createElement('div'); el.id = 'qyLoad'; el.className = 'qyload'; wrap.prepend(el); }
     const m = brain.model || { mb: 0 };
+    if (brain.st === 'ready') {
+      el.innerHTML = '<div class="r"><span class="x"><b>' + tx('slow') + '</b><span>' + tx('slowd', { mb: size(MODELS[LIGHTER[m.key]].mb) }) + '</span></span><button class="btn btn-gold" data-light>' + tx('light') + '</button></div>';
+      el.querySelector('[data-light]').onclick = lighter;
+      return;
+    }
     if (brain.st === 'ask') el.innerHTML = '<div class="r"><span class="x"><b>' + tx('startt') + '</b><span>' + tx('startd', { mb: size(m.mb) }) + '</span></span><button class="btn btn-gold" data-go>' + tx('start') + '</button></div>';
     else if (brain.st === 'loading') {
       const pc = Math.min(100, Math.round(brain.p * 100));
@@ -298,8 +314,35 @@
       msgs = [{ role: 'system', content: sys + '\n' + window.QY_JUDGE }, { role: 'user', content: 'Вопрос:\n' + q + '\n\n' + drafts.map((d, i) => 'Черновик ' + (i + 1) + ':\n' + d).join('\n\n') + '\n\nНапиши лучший итоговый ответ на вопрос.' + remind }];
       meta.drafts = drafts.length;
     }
-    let r = {};
-    if (!game) {
+    let r = {}, ag = null;
+    const wiki = mode === 'research' || !!inp.search;
+    if (deep && !game && tier !== 'beyond') {
+      /* место в памяти модели: ответ + найденные факты + черновик для исправления + разговор */
+      const hasFiles = ch.messages.some((m) => (m.files || []).length);
+      const short = history(ch, sys, Math.max(700, M.ctx - M.max - 120 - Math.floor(M.ctx * (hasFiles ? 0.22 : 0.46))));
+      ag = await window.QY_AGENT.run({
+        ask: asked, msgs: short, remind, mode, search: wiki, ui: ui(), tps: brain.tps, dead, max: M.max, room: Math.floor(M.ctx * 0.6), hasFiles,
+        live: emit, reset: (x) => { out = ''; sse('reset', {}); if (x) emit(x); },
+        steps: (items) => sse('stage', { step: 'steps', items }),
+        ask1: async (q, mx, temperature) => { let s = ''; const f = filter((d) => { s += d; }); await gen([{ role: 'system', content: 'Ты точный помощник. Выполни задание кратко и строго в нужном виде.' }, { role: 'user', content: q }], { max: mx, temperature, think: M.think ? false : null }, f); f('', true); return s; },
+        write: async (m, x, on) => { const f = filter(on); const e = await gen(m, { max: x.max, temperature: x.temp, think: M.think ? false : null }, f); f('', true); return e; },
+      });
+      if (!ag) return;
+      meta.steps = ag.list; if (ag.sources.length) meta.sources = ag.sources;
+    } else if (wiki && !game) {
+      /* поиск без долгих раздумий: один запрос в Википедию и ответ по найденному */
+      sse('stage', { step: 'text', text: tx('find') });
+      let q = ''; const f = filter((d) => { q += d; });
+      await gen([{ role: 'user', content: 'Вопрос: ' + asked.slice(0, 600) + '\nНапиши один поисковый запрос для Википедии, 1–4 слова, на языке вопроса. Только запрос.' }], { max: 24, temperature: 0.1, think: M.think ? false : null }, f); f('', true);
+      const found = dead() ? [] : await window.QY_AGENT.wiki(q.replace(/["«»\n*`]/g, ' ').trim() || asked.slice(0, 60), window.QY_AGENT.wikiLang(asked), asked, Math.floor(M.ctx * 0.5));
+      if (found.length) {
+        meta.sources = found.map((x) => ({ title: x.title, url: x.url }));
+        msgs = history(ch, sys, M.ctx - max - 60 - Math.floor(M.ctx * 0.45));
+        msgs[msgs.length - 1].content += '\n\nНайдено в Википедии:\n' + found.map((x) => '«' + x.title + '»: ' + x.text).join('\n\n') + '\n\nОтветь на вопрос по этим данным. Если ответа в них нет, так и скажи.' + remind;
+      }
+      sse('stage', { step: 'text', text: '' });
+    }
+    if (!game && !ag) {
       const f = filter(emit, () => sse('stage', { step: 'text', text: tx('think') }));
       r = await gen(msgs, { max, temperature: temp, think }, f);
       f('', true);
@@ -330,7 +373,7 @@
     if (r0 === 'me' && method === 'GET') {
       if (!D.user) return json({ ok: true, user: null, auth });
       setTimeout(prepare, 60);
-      return json({ ok: true, user: D.user, auth, limits: limits(), features: { provider: 'local', search: false, vision: false, generators: {} },
+      return json({ ok: true, user: D.user, auth, limits: limits(), features: { provider: 'local', search: true, vision: false, generators: {} },
         plans: PLANS, upload: { max_mb: 20, max_files: 6, ext: IMG.concat(DOCS) }, agents: AGENTS, version: 'local-1' });
     }
     if (r0 === 'auth' && method === 'POST') {

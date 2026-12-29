@@ -706,3 +706,16 @@ input,textarea{font:inherit;color:inherit}
 .soc.go{background:linear-gradient(135deg,#FFD36B,#F0A030);color:#1A1205;border:0}
 .soc.go:hover{background:linear-gradient(135deg,#FFDB85,#F4AC44)}
 .soc.go+.socw{margin-top:12px}
+/* шаги работы Qyran */
+.wsteps{margin:0 0 14px}
+.wsteps ol{list-style:none;margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);display:flex;flex-direction:column;gap:10px}
+.wsteps li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;margin:0}
+.wsteps li .ic{color:#55D98C;margin-top:2px;flex:none}
+.wsteps li .spin{margin-top:2px}
+.wsteps li b{font-weight:600;display:block}
+.wsteps li small{display:block;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.wsteps summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--muted);font-size:13.5px;padding:6px 12px;border-radius:99px;background:var(--surface);border:1px solid var(--line);list-style:none}
+.wsteps summary::-webkit-details-marker{display:none}
+.wsteps summary .ic:first-child{color:var(--gold)}
+.wsteps details[open] summary{margin-bottom:10px}
+.wsteps details[open] summary .i-down{transform:rotate(180deg)}

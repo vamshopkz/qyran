@@ -517,7 +517,7 @@ function msgEl(m, isLast) {
   const d = document.createElement('div');
   d.className = 'a';
   d.dataset.mid = m.id || '';
-  d.innerHTML = `<div class="am">${LOGO}</div><div class="body"><div class="meta-row" hidden></div><div class="stage" hidden></div><div class="md"></div><div class="srcs" hidden></div><div class="acts" hidden></div></div>`;
+  d.innerHTML = `<div class="am">${LOGO}</div><div class="body"><div class="meta-row" hidden></div><div class="wsteps" hidden></div><div class="stage" hidden></div><div class="md"></div><div class="srcs" hidden></div><div class="acts" hidden></div></div>`;
   fillAnswer(d, m, false);
   setActs(d, m, isLast);
   return d;
@@ -532,7 +532,8 @@ function fillAnswer(d, m, streaming) {
   if (streaming) md.insertAdjacentHTML('beforeend', '<span class="caret"></span>');
   /* «Думал N с · K вариантов проверено» */
   const mr = $('.meta-row', d);
-  if (!streaming && (meta.drafts || meta.think_s)) {
+  renderSteps(d, meta.steps, streaming && !m.content);
+  if (!streaming && (meta.drafts || (meta.think_s && !meta.steps))) {
     const s = meta.think_s || meta.secs;
     let h = '';
     if (meta.drafts) h = `<span class="think bey">${ic('infinity', 's16')}${esc(t('thought_beyond', { s: secs(s) }))} · ${esc(t('checked_n', { n: meta.drafts, variants: plural(meta.drafts, t('variants')) }))}</span>`;
@@ -549,6 +550,15 @@ function fillAnswer(d, m, streaming) {
     src.hidden = false;
   } else src.hidden = true;
   if (m.error) { d.classList.add('err'); }
+}
+
+/* шаги работы: план, поиск, запуск кода, проверка себя */
+function renderSteps(d, items, live) {
+  const box = $('.wsteps', d);
+  if (!items || !items.length) { box.hidden = true; return; }
+  const li = items.map((x) => `<li class="${x.s === 'ok' ? 'ok' : 'run'}">${x.s === 'ok' ? ic('check', 's16') : '<span class="spin"></span>'}<span><b>${esc(x.t)}</b>${x.d ? `<small>${esc(x.d)}</small>` : ''}</span></li>`).join('');
+  box.innerHTML = live ? `<ol>${li}</ol>` : `<details><summary>${ic('brain', 's16')}${esc(t('steps_done', { n: items.length }))}${ic('down', 's16')}</summary><ol>${li}</ol></details>`;
+  box.hidden = false;
 }
 
 function setActs(d, m, isLast) {
@@ -733,6 +743,10 @@ function onEvent(st, ev, d) {
     const txt = d.step === 'drafts' ? t('drafts_stage', { n, variants: plural(n, t('variants')) }) : d.step === 'judge' ? t('judge_stage') : '';
     if (txt) $('.sl', stage).textContent = txt;
     if (d.step === 'text') $('.sl', stage).textContent = d.text || t('thinking');
+    if (d.step === 'steps') { st.msg.meta.steps = d.items; renderSteps(st.el, d.items, true); const c = d.items.filter((x) => x.s === 'run').pop(); if (c) { $('.sl', stage).textContent = c.t + '…'; stage.hidden = false; } scrollDown(); }
+  } else if (ev === 'reset') {
+    /* проверка нашла ошибку: прежний текст заменяем исправленным */
+    st.msg.content = ''; st.gotDelta = false; $('.stage', st.el).hidden = false; fillAnswer(st.el, st.msg, true);
   } else if (ev === 'delta') {
     if (!st.gotDelta) { st.gotDelta = true; $('.stage', st.el).hidden = true; }
     st.msg.content += d.t || '';
@@ -897,13 +911,13 @@ function renderMd(text, ctx = {}) {
       const lead = code.slice(0, 600).toLowerCase();
       const gameLike = ctx.gameCards && (lang === 'html' || lang === 'htm' || (lang === '' && lead.startsWith('<!doctype')));
       if (gameLike && (!closed && ctx.streaming)) {
-        out.push(`<div class="gcard writing"><div class="gi"><span class="spin"></span></div><div class="gt"><b>${esc(t('game_writing'))}</b><span>${esc(t('lines', { n: buf.length }))}</span></div></div>`);
+        out.push(`<div class="gcard writing"><div class="gi"><span class="spin"></span></div><div class="gt"><b>${esc(t(sectionNow() === 'games' ? 'game_writing' : 'page_writing'))}</b><span>${esc(t('lines', { n: buf.length }))}</span></div></div>`);
         continue;
       }
       if (gameLike && isGameHtml(code, lang)) {
         games.push(code);
         const n = games.length - 1;
-        out.push(`<div class="gcard"><div class="gi">${ic('game', 's24')}</div><div class="gt"><b>${esc(gameTitle(code))}</b><span>${esc(t('lines', { n: buf.length }))}</span></div><button class="btn btn-gold" data-game="${n}">${ic('play', 's16')}${esc(t('play'))}</button><button class="ibtn" data-gamedl="${n}" title="${esc(t('download'))}">${ic('download')}</button></div>`);
+        out.push(`<div class="gcard"><div class="gi">${ic(sectionNow() === 'games' ? 'game' : 'code', 's24')}</div><div class="gt"><b>${esc(gameTitle(code))}</b><span>${esc(t('lines', { n: buf.length }))}</span></div><button class="btn btn-gold" data-game="${n}">${ic('play', 's16')}${esc(t(sectionNow() === 'games' ? 'play' : 'open_page'))}</button><button class="ibtn" data-gamedl="${n}" title="${esc(t('download'))}">${ic('download')}</button></div>`);
         continue;
       }
       codes.push(code);
@@ -972,6 +986,9 @@ function plainText(md) {
 
 /* ================= игры: песочница справа (на телефоне — во весь экран) ================= */
 function openGame(g, fresh) {
+  const isG = sectionNow() === 'games';
+  const wt = $('#wsTabs [data-tab="play"] span'); if (wt) wt.textContent = t(isG ? 'ws_game' : 'ws_page');
+  const wf = $('#bFull span'); if (wf) wf.textContent = t(isG ? 'fullscreen' : 'full_page');
   S.game = g;
   S.wsTab = 'play';
   $('#bodyEl').classList.add('has-ws');
