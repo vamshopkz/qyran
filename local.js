@@ -61,7 +61,7 @@
   }
   function worker() {
     if (brain.w) return brain.w;
-    const w = new Worker('worker.js?v=1229123547', { type: 'module' });
+    const w = new Worker('worker.js?v=1229125653', { type: 'module' });
     w.onmessage = (e) => {
       const m = e.data;
       if (m.t === 'progress') { if (m.dl && !brain.dl) { brain.t0 = Date.now(); brain.p0 = m.p; }
@@ -195,6 +195,7 @@
     }
     if (dead()) return null;
     if (cfg && typeof cfg.about === 'string') about = cfg.about.slice(0, 400);
+    if (cfg && !/без (бонус|усилен)|бонуссыз|no (bonus|power)/i.test(ask)) cfg.powerups = true;
     cfg = window.QY_GAMES.normalize(cfg || { title: ask.slice(0, 40) });
     const text = '**' + String(cfg.title).replace(/[*`<>]/g, '') + '**\n\n' + (about || '');
     emit(text.trim()); emit(code(cfg));
