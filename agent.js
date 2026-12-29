@@ -87,8 +87,6 @@
   }
   /* правила, на которых маленькая модель спотыкается */
   const rule = (q) => (/скид|жеңілд|discount/i.test(q) ? ' Цена со скидкой = sellPrice * (1 - скидка / 100), не от закупки.' : '') + (/нацен|үстеме|markup/i.test(q) ? ' Цена с наценкой = buyPrice * (1 + наценка / 100).' : '') + (/\d\s*(мин|minute|min\b)/i.test(q) && /час|км\/ч|hour|сағат/i.test(q) ? ' Всё время считай в часах: минуты дели на 60.' : '');
-  /* результаты расчёта списком: «прибыль: 158000» → «- Прибыль: **158 000**» */
-  const table = (out) => out.trim().split('\n').slice(0, 8).map((l) => { const m = /^(.*?):\s*(.+)$/.exec(l.trim()); if (!m) return '- ' + l.trim(); const v = m[2].replace(/-?\d+(\.\d+)?/g, (n) => (+(+n).toFixed(2)).toLocaleString('ru-RU')); return '- ' + m[1].charAt(0).toUpperCase() + m[1].slice(1) + ': **' + v + '**'; }).join('\n');
   /* расчёт кодом: два независимых решения должны совпасть, иначе третье */
   /* образец подбираем по теме: маленькая модель хорошо повторяет похожее решение */
   const SAMPLES = [
@@ -190,12 +188,17 @@ console.log("прибыль, ₸: " + (revenue - cost));`];
   /* ответ на чистый расчёт собирает программа: результат, промежуточные числа, что взято из условия */
   const nice = (v) => String(v).trim().replace(/-?\d+(\.\d+)?/g, (n) => (+(+n).toFixed(2)).toLocaleString('ru-RU')).replace(/\.$/, '');
   const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+  const uses = (code, given) => {
+    const used = [];
+    (code || '').split('\n').forEach((l) => { const m = /^\s*(?:const|let)\s+\w+\s*=\s*(-?[\d_.]+)\s*;?\s*\/\/\s*(.{2,60})$/.exec(l); if (m) used.push(m[2].trim().replace(/[.;]$/, '') + ' — ' + nice(m[1].replace(/_/g, ''))); });
+    return used.length ? '\n\n' + given + ' ' + used.join('; ') + '.' : '';
+  };
+  const table = (out) => { const l = out.trim().split('\n').slice(0, 8).map(nice); return l.length === 1 ? '**' + l[0] + '**' : l.map((x) => '- ' + x).join('\n'); };
   function report(out, code, given) {
     const rows = out.trim().split('\n').map((l) => /^(.*?):\s*(.*\d.*)$/.exec(l.trim())).filter(Boolean).slice(-8);
-    if (!rows.length) return table(out);
-    const top = rows.pop(), used = [];
-    (code || '').split('\n').forEach((l) => { const m = /^\s*(?:const|let)\s+\w+\s*=\s*(-?[\d_.]+)\s*;?\s*\/\/\s*(.{2,60})$/.exec(l); if (m) used.push(m[2].trim().replace(/[.;]$/, '') + ' — ' + nice(m[1].replace(/_/g, ''))); });
-    return '**' + cap(top[1].trim()) + ': ' + nice(top[2]) + '**' + (rows.length ? '\n\n' + rows.map((m) => '- ' + cap(m[1].trim()) + ': ' + nice(m[2])).join('\n') : '') + (used.length ? '\n\n' + given + ' ' + used.join('; ') + '.' : '');
+    if (!rows.length) return table(out) + uses(code, given);
+    const top = rows.pop();
+    return '**' + cap(top[1].trim()) + ': ' + nice(top[2]) + '**' + (rows.length ? '\n\n' + rows.map((m) => '- ' + cap(m[1].trim()) + ': ' + nice(m[2])).join('\n') : '') + uses(code, given);
   }
   window.QY_AGENT = { bare, report, wiki, wikiLang, runJs, runHtml, audit, solve };
   /* o: {ask, sys, msgs, ask1(prompt, max, temp) → текст, write(msgs, {max,temp}, onText) → {finish}, max, room, steps(list), dead(), ui, tps, search, mode} */
