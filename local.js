@@ -61,7 +61,7 @@
   }
   function worker() {
     if (brain.w) return brain.w;
-    const w = new Worker('worker.js?v=1229125653', { type: 'module' });
+    const w = new Worker('worker.js?v=1229130010', { type: 'module' });
     w.onmessage = (e) => {
       const m = e.data;
       if (m.t === 'progress') { if (m.dl && !brain.dl) { brain.t0 = Date.now(); brain.p0 = m.p; }
@@ -196,7 +196,12 @@
     if (dead()) return null;
     if (cfg && typeof cfg.about === 'string') about = cfg.about.slice(0, 400);
     if (cfg && !/без (бонус|усилен)|бонуссыз|no (bonus|power)/i.test(ask)) cfg.powerups = true;
-    cfg = window.QY_GAMES.normalize(cfg || { title: ask.slice(0, 40) });
+    cfg = cfg || { title: ask.slice(0, 40) };
+    /* вид игры по ясным словам просьбы надёжнее, чем выбор маленькой модели */
+    const K = [['quiz', /викторин|вопрос|угадай|quiz|trivia|сұрақ/i], ['race', /гонк|гонял|машин|автомоб|\brace|racing|\bcar|жарыс|көлік/i], ['space', /космос|космич|корабл|ракет|самол[её]т|лет(ит|ать|ает|ел)|\bspace|\bfly|ғарыш|ұш/i], ['runner', /беж|бег|раннер|убега|\brun|жүгір/i], ['arena', /арен|зомби|сража|битв|выжи|монстр|\bfight|zombie|surviv|шайқас/i]].find((x) => x[1].test(ask));
+    if (K && (!old || regen || /игр|game|ойын/i.test(ask))) cfg.kind = K[0];
+    if (!/\d/.test(ask) && cfg.goal >= 100 && cfg.goal < 1500 && cfg.kind !== 'quiz') cfg.goal = 1500;
+    cfg = window.QY_GAMES.normalize(cfg);
     const text = '**' + String(cfg.title).replace(/[*`<>]/g, '') + '**\n\n' + (about || '');
     emit(text.trim()); emit(code(cfg));
     return { cfg, text: text.trim() };
