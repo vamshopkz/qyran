@@ -25,7 +25,17 @@
     if (/[әғқңөұүһі]/i.test(s) && !/[їєґ]/i.test(s)) return 'Отвечай на казахском языке (қазақ тілінде жауап бер).';
     if (/[їєґ]/i.test(s)) return 'Отвечай на украинском языке.';
     if (/[а-яё]/i.test(s)) return 'Отвечай на русском языке.';
-    if (/\p{L}/u.test(s)) return 'Answer in the same language as the last user message.';
+    const L = [['English', /\b(the|is|are|what|how|write|make|and|you|to|my|please|hello|hi|tell)\b/gi], ['Turkish', /\b(ve|bir|bana|için|ne|nasıl|bu|merhaba|yaz|mı|mi|kısa|çok|var)\b|[ığş]/gi], ['Uzbek', /\b(va|bilan|uchun|qanday|nima|menga|salom|qil|yoz)\b|o‘|g‘|oʻ|gʻ/gi],
+      ['German', /\b(der|die|das|und|ist|ich|ein|eine|wie|mir|schreib|hallo)\b|[äöß]/gi], ['French', /\b(le|la|les|et|est|une|je|moi|comment|écris|bonjour|pour)\b|[êèç]/gi], ['Spanish', /\b(el|los|una|y|es|para|cómo|hola|qué|escribe|me)\b|[ñ¿¡]/gi],
+      ['Italian', /\b(il|gli|una|è|per|come|ciao|scrivi|che|di)\b/gi], ['Portuguese', /\b(o|os|uma|é|para|como|olá|escreva|você|não)\b|[ãõ]/gi], ['Polish', /\b(i|jest|jak|co|napisz|cześć|dla|się)\b|[łąęż]/gi]];
+    if (/[\u3040-\u30ff]/.test(s)) return 'Answer only in Japanese.';
+    if (/\p{Script=Han}/u.test(s)) return 'Answer only in ' + (/[\u3040-\u30ff]/.test(s) ? 'Japanese' : 'Chinese') + '.';
+    if (/\p{Script=Hangul}/u.test(s)) return 'Answer only in Korean.';
+    if (/\p{Script=Arabic}/u.test(s)) return 'Answer only in Arabic.';
+    if (/\p{Script=Latin}/u.test(s)) {
+      const best = L.map(([n, re]) => [n, (s.match(re) || []).length]).sort((a, b) => b[1] - a[1])[0];
+      return 'Answer only in ' + (best[1] ? best[0] : 'the language of the user message, not Russian or Kazakh') + '.';
+    }
     return 'Отвечай на языке: ' + (o.langName || o.lang) + '.';
   }
   window.QY_PROMPT = function (o) {
@@ -35,11 +45,18 @@
       + 'Не выдумывай факты, адреса, имена и ссылки: если не знаешь, честно скажи. Не используй эмодзи. '
       + 'Если наценка N %, цена продажи = закупка × (1 + N/100).';
     p += '\n' + (o.auto ? tongue(o) : 'Всегда отвечай на языке: ' + (o.langName || o.lang) + '.');
+    const calc = window.QY_CALC(o.text);
+    if (calc.length) p += '\nТочный расчёт калькулятора, бери числа только отсюда: ' + calc.join('; ') + '.';
     if (o.tier === 'fast') p += '\nОтвечай очень коротко: 1–4 предложения.';
     if (o.deep) p += '\nСначала разбери задачу по шагам и проверь расчёты, затем дай итог.';
     if (MODE[o.mode]) p += '\n' + MODE[o.mode];
     if (AG[o.agent]) p += '\n' + AG[o.agent];
     return p;
+  };
+  /* напоминание прямо в вопросе: русская подсказка сверху иначе перетягивает ответ на русский */
+  window.QY_TONGUE = function (o) {
+    const r = o.auto ? tongue(o) : 'Answer only in this language: ' + (o.langName || o.lang) + '.';
+    return /русском/.test(r) ? '' : '\n\n(' + r + ')';
   };
   window.QY_JUDGE = 'Ниже вопрос и несколько черновиков ответа. Найди в них ошибки, перепроверь факты и расчёты и напиши один лучший полный ответ на языке вопроса. Про черновики и проверку не упоминай.';
 })();

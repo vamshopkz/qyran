@@ -34,16 +34,16 @@
 
   /* ================= тексты ================= */
   const TX = {
-    ru: { dl: 'Скачиваю Qyran на это устройство', once: 'только в первый раз', left: 'ещё ≈ {n} мин', warm: 'Запускаю Qyran…', ready: 'Qyran готов', start: 'Включить Qyran', startd: 'Скачается {mb} один раз. Лучше по Wi-Fi.', nogpu: 'Этот браузер не может запустить Qyran. Откройте сайт в свежем Chrome или Edge на компьютере, в Chrome на Android или в Safari на iPhone с iOS 26 и новее.', fail: 'Не получилось запустить Qyran: устройству не хватило памяти. Закройте лишние вкладки и попробуйте ещё раз.', net: 'Не получилось скачать Qyran. Проверьте интернет и попробуйте ещё раз: скачивание продолжится с того же места.', retry: 'Ещё раз', draft: 'Пишу вариант {i} из {n}…', judge: 'Сравниваю варианты и ищу ошибки…', think: 'Думаю…', gb: 'ГБ', mb: 'МБ', of: 'из', chat: 'Чат', cut: 'Файл длинный, ниже самые подходящие части', guest: 'Гость' },
-    kk: { dl: 'Qyran осы құрылғыға жүктелуде', once: 'тек бірінші рет', left: 'тағы ≈ {n} мин', warm: 'Qyran іске қосылуда…', ready: 'Qyran дайын', start: 'Qyran-ды қосу', startd: '{mb} бір рет жүктеледі. Wi-Fi арқылы жақсырақ.', nogpu: 'Бұл браузер Qyran-ды іске қоса алмайды. Сайтты компьютердегі жаңа Chrome не Edge, Android-тағы Chrome немесе iOS 26 және одан жаңа iPhone-дағы Safari арқылы ашыңыз.', fail: 'Qyran іске қосылмады: құрылғының жады жетпеді. Артық беттерді жауып, қайталап көріңіз.', net: 'Qyran жүктелмеді. Интернетті тексеріп, қайталап көріңіз.', retry: 'Қайталау', draft: '{n} нұсқаның {i}-ін жазып жатырмын…', judge: 'Нұсқаларды салыстырып, қателерін іздеп жатырмын…', think: 'Ойланып жатырмын…', gb: 'ГБ', mb: 'МБ', of: '/', chat: 'Чат', cut: 'Файл ұзын, төменде ең сәйкес бөліктері', guest: 'Қонақ' },
-    en: { dl: 'Downloading Qyran to this device', once: 'only the first time', left: '≈ {n} min left', warm: 'Starting Qyran…', ready: 'Qyran is ready', start: 'Turn Qyran on', startd: '{mb}, downloaded once. Wi-Fi is better.', nogpu: 'This browser cannot run Qyran. Open the site in a recent Chrome or Edge on a computer, Chrome on Android, or Safari on an iPhone with iOS 26 or later.', fail: 'Qyran could not start: the device ran out of memory. Close other tabs and try again.', net: 'Qyran could not be downloaded. Check the internet and try again; it continues from the same place.', retry: 'Try again', draft: 'Writing draft {i} of {n}…', judge: 'Comparing drafts and looking for mistakes…', think: 'Thinking…', gb: 'GB', mb: 'MB', of: 'of', chat: 'Chat', cut: 'The file is long, the most relevant parts are below', guest: 'Guest' },
+    ru: { dl: 'Скачиваю Qyran на это устройство', once: 'только в первый раз', left: 'ещё ≈ {n} мин', warm: 'Запускаю Qyran…', ready: 'Qyran готов', start: 'Включить Qyran', startd: 'Скачается {mb} один раз. Лучше по Wi-Fi.', nogpu: 'Этот браузер не может запустить Qyran. Откройте сайт в свежем Chrome или Edge на компьютере, в Chrome на Android или в Safari на iPhone с iOS 26 и новее.', fail: 'Не получилось запустить Qyran: устройству не хватило памяти. Закройте лишние вкладки и попробуйте ещё раз.', net: 'Не получилось скачать Qyran. Проверьте интернет и попробуйте ещё раз: скачивание продолжится с того же места.', retry: 'Ещё раз', draft: 'Пишу вариант {i} из {n}…', judge: 'Сравниваю варианты и ищу ошибки…', think: 'Думаю…', game: 'Делаю игру…', gb: 'ГБ', mb: 'МБ', of: 'из', chat: 'Чат', cut: 'Файл длинный, ниже самые подходящие части', guest: 'Гость' },
+    kk: { dl: 'Qyran осы құрылғыға жүктелуде', once: 'тек бірінші рет', left: 'тағы ≈ {n} мин', warm: 'Qyran іске қосылуда…', ready: 'Qyran дайын', start: 'Qyran-ды қосу', startd: '{mb} бір рет жүктеледі. Wi-Fi арқылы жақсырақ.', nogpu: 'Бұл браузер Qyran-ды іске қоса алмайды. Сайтты компьютердегі жаңа Chrome не Edge, Android-тағы Chrome немесе iOS 26 және одан жаңа iPhone-дағы Safari арқылы ашыңыз.', fail: 'Qyran іске қосылмады: құрылғының жады жетпеді. Артық беттерді жауып, қайталап көріңіз.', net: 'Qyran жүктелмеді. Интернетті тексеріп, қайталап көріңіз.', retry: 'Қайталау', draft: '{n} нұсқаның {i}-ін жазып жатырмын…', judge: 'Нұсқаларды салыстырып, қателерін іздеп жатырмын…', think: 'Ойланып жатырмын…', game: 'Ойын жасап жатырмын…', gb: 'ГБ', mb: 'МБ', of: '/', chat: 'Чат', cut: 'Файл ұзын, төменде ең сәйкес бөліктері', guest: 'Қонақ' },
+    en: { dl: 'Downloading Qyran to this device', once: 'only the first time', left: '≈ {n} min left', warm: 'Starting Qyran…', ready: 'Qyran is ready', start: 'Turn Qyran on', startd: '{mb}, downloaded once. Wi-Fi is better.', nogpu: 'This browser cannot run Qyran. Open the site in a recent Chrome or Edge on a computer, Chrome on Android, or Safari on an iPhone with iOS 26 or later.', fail: 'Qyran could not start: the device ran out of memory. Close other tabs and try again.', net: 'Qyran could not be downloaded. Check the internet and try again; it continues from the same place.', retry: 'Try again', draft: 'Writing draft {i} of {n}…', judge: 'Comparing drafts and looking for mistakes…', think: 'Thinking…', game: 'Making the game…', gb: 'GB', mb: 'MB', of: 'of', chat: 'Chat', cut: 'The file is long, the most relevant parts are below', guest: 'Guest' },
   };
   const ui = () => { let l = 'ru'; try { l = JSON.parse(localStorage.getItem('qy_ui')) || (navigator.language || 'ru').slice(0, 2); } catch (e) { /* */ } return TX[l] ? l : 'ru'; };
   const tx = (k, v) => { let s = TX[ui()][k]; for (const x in v || {}) s = s.replace('{' + x + '}', v[x]); return s; };
   const size = (mb) => (mb >= 1000 ? (mb / 1000).toFixed(1).replace('.', ui() === 'en' ? '.' : ',') + ' ' + tx('gb') : Math.round(mb) + ' ' + tx('mb'));
 
   /* ================= «мозг» на устройстве ================= */
-  const MODELS = {"small": {"id": "Qwen3.5-0.8B-q4f16_1-MLC", "ctx": 4096, "mb": 447, "max": 900, "think": true}, "mid": {"id": "Qwen3.5-2B-q4f16_1-MLC", "ctx": 6144, "mb": 1083, "max": 1200, "think": true}, "big": {"id": "gemma-4-E2B-it-q4f16_1-MLC", "ctx": 8192, "mb": 2831, "max": 1600}};
+  const MODELS = {"small": {"id": "gemma3-1b-it-q4f16_1-MLC", "ctx": 4096, "mb": 602, "max": 800}, "mid": {"id": "Qwen3.5-2B-q4f16_1-MLC", "ctx": 6144, "mb": 1083, "max": 1200, "think": true}, "big": {"id": "gemma-4-E2B-it-q4f16_1-MLC", "ctx": 8192, "mb": 2831, "max": 1600}};
   const brain = { w: null, st: 'off', p: 0, dl: false, err: '', model: null, waiters: [], jobs: {}, n: 0 };
   const phone = () => /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 2 && /Mac/.test(navigator.platform || ''));
   async function choose() {
@@ -52,7 +52,7 @@
     try { a = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }) || await navigator.gpu.requestAdapter(); } catch (e) { /* */ }
     if (!a || a.isFallbackAdapter) return null;
     const mem = navigator.deviceMemory || 0, buf = a.limits.maxBufferSize;
-    let k = phone() ? 'small' : (mem && mem < 8) || buf < 1.5e9 ? 'mid' : 'big';
+    let k = phone() ? (mem >= 8 ? 'mid' : 'small') : (mem && mem < 8) || buf < 1.5e9 ? 'mid' : 'big';
     let want = ''; try { want = localStorage.getItem('qy_brain') || ''; } catch (e) { /* */ }
     if (MODELS[want]) k = want;
     const m = MODELS[k];
@@ -61,7 +61,7 @@
   }
   function worker() {
     if (brain.w) return brain.w;
-    const w = new Worker('worker.js?v=1229122604', { type: 'module' });
+    const w = new Worker('worker.js?v=1229123326', { type: 'module' });
     w.onmessage = (e) => {
       const m = e.data;
       if (m.t === 'progress') { if (m.dl && !brain.dl) { brain.t0 = Date.now(); brain.p0 = m.p; }
@@ -170,6 +170,37 @@
     };
   }
 
+  /* ================= игры: модель выбирает игру и настройки, движок games.js собирает её целиком ================= */
+  const base = () => new URL('.', document.baseURI).href;
+  const code = (cfg) => { try { return '\n\n```html\n' + window.QY_GAMES.build(cfg, base()).trim() + '\n```\n'; } catch (e) { console.warn(e); return ''; } };
+  const full = (m) => (m.meta && m.meta.game && window.QY_GAMES ? m.content + code(m.meta.game) : m.content);
+  function parse(s) {
+    const i = s.indexOf('{'); if (i < 0) return null;
+    let t = s.slice(i).replace(/```[\s\S]*$/, '').replace(/[“”]/g, '"');
+    const j = t.lastIndexOf('}');
+    for (const v of [t.slice(0, j + 1), t.slice(0, j + 1) + ']}', t.slice(0, j + 1) + '}']) { try { return JSON.parse(v.replace(/,\s*([}\]])/g, '$1')); } catch (e) { /* дальше */ } }
+    return null;
+  }
+  async function makeGame(ch, inp, M, emit, dead, regen) {
+    const users = ch.messages.filter((m) => m.role === 'user'), ask = users[users.length - 1].content.slice(0, 1500);
+    const old = [...ch.messages].reverse().find((m) => m.meta && m.meta.game);
+    const sys = 'Ты придумываешь игры. Готовый 3D-движок сам построит игру по твоим настройкам. Ответь ТОЛЬКО одним JSON, без пояснений.\n' + window.QY_GAMES.schema
+      + '\nДобавь поле "about": одно-два предложения о том, что за игра и как играть, на языке просьбы. Название придумай короткое и своё, на языке просьбы. Выбирай мир, время, погоду, героя и врагов строго по просьбе.';
+    const msgs = [{ role: 'system', content: sys }, { role: 'user', content: (old && !regen ? 'Сейчас игра такая: ' + JSON.stringify(old.meta.game).slice(0, 2500) + '\nПоменяй в ней только то, о чём просят, и верни весь JSON.\n' : '') + 'Просьба: ' + ask }];
+    let cfg = null, about = '';
+    for (let k = 0; k < 2 && !cfg && !dead(); k++) {
+      let out = ''; const f = filter((d) => { out += d; });
+      await gen(msgs, { max: 1400, temperature: k ? 0.2 : regen ? 0.9 : 0.5, think: M.think ? false : null }, f); f('', true);
+      cfg = parse(out);
+    }
+    if (dead()) return null;
+    if (cfg && typeof cfg.about === 'string') about = cfg.about.slice(0, 400);
+    cfg = window.QY_GAMES.normalize(cfg || { title: ask.slice(0, 40) });
+    const text = '**' + String(cfg.title).replace(/[*`<>]/g, '') + '**\n\n' + (about || '');
+    emit(text.trim()); emit(code(cfg));
+    return { cfg, text: text.trim() };
+  }
+
   function chatStream(body, signal) {
     const enc = new TextEncoder();
     return new ReadableStream({
@@ -237,11 +268,18 @@
     const meta = { tier, mode };
     let out = '', thinkS = 0, tFirst = 0;
     const emit = (d) => { if (!tFirst) { tFirst = Date.now(); if (deep || tier === 'beyond') thinkS = Math.round((tFirst - t0) / 100) / 10; } out += d; sse('delta', { t: d }); };
-    let msgs = history(ch, sys, M.ctx - max - 60);
-    sse('stage', { step: 'text', text: '' });
+    const remind = window.QY_TONGUE({ text: asked, lang: inp.lang, langName: inp.lang_name, auto: inp.auto_lang });
+    let msgs = history(ch, sys, M.ctx - max - 60), game = null;
+    msgs[msgs.length - 1].content += remind;
+    sse('stage', { step: 'text', text: mode === 'games' ? tx('game') : '' });
+    if (mode === 'games' && window.QY_GAMES) {
+      game = await makeGame(ch, inp, M, emit, dead, regen);
+      if (!game) return;
+      meta.game = game.cfg;
+    }
     if (tier === 'beyond' && mode !== 'games') {
-      const n = 3, drafts = [], dm = Math.min(700, Math.floor((M.ctx - 1600) / 4));
-      const base = history(ch, sys + '\nРассуждай по шагам, но коротко.', M.ctx - dm - 60);
+      const n = 3, drafts = [], dm = Math.min(420, Math.floor((M.ctx - 1600) / 4));
+      const base = history(ch, sys + '\nРассуждай по шагам, но очень коротко, до 120 слов.', M.ctx - dm - 60);
       for (let i = 1; i <= n && !dead(); i++) {
         sse('stage', { step: 'text', text: tx('draft', { i, n }) });
         let s = ''; const f = filter((d) => { s += d; });
@@ -251,12 +289,15 @@
       if (dead()) return;
       sse('stage', { step: 'text', text: tx('judge') });
       const q = msgs[msgs.length - 1].content.slice(0, 3000);
-      msgs = [{ role: 'system', content: sys + '\n' + window.QY_JUDGE }, { role: 'user', content: 'Вопрос:\n' + q + '\n\n' + drafts.map((d, i) => 'Черновик ' + (i + 1) + ':\n' + d).join('\n\n') + '\n\nНапиши лучший итоговый ответ на вопрос.' }];
+      msgs = [{ role: 'system', content: sys + '\n' + window.QY_JUDGE }, { role: 'user', content: 'Вопрос:\n' + q + '\n\n' + drafts.map((d, i) => 'Черновик ' + (i + 1) + ':\n' + d).join('\n\n') + '\n\nНапиши лучший итоговый ответ на вопрос.' + remind }];
       meta.drafts = drafts.length;
     }
-    const f = filter(emit, () => sse('stage', { step: 'text', text: tx('think') }));
-    let r = await gen(msgs, { max, temperature: temp, think }, f);
-    f('', true);
+    let r = {};
+    if (!game) {
+      const f = filter(emit, () => sse('stage', { step: 'text', text: tx('think') }));
+      r = await gen(msgs, { max, temperature: temp, think }, f);
+      f('', true);
+    }
     /* ответ упёрся в длину — дописываем с того же места */
     for (let k = 0; k < 2 && r.finish === 'length' && !dead() && out && mode !== 'voice'; k++) {
       const tail = out.slice(-1400);
@@ -268,7 +309,7 @@
     if (dead()) meta.stopped = true;
     if (!out.trim()) { if (!dead()) sse('error', { message: tx('fail') }); return; }
     const mid = D.mid++;
-    ch.messages.push({ id: mid, role: 'assistant', content: out, files: [], meta, created: now() });
+    ch.messages.push({ id: mid, role: 'assistant', content: game ? game.text : out, files: [], meta, created: now() });
     ch.updated = now(); ch.model = tier;
     use('msg'); if (tier === 'beyond') use('beyond');
     save();
@@ -306,7 +347,7 @@
       const ch = D.chats[cid];
       if (!ch) return json({ ok: false, error: 'not_found' }, 404);
       if (method === 'GET') {
-        return json({ ok: true, chat: chatPub(ch), messages: ch.messages.map((m) => ({ id: m.id, role: m.role, content: m.content,
+        return json({ ok: true, chat: chatPub(ch), messages: ch.messages.map((m) => ({ id: m.id, role: m.role, content: full(m),
           files: (m.files || []).map((i) => D.uploads[i]).filter(Boolean).map(filePub), meta: m.meta || {}, created: m.created })) });
       }
       if (method === 'PATCH') { const tt = ((body && body.title) || '').trim().slice(0, 120); if (!tt) return json({ ok: false, error: 'empty' }, 400); ch.title = tt; save(); return json({ ok: true }); }
