@@ -2,7 +2,7 @@
 window.QY_T = {
 ru: {
   login_title: 'Войти в Qyran', login_google: 'Продолжить с Google', login_apple: 'Продолжить с Apple', login_dev: 'Войти без аккаунта',
-  login_err: 'Не получилось войти. Попробуйте ещё раз.', login_google_off: 'Вход через Google ещё не настроен на сервере.', login_apple_off: 'Вход через Apple ещё не настроен на сервере.',
+  login_err: 'Не получилось войти. Попробуйте ещё раз.', login_google_off: 'Вход через Google появится, когда у Qyran будет свой адрес. Пока войдите без аккаунта.', login_apple_off: 'Вход через Apple появится, когда у Qyran будет свой адрес. Пока войдите без аккаунта.',
   new_chat: 'Новый чат', search_chats: 'Поиск по чатам', collapse: 'Скрыть меню',
   nav_chat: 'Чат', nav_beyond: 'За гранью ума', nav_images: 'Картинки', nav_video: 'Видео', nav_music: 'Музыка', nav_games: 'Игры',
   nav_voice: 'Голос', nav_calls: 'Звонки и сообщения', nav_docs: 'Документы', nav_research: 'Исследование', nav_agents: 'Агенты',
@@ -68,7 +68,7 @@ ru: {
 },
 kk: {
   login_title: 'Qyran-ға кіру', login_google: 'Google арқылы жалғастыру', login_apple: 'Apple арқылы жалғастыру', login_dev: 'Аккаунтсыз кіру',
-  login_err: 'Кіру сәтсіз болды. Қайталап көріңіз.', login_google_off: 'Google арқылы кіру серверде әлі бапталмаған.', login_apple_off: 'Apple арқылы кіру серверде әлі бапталмаған.',
+  login_err: 'Кіру сәтсіз болды. Қайталап көріңіз.', login_google_off: 'Google арқылы кіру Qyran-ның өз мекенжайы болғанда қосылады. Әзірге аккаунтсыз кіріңіз.', login_apple_off: 'Apple арқылы кіру Qyran-ның өз мекенжайы болғанда қосылады. Әзірге аккаунтсыз кіріңіз.',
   new_chat: 'Жаңа чат', search_chats: 'Чаттардан іздеу', collapse: 'Мәзірді жасыру',
   nav_chat: 'Чат', nav_beyond: 'Ақыл шегінен тыс', nav_images: 'Суреттер', nav_video: 'Бейне', nav_music: 'Музыка', nav_games: 'Ойындар',
   nav_voice: 'Дауыс', nav_calls: 'Қоңырау мен хабарлар', nav_docs: 'Құжаттар', nav_research: 'Зерттеу', nav_agents: 'Агенттер',
@@ -134,7 +134,7 @@ kk: {
 },
 en: {
   login_title: 'Sign in to Qyran', login_google: 'Continue with Google', login_apple: 'Continue with Apple', login_dev: 'Continue without an account',
-  login_err: 'Sign-in failed. Please try again.', login_google_off: 'Google sign-in is not configured on the server yet.', login_apple_off: 'Apple sign-in is not configured on the server yet.',
+  login_err: 'Sign-in failed. Please try again.', login_google_off: 'Google sign-in will appear once Qyran has its own address. For now, continue without an account.', login_apple_off: 'Apple sign-in will appear once Qyran has its own address. For now, continue without an account.',
   new_chat: 'New chat', search_chats: 'Search chats', collapse: 'Hide menu',
   nav_chat: 'Chat', nav_beyond: 'Beyond the mind', nav_images: 'Images', nav_video: 'Video', nav_music: 'Music', nav_games: 'Games',
   nav_voice: 'Voice', nav_calls: 'Calls & messages', nav_docs: 'Documents', nav_research: 'Research', nav_agents: 'Agents',

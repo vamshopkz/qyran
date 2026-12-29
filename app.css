@@ -703,3 +703,6 @@ input,textarea{font:inherit;color:inherit}
 .qyload .b{height:4px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:10px;overflow:hidden}
 .qyload .b i{display:block;height:100%;background:var(--gold);border-radius:4px;transition:width .4s}
 .qyload .btn{flex:none}
+.soc.go{background:linear-gradient(135deg,#FFD36B,#F0A030);color:#1A1205;border:0}
+.soc.go:hover{background:linear-gradient(135deg,#FFDB85,#F4AC44)}
+.soc.go+.socw{margin-top:12px}
