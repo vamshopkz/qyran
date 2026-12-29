@@ -67,7 +67,7 @@
   }
   function worker() {
     if (brain.w) return brain.w;
-    const w = new Worker('worker.js?v=1229142124', { type: 'module' });
+    const w = new Worker('worker.js?v=1229142829', { type: 'module' });
     w.onmessage = (e) => {
       const m = e.data;
       if (m.t === 'progress') { if (m.dl && !brain.dl) { brain.t0 = Date.now(); brain.p0 = m.p; }

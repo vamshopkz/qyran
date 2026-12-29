@@ -2,9 +2,9 @@
    Порядок держит программа, а не модель: маленькая модель на каждом шаге решает одну простую задачу. */
 (function () {
   const TX = {
-    ru: { given: 'Из условия взял:', again: 'пересчитываю ещё раз для проверки', twice: 'два расчёта совпали', shaky: 'расчёты не совпали', warn: 'Повторные расчёты дали разный результат, поэтому проверьте числа сами или уточните условие.', calc: 'Посчитал программой:', plan: 'Составляю план', find: 'Ищу в Википедии: {q}', none: 'ничего не нашлось', run: 'Пишу и запускаю расчёт', fix: 'Исправляю ошибку в коде', res: 'получилось: {r}', draft: 'Пишу ответ', check: 'Проверяю себя', ok: 'ошибок не нашёл', bad: 'нашёл неточности, исправляю', page: 'Запускаю и проверяю страницу', pok: 'работает без ошибок', eta: 'займёт около {n} мин', q: 'Подбираю запрос' },
-    kk: { given: 'Шарттан алғаным:', again: 'тексеру үшін қайта есептеймін', twice: 'екі есеп бірдей шықты', shaky: 'есептер сәйкес келмеді', warn: 'Қайталап есептегенде нәтиже әртүрлі шықты, сондықтан сандарды өзіңіз тексеріңіз немесе шартты нақтылаңыз.', calc: 'Бағдарламамен есептедім:', plan: 'Жоспар құрып жатырмын', find: 'Уикипедиядан іздеймін: {q}', none: 'ештеңе табылмады', run: 'Есептеу кодын жазып, іске қосамын', fix: 'Кодтағы қатені түзетемін', res: 'нәтиже: {r}', draft: 'Жауап жазып жатырмын', check: 'Өзімді тексеремін', ok: 'қате таппадым', bad: 'дәлсіздік таптым, түзетемін', page: 'Бетті іске қосып, тексеремін', pok: 'қатесіз жұмыс істейді', eta: 'шамамен {n} мин', q: 'Сұраныс таңдаймын' },
-    en: { given: 'Taken from the task:', again: 'calculating again to check', twice: 'two calculations agree', shaky: 'calculations differ', warn: 'Repeated calculations gave different results, so please check the numbers or clarify the task.', calc: 'Calculated with a program:', plan: 'Making a plan', find: 'Searching Wikipedia: {q}', none: 'nothing found', run: 'Writing and running a calculation', fix: 'Fixing an error in the code', res: 'result: {r}', draft: 'Writing the answer', check: 'Checking myself', ok: 'no mistakes found', bad: 'found inaccuracies, fixing them', page: 'Running and testing the page', pok: 'runs without errors', eta: 'about {n} min', q: 'Choosing a query' },
+    ru: { pbad: 'Страница пока работает не полностью: {e}. Нажмите «Ответить заново» или попросите: «исправь страницу».', given: 'Из условия взял:', again: 'пересчитываю ещё раз для проверки', twice: 'два расчёта совпали', shaky: 'расчёты не совпали', warn: 'Повторные расчёты дали разный результат, поэтому проверьте числа сами или уточните условие.', calc: 'Посчитал программой:', plan: 'Составляю план', find: 'Ищу в Википедии: {q}', none: 'ничего не нашлось', run: 'Пишу и запускаю расчёт', fix: 'Исправляю ошибку в коде', res: 'получилось: {r}', draft: 'Пишу ответ', check: 'Проверяю себя', ok: 'ошибок не нашёл', bad: 'нашёл неточности, исправляю', page: 'Запускаю и проверяю страницу', pok: 'открыл, ввёл числа, нажал кнопки: ошибок нет', eta: 'займёт около {n} мин', q: 'Подбираю запрос' },
+    kk: { pbad: 'Бет әзірге толық жұмыс істемейді: {e}. «Қайта жауап беру» батырмасын басыңыз немесе «бетті түзет» деңіз.', given: 'Шарттан алғаным:', again: 'тексеру үшін қайта есептеймін', twice: 'екі есеп бірдей шықты', shaky: 'есептер сәйкес келмеді', warn: 'Қайталап есептегенде нәтиже әртүрлі шықты, сондықтан сандарды өзіңіз тексеріңіз немесе шартты нақтылаңыз.', calc: 'Бағдарламамен есептедім:', plan: 'Жоспар құрып жатырмын', find: 'Уикипедиядан іздеймін: {q}', none: 'ештеңе табылмады', run: 'Есептеу кодын жазып, іске қосамын', fix: 'Кодтағы қатені түзетемін', res: 'нәтиже: {r}', draft: 'Жауап жазып жатырмын', check: 'Өзімді тексеремін', ok: 'қате таппадым', bad: 'дәлсіздік таптым, түзетемін', page: 'Бетті іске қосып, тексеремін', pok: 'қатесіз жұмыс істейді', eta: 'шамамен {n} мин', q: 'Сұраныс таңдаймын' },
+    en: { pbad: 'The page does not fully work yet: {e}. Press “Answer again” or ask: “fix the page”.', given: 'Taken from the task:', again: 'calculating again to check', twice: 'two calculations agree', shaky: 'calculations differ', warn: 'Repeated calculations gave different results, so please check the numbers or clarify the task.', calc: 'Calculated with a program:', plan: 'Making a plan', find: 'Searching Wikipedia: {q}', none: 'nothing found', run: 'Writing and running a calculation', fix: 'Fixing an error in the code', res: 'result: {r}', draft: 'Writing the answer', check: 'Checking myself', ok: 'no mistakes found', bad: 'found inaccuracies, fixing them', page: 'Running and testing the page', pok: 'runs without errors', eta: 'about {n} min', q: 'Choosing a query' },
   };
   const wikiLang = (s) => (/[әғқңөұүһі]/i.test(s) && !/[їєґ]/i.test(s) ? 'kk' : /[а-яё]/i.test(s) ? 'ru' : 'en');
 
@@ -54,10 +54,23 @@
     const html = '<!doctype html>' + CSP + '<script>try{const w=new Worker(URL.createObjectURL(new Blob([' + JSON.stringify(src).replace(/</g, '\\u003c') + '],{type:"text/javascript"})));w.onmessage=e=>parent.postMessage({qy:1,out:e.data.out,err:e.data.err},"*");w.onerror=e=>parent.postMessage({qy:1,err:e.message||"error"},"*")}catch(e){parent.postMessage({qy:1,err:String(e)},"*")}<\/script>';
     return box(html, 5000, (m) => (m.timeout ? { ok: false, error: 'Код работал дольше 5 секунд' } : m.err ? { ok: false, error: m.err } : { ok: true, out: m.out || '' }));
   }
-  /* страница: открываем в песочнице и ловим ошибки, 1,5 с после загрузки */
+  /* страница: открываем в песочнице, вводим числа, жмём кнопки и ловим ошибки */
+  const tags = (h, t) => (h.match(new RegExp('<' + t + '[\\s>]', 'gi')) || []).length - (h.match(new RegExp('</' + t + '>', 'gi')) || []).length;
+  const whole = (h) => /<\/html>/i.test(h) && tags(h, 'script') <= 0 && tags(h, 'style') <= 0;
+  /* склейка продолжения: модель часто начинает его с ``` или повторяет последнюю строку */
+  function join(text, more) {
+    more = more.replace(/^\s*(?:[^\n`]{0,120}\n)?\s*```\w*[ \t]*\n?/, '');
+    if (/^\s*<!doctype/i.test(more)) return /<\/html>/i.test(more) ? text.slice(0, text.search(/<!doctype/i)) + more.trimStart() : text;
+    for (let n = Math.min(400, more.length, text.length); n > 5; n--) if (text.endsWith(more.slice(0, n))) return text + more.slice(n);
+    /* начал с начала недописанной строки */
+    const tail = text.slice(text.lastIndexOf('\n') + 1), t = tail.trim();
+    if (t.length > 3 && more.trimStart().startsWith(t)) return text.slice(0, text.length - tail.length) + tail.slice(0, tail.length - t.length) + more.trimStart();
+    return text + more;
+  }
   function runHtml(html) {
+    if (!whole(html)) return Promise.resolve({ ok: false, cut: true, error: 'страница не дописана до конца' });
     const errs = [];
-    const spy = '<script>addEventListener("error",e=>parent.postMessage({qy:1,err:(e.message||"не загрузился файл")+(e.lineno?" (строка "+e.lineno+")":"")},"*"),true);addEventListener("unhandledrejection",e=>parent.postMessage({qy:1,err:String(e.reason)},"*"));addEventListener("load",()=>setTimeout(()=>parent.postMessage({qy:1,fin:1,len:document.body?document.body.innerText.length+document.querySelectorAll("canvas,svg,button,input").length:0},"*"),1500));<\/script>';
+    const spy = '<script>addEventListener("error",e=>parent.postMessage({qy:1,err:(e.message||"не загрузился файл")+(e.lineno?" (строка "+e.lineno+")":"")},"*"),true);addEventListener("unhandledrejection",e=>parent.postMessage({qy:1,err:String(e.reason)},"*"));addEventListener("load",()=>{const T=()=>document.body?document.body.innerText+[...document.querySelectorAll("output,input[readonly]")].map(x=>x.value).join("|"):"";const say=(e)=>parent.postMessage({qy:1,err:e},"*");setTimeout(()=>{const a=T(),I=[...document.querySelectorAll("input:not([readonly]),textarea")],N=I.filter(x=>x.type==="number"||x.type==="range");let n=0;I.forEach(x=>{try{if(N.includes(x))x.value=n++?20:1000;else if(x.type==="text"||x.type==="search"||x.tagName==="TEXTAREA")x.value=/num|dec/.test(x.inputMode)?"1000":"тест";else return;x.dispatchEvent(new Event("input",{bubbles:true}));x.dispatchEvent(new Event("change",{bubbles:true}))}catch(e){say(String(e))}});setTimeout(()=>{[...document.querySelectorAll("button,input[type=button],input[type=submit]")].slice(0,6).forEach((x,i)=>{if(i===0||T()===a)try{x.click()}catch(e){say(String(e))}});setTimeout(()=>{const z=T();if(N.length&&z===a)say("ввожу числа в поля, а на странице ничего не меняется");else if(/\\bNaN\\b|\\bundefined\\b/.test(z))say("вместо результата видно NaN или undefined");parent.postMessage({qy:1,fin:1,len:document.body?document.body.innerText.length+document.querySelectorAll("canvas,svg,button,input").length:0},"*")},500)},200)},500)});<\/script>';
     return box(CSP + spy + html, 6000, (m) => { if (m.err) { if (errs.length < 3) errs.push(m.err); return null; } if (m.fin || m.timeout) return errs.length ? { ok: false, error: errs.join('; ') } : m.fin && !m.len ? { ok: false, error: 'страница пустая' } : { ok: true }; return null; });
   }
 
@@ -200,7 +213,7 @@ console.log("прибыль, ₸: " + (revenue - cost));`];
     const top = rows.pop();
     return '**' + cap(top[1].trim()) + ': ' + nice(top[2]) + '**' + (rows.length ? '\n\n' + rows.map((m) => '- ' + cap(m[1].trim()) + ': ' + nice(m[2])).join('\n') : '') + uses(code, given);
   }
-  window.QY_AGENT = { bare, report, wiki, wikiLang, runJs, runHtml, audit, solve };
+  window.QY_AGENT = { bare, report, wiki, wikiLang, runJs, runHtml, audit, solve, join };
   /* o: {ask, sys, msgs, ask1(prompt, max, temp) → текст, write(msgs, {max,temp}, onText) → {finish}, max, room, steps(list), dead(), ui, tps, search, mode} */
   window.QY_AGENT.run = async function (o) {
     const T = TX[o.ui] || TX.ru, tx = (k, v) => { let s = T[k]; for (const x in v || {}) s = s.replace('{' + x + '}', v[x]); return s; };
@@ -256,7 +269,17 @@ console.log("прибыль, ₸: " + (revenue - cost));`];
     const lead = calc ? '\n\nПрограмма уже всё посчитала, числа точные:\n' + calc.trim() + '\n\nБери числа только отсюда, сам ничего не пересчитывай. Ответь обычными словами, без формул.' : (steps.length ? '\n\nПлан: ' + steps.join('; ') + '.' : '') + (notes ? '\n\nСобранные данные:' + notes.slice(0, o.room) + '\n\nОтвечай по этим данным, лишнего не добавляй и сам ничего не досчитывай. Если в данных несколько дат или чисел, объясни, что каждое значит. Ответ обычным текстом для человека.' : '');
     msgs[msgs.length - 1] = { role: 'user', content: last.content + lead + (web ? '\n\nДай один блок ```html: полная страница в одном файле (HTML, CSS и JavaScript внутри), красивая, удобная на телефоне, без внешних файлов и ссылок. Цены в тенге (₸), если не сказано иначе. Весь код должен работать. До блока одно предложение, после блока ничего.' : '') + o.remind };
     let text = '', r = await o.write(msgs, { max: o.max, temp: web ? 0.3 : 0.4 }, (x) => { text += x; o.live(x); });
-    if (web) for (let k = 0; k < 2 && r.finish === 'length' && !/<\/html>/i.test(text) && !o.dead(); k++) r = await o.write([...msgs, { role: 'assistant', content: text.slice(-1500) }, { role: 'user', content: 'Продолжи код ровно с места, где остановился, без повторов и пояснений, до самого конца.' }], { max: o.max, temp: 0.2 }, (x) => { x = x.replace(/^```html\s*/i, ''); text += x; o.live(x); });
+    const finish = async (m, t, show) => {
+      for (let k = 0; k < 4 && /```html/i.test(t) && !/<\/html>/i.test(t) && !o.dead(); k++) {
+        t = t.replace(/\n?```\s*$/, '');
+        let more = '';
+        await o.write([...m, { role: 'assistant', content: t.slice(-1500) }, { role: 'user', content: 'Продолжи этот код ровно с того символа, где он оборвался. Без повторов, без пояснений, без ```html в начале, до самого </html>.' }], { max: o.max, temp: 0.2 }, (x) => { more += x; if (show) o.live(x); });
+        const n = join(t, more); if (n === t) break;
+        t = n;
+      }
+      return t;
+    };
+    if (web) { const t = await finish(msgs, text, true); if (t !== text) { text = t; o.reset(text); } }
     if (o.dead()) return text ? { text: text + tail(), list, sources } : null;
     done(d);
 
@@ -270,15 +293,17 @@ console.log("прибыль, ₸: " + (revenue - cost));`];
         const tidy = text.slice(0, text.search(/```html/i)).trim() + '\n\n```html\n' + html + '\n```\n';
         if (tidy.trim() !== text.trim()) { text = tidy; o.reset(text); }
       }
-      let t = html ? await runHtml(html) : { ok: true };
+      let t = html ? await runHtml(html) : { ok: false, error: 'кода страницы нет' };
       for (let k = 0; k < 2 && !t.ok && !o.dead(); k++) {
         s.d = tx('fix') + ': ' + t.error.slice(0, 90); o.steps(list);
         let fixed = '';
         await o.write([{ role: 'system', content: 'Ты исправляешь ошибки в коде. Верни всю страницу целиком одним блоком ```html, больше ничего.' }, { role: 'user', content: 'Ошибка: ' + t.error + '\n```html\n' + html.slice(0, 9000) + '\n```' }], { max: o.max, temp: 0.2 }, (x) => { fixed += x; });
+        fixed = await finish([{ role: 'system', content: 'Ты пишешь код страницы.' }, { role: 'user', content: o.ask }], fixed, false);
         const h = block(fixed, 'html');
-        if (h) { const t2 = await runHtml(h); text = text.replace(html, () => h); html = h; t = t2; o.reset(text); }
+        if (h) { const t2 = await runHtml(h); if (!t2.ok && t.ok !== false) continue; if (t2.cut) continue; text = text.replace(html, () => h); html = h; t = t2; o.reset(text); }
       }
       done(s, t.ok ? tx('pok') : t.error);
+      if (!t.ok && !o.dead()) { const w = '\n\n' + tx('pbad', { e: t.error }); text += w; o.live(w); }
       return { text: text + tail(), list, sources };
     }
     const s = step(tx('check'));
