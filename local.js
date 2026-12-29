@@ -46,6 +46,10 @@
   const MODELS = {"small": {"id": "gemma3-1b-it-q4f16_1-MLC", "ctx": 4096, "mb": 602, "max": 800}, "mid": {"id": "Qwen3.5-2B-q4f16_1-MLC", "ctx": 6144, "mb": 1083, "max": 1200, "think": true}, "big": {"id": "gemma-4-E2B-it-q4f16_1-MLC", "ctx": 6144, "mb": 2831, "max": 1600}};
   const brain = { w: null, st: 'off', p: 0, dl: false, err: '', model: null, waiters: [], jobs: {}, n: 0 };
   const phone = () => /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 2 && /Mac/.test(navigator.platform || ''));
+  async function cached(id) {
+    try { for (const n of await caches.keys()) if (/webllm\/model/.test(n)) for (const q of await (await caches.open(n)).keys()) if (q.url.includes(id)) return true; } catch (e) { /* */ }
+    return false;
+  }
   async function choose() {
     if (!navigator.gpu) return null;
     let a = null;
@@ -53,6 +57,8 @@
     if (!a || a.isFallbackAdapter) return null;
     const mem = navigator.deviceMemory || 0, buf = a.limits.maxBufferSize;
     let k = phone() ? (mem >= 8 ? 'mid' : 'small') : (mem && mem < 8) || buf < 1.5e9 ? 'mid' : 'big';
+    /* 8 ГБ памяти на всё: большая модель идёт рывками, берём среднюю — если большая ещё не скачана */
+    if (k === 'big' && mem === 8 && !(await cached(MODELS.big.id))) k = 'mid';
     let want = ''; try { want = localStorage.getItem('qy_brain') || ''; } catch (e) { /* */ }
     if (MODELS[want]) k = want;
     const m = MODELS[k];
@@ -61,7 +67,7 @@
   }
   function worker() {
     if (brain.w) return brain.w;
-    const w = new Worker('worker.js?v=1229132757', { type: 'module' });
+    const w = new Worker('worker.js?v=1229140117', { type: 'module' });
     w.onmessage = (e) => {
       const m = e.data;
       if (m.t === 'progress') { if (m.dl && !brain.dl) { brain.t0 = Date.now(); brain.p0 = m.p; }
@@ -334,7 +340,7 @@
       sse('stage', { step: 'text', text: tx('find') });
       let q = ''; const f = filter((d) => { q += d; });
       await gen([{ role: 'user', content: 'Вопрос: ' + asked.slice(0, 600) + '\nНапиши один поисковый запрос для Википедии, 1–4 слова, на языке вопроса. Только запрос.' }], { max: 24, temperature: 0.1, think: M.think ? false : null }, f); f('', true);
-      const found = dead() ? [] : await window.QY_AGENT.wiki(q.replace(/["«»\n*`]/g, ' ').trim() || asked.slice(0, 60), window.QY_AGENT.wikiLang(asked), asked, Math.floor(M.ctx * 0.5));
+      const found = dead() ? [] : await window.QY_AGENT.wiki(q.replace(/["«»\n*`]/g, ' ').trim() || asked.slice(0, 60), window.QY_AGENT.wikiLang(asked), asked, Math.floor(M.ctx * 0.6));
       if (found.length) {
         meta.sources = found.map((x) => ({ title: x.title, url: x.url }));
         msgs = history(ch, sys, M.ctx - max - 60 - Math.floor(M.ctx * 0.45));

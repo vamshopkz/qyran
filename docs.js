@@ -73,10 +73,14 @@
   window.QY_PICK = function (text, q, limit) {
     text = text.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
     if (text.length <= limit) return { text, cut: false };
-    const size = 900, parts = [];
-    for (let i = 0; i < text.length; i += size) parts.push({ i, s: text.slice(i, i + size) });
-    const words = (q.toLowerCase().match(/[\p{L}\d]{4,}/gu) || []).map((w) => w.slice(0, Math.max(4, w.length - 2)));
-    parts.forEach((p, k) => { const l = p.s.toLowerCase(); p.r = words.reduce((a, w) => a + (l.split(w).length - 1), 0) + (k === 0 ? 1000 : 0); });
+    const size = Math.min(900, Math.max(260, Math.floor(limit / 5))), parts = [];
+    /* режем по концу предложения, чтобы не разрывать факты */
+    for (let i = 0; i < text.length;) { let e = Math.min(text.length, i + size); if (e < text.length) { const m = text.slice(i + Math.floor(size * 0.6), e).search(/[.!?\n](?=\s[^.!?\n]*$)/); if (m > 0) e = i + Math.floor(size * 0.6) + m + 1; } parts.push({ i, s: text.slice(i, e) }); i = e; }
+    const words = (q.toLowerCase().match(/[\p{L}\d]{4,}/gu) || []).map((w) => w.slice(0, Math.max(4, w.length - 3)));
+    const num = /когда|сколько|какая|какой|высот|год|дат|цен|населен|when|how|қашан|қанша/i.test(q);
+    /* слово, которое есть в каждом куске, ничего не подсказывает; редкое — подсказывает */
+    const rare = {}; words.forEach((w) => { rare[w] = 1 + 3 * (1 - parts.filter((p) => p.s.toLowerCase().includes(w)).length / parts.length); });
+    parts.forEach((p, k) => { const l = p.s.toLowerCase(); p.r = words.reduce((a, w) => a + Math.min(3, l.split(w).length - 1) * rare[w], 0); if (num && p.r && /\d/.test(l)) p.r += 1; p.r = p.r + (k === 0 ? 1000 : 0); });
     const hit = parts.some((p) => p.r > 0 && p.r < 1000);
     if (!hit) { const step = Math.max(1, Math.floor(parts.length / Math.floor(limit / size))); parts.forEach((p, k) => { if (k % step === 0) p.r += 1; }); }
     const pick = [...parts].sort((a, b) => b.r - a.r || a.i - b.i).slice(0, Math.max(1, Math.floor(limit / size))).sort((a, b) => a.i - b.i);
