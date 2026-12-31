@@ -694,7 +694,8 @@ input,textarea{font:inherit;color:inherit}
 }
 
 /* полоска «Qyran скачивается / запускается» над полем ввода */
-.qyload{margin:0 0 10px;padding:12px 14px;border:1px solid var(--line,#232838);border-radius:14px;background:rgba(20,24,34,.92)}
+#dockWrap{display:flex;flex-direction:column}
+.qyload{order:-1;margin:0 0 10px;padding:12px 14px;border:1px solid var(--line,#232838);border-radius:14px;background:rgba(20,24,34,.92)}
 .qyload .r{display:flex;align-items:center;gap:12px}
 .qyload .x{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .qyload b{font-size:14px;font-weight:600}
@@ -719,3 +720,5 @@ input,textarea{font:inherit;color:inherit}
 .wsteps summary .ic:first-child{color:var(--gold)}
 .wsteps details[open] summary{margin-bottom:10px}
 .wsteps details[open] summary .i-down{transform:rotate(180deg)}
+/* отложенный вопрос: ответ появится здесь, когда модель докачается */
+.a.waitq .md{color:var(--muted);border-left:2px solid var(--gold);padding-left:12px}

@@ -563,8 +563,9 @@ function renderSteps(d, items, live) {
 
 function setActs(d, m, isLast) {
   const a = $('.acts', d);
-  if (!m.content) { a.hidden = true; return; }
   const meta = m.meta || {};
+  d.classList.toggle('waitq', !!meta.wait);
+  if (!m.content || meta.wait) { a.hidden = true; return; }
   const rate = meta.rating || 0;
   const time = m.created ? new Date(m.created * 1000).toLocaleTimeString(S.ui === 'en' ? 'en-GB' : 'ru-RU', { hour: '2-digit', minute: '2-digit' }) : '';
   a.innerHTML = `<button class="ibtn" data-act="copy" title="${esc(t('copy'))}">${ic('copy')}</button>
@@ -572,7 +573,7 @@ function setActs(d, m, isLast) {
     <button class="ibtn${rate > 0 ? ' on' : ''}" data-act="like" title="${esc(t('like'))}">${ic('like')}</button>
     <button class="ibtn${rate < 0 ? ' on' : ''}" data-act="dislike" title="${esc(t('dislike'))}">${ic('dislike')}</button>
     ${isLast ? `<button class="ibtn" data-act="regen" title="${esc(t('regen'))}">${ic('refresh')}</button>` : ''}
-    <span class="sp"></span><span class="time">Qyran${meta.tier === 'beyond' ? '' : ' 1'} · ${esc(tierLabel(meta.tier || 'smart'))}${time ? ' · ' + time : ''}</span>`;
+    <span class="sp"></span><span class="time">Qyran${meta.tier === 'beyond' ? '' : ' 1'} · ${esc(meta.quick ? t('quick_ans') : tierLabel(meta.tier || 'smart'))}${time ? ' · ' + time : ''}</span>`;
   a.hidden = false;
   d._msg = m;
 }
@@ -755,7 +756,7 @@ function onEvent(st, ev, d) {
     st.errorText = d.message || t('err_server');
   } else if (ev === 'done') {
     st.done = true;
-    st.msg.id = d.message_id; st.msg.meta = d.meta || st.msg.meta; st.msg.created = Date.now() / 1000;
+    st.msg.id = d.message_id; st.el.dataset.mid = d.message_id; st.msg.meta = d.meta || st.msg.meta; st.msg.created = Date.now() / 1000;
     if (d.limits) S.limits = d.limits;
     if (S.chat && d.title) S.chat.title = d.title;
   }
@@ -791,6 +792,30 @@ function finishStream(st, err) {
   renderTools(); renderModelBtn(); renderHist();
   scrollDown();
 }
+
+/* модель докачалась: ответ на отложенный вопрос появляется на его месте */
+window.addEventListener('qy-live', (e) => {
+  const d = e.detail;
+  if (S.chatId !== d.chat) return;
+  const el = $(`#thread .a[data-mid="${d.id}"]`), m = S.messages.find((x) => String(x.id) === String(d.id));
+  if (!el || !m) return;
+  el.classList.remove('waitq');
+  const stage = $('.stage', el), last = S.messages[S.messages.length - 1] === m && !S.stream;
+  if (d.stage && !d.text) {
+    if (d.stage.step === 'steps') renderSteps(el, d.stage.items, true);
+    const run = d.stage.step === 'steps' ? (d.stage.items.filter((x) => x.s === 'run').pop() || {}).t : d.stage.text;
+    stage.innerHTML = `<span class="spin"></span><span class="sl">${esc(run || t('thinking'))}</span>`;
+    stage.hidden = false; $('.md', el).innerHTML = '';
+    return;
+  }
+  if (!d.text && !d.done) return;
+  stage.hidden = true;
+  m.content = d.text;
+  if (d.done) { m.meta = d.meta; m.created = d.created; }
+  fillAnswer(el, m, !d.done);
+  if (d.done) { setActs(el, m, last); const g = last && findGame(m.content); if (g) openGame(g, true); }
+  if (last) scrollDown();
+});
 
 function stopStream() {
   const st = S.stream;
@@ -1181,9 +1206,12 @@ function modelMenu(anchor) {
   const opt = (k, iconN, c) => `<button class="mo${k === 'beyond' ? ' beyond' : ''}${curTier() === k ? ' on' : ''}" data-tier="${k}" style="--c:${c}"><span class="t">${ic(iconN)}</span><span class="tx"><b>${esc(t('m_' + k))}${k === 'beyond' ? '<span class="bd max">MAX</span>' : ''}</b><span>${esc(t('m_' + k + '_d'))}</span>${k === 'beyond' ? `<span class="lim"><i><b style="width:${bl.limit ? Math.round(bl.left / bl.limit * 100) : 0}%"></b></i>${esc(t('left_today', { l: bl.left, t: bl.limit }))}</span>` : ''}</span>${curTier() === k ? `<span class="ok">${ic('check', 's16')}</span>` : ''}</button>`;
   let h = sheetHead(t('model')) + opt('fast', 'bolt', '#7AB0FF') + opt('smart', 'brain', '#F4B843') + opt('beyond', 'infinity', '#C58BFF');
   if (S.features.search) h += `<hr><div class="opt" data-ws>${ic('globe')}<div class="tx"><b>${esc(t('web_search'))}</b><span>${esc(t('web_search_d'))}</span></div><span class="toggle${S.search ? ' on' : ''}"></span></div>`;
+  const big = window.QY_BIG && window.QY_BIG.can() ? window.QY_BIG : null;
+  if (big) h += `<div class="opt" data-big>${ic('download')}<div class="tx"><b>${esc(t('big_model'))}</b><span>${esc(t('big_model_d', { mb: big.size() }))}</span></div><span class="toggle${big.on() ? ' on' : ''}"></span></div>`;
   const box = layer(h, { anchor, cls: 'mm', width: 400 });
   anchor.classList.add('open');
   box.addEventListener('click', (e) => {
+    if (e.target.closest('[data-big]')) { closeLayer(); big.set(!big.on()); return; }
     const w = e.target.closest('[data-ws]');
     if (w) { S.search = !S.search; $('.toggle', w).classList.toggle('on', S.search); renderTools(); return; }
     const b = e.target.closest('[data-tier]');

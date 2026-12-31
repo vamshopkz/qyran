@@ -1182,5 +1182,5 @@ gl_FragColor=vec4(c,1.);
       + 'window.addEventListener("error",function(e){if(!window.__game)window.__fail();},true);window.addEventListener("unhandledrejection",function(){if(!window.__game)window.__fail();});</script>'
       + '<script type="module">import * as THREE from "three";\n(' + src(runtime) + ')(THREE,' + json(c) + ');</script></body></html>';
   }
-  (typeof window !== 'undefined' ? window : globalThis).QY_GAMES = { kinds, schema, normalize, build };
+  (typeof window !== 'undefined' ? window : globalThis).QY_GAMES = { kinds, schema, normalize, build, word, color };
 })();

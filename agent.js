@@ -213,7 +213,7 @@ console.log("прибыль, ₸: " + (revenue - cost));`];
     const top = rows.pop();
     return '**' + cap(top[1].trim()) + ': ' + nice(top[2]) + '**' + (rows.length ? '\n\n' + rows.map((m) => '- ' + cap(m[1].trim()) + ': ' + nice(m[2])).join('\n') : '') + uses(code, given);
   }
-  window.QY_AGENT = { bare, report, wiki, wikiLang, runJs, runHtml, audit, solve, join };
+  window.QY_AGENT = { FACT, STOP, bare, report, wiki, wikiLang, runJs, runHtml, audit, solve, join };
   /* o: {ask, sys, msgs, ask1(prompt, max, temp) → текст, write(msgs, {max,temp}, onText) → {finish}, max, room, steps(list), dead(), ui, tps, search, mode} */
   window.QY_AGENT.run = async function (o) {
     const T = TX[o.ui] || TX.ru, tx = (k, v) => { let s = T[k]; for (const x in v || {}) s = s.replace('{' + x + '}', v[x]); return s; };
